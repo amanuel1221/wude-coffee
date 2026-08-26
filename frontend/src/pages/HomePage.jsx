@@ -21,9 +21,7 @@ const HomePage = () => {
         <Experience/>
         <OurStory/>
         <GalleryPreview/>
-        <VisitWude/>
-        <Footer/>
-       
+        <VisitWude/>       
       </main>
 
      
