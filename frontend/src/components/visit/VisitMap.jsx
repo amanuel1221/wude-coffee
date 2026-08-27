@@ -7,13 +7,13 @@ const VisitMap = ({
   title = "Come find",
   italicTitle = "us.",
   description = "Your next cup is closer than you think. Use the map to find your way to Wude.",
-  mapEmbedUrl = "https://www.google.com/maps?q=Addis%20Ababa%2C%20Ethiopia&output=embed",
+  mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31961.973830684638!2d37.39790464144438!3d11.605819079898799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1644cdfd5a659d5d%3A0x196df953191a89e4!2sWude%20Coffee!5e1!3m2!1sen!2sde!4v1787774820051!5m2!1sen!2sde",
   cardTag = "Wude Coffee",
   cardTitle = "Your place for coffee.",
   streetAddress = "Your Street Name",
-  cityCountry = "Addis Ababa, Ethiopia",
+  cityCountry = "Bahir Dar, Ethiopia",
   directionsUrl = "https://www.google.com/maps",
-  locationBadgeText = "Addis Ababa · Ethiopia",
+  locationBadgeText = "Bahir Dar · Ethiopia",
 }) => {
   return (
     <section
@@ -52,32 +52,23 @@ const VisitMap = ({
           </p>
         </motion.div>
 
-        {/* Map Container */}
+        {/* Map Container Box */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative min-h-[520px] overflow-hidden rounded-coffee-xl bg-coffee-surface shadow-coffee-soft md:min-h-[560px] lg:min-h-[620px]"
+          className="flex flex-col overflow-hidden rounded-coffee-xl bg-coffee-surface shadow-coffee-soft md:relative md:min-h-[560px] lg:min-h-[620px]"
         >
-          {/* Embedded Map */}
-          <iframe
-            title={`${cardTag} location map`}
-            src={mapEmbedUrl}
-            className="absolute inset-0 h-full w-full border-0 grayscale-[0.15]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-
           {/* Location Overlay Card */}
           <motion.div
-            initial={{ opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="absolute bottom-5 left-5 max-w-[calc(100%-2.5rem)] rounded-coffee-lg bg-coffee-white/95 p-5 shadow-coffee-medium backdrop-blur-md sm:bottom-7 sm:left-7 sm:p-6 md:max-w-sm lg:bottom-8 lg:left-8 lg:p-7"
+            transition={{ duration: 0.7 }}
+            className="order-1 bg-coffee-white p-5 md:absolute md:bottom-8 md:left-8 md:z-20 md:max-w-sm md:rounded-coffee-lg md:p-7 md:shadow-coffee-medium md:backdrop-blur-md"
           >
-            {/* Icon Badge */}
+            {/* Icon */}
             <div
               aria-hidden="true"
               className="flex h-11 w-11 items-center justify-center rounded-full bg-ethiopian-green/10 text-lg text-ethiopian-green"
@@ -85,13 +76,13 @@ const VisitMap = ({
               <HiMapPin />
             </div>
 
-            {/* Address & Info */}
+            {/* Content Details */}
             <div className="mt-5">
               <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-copper">
                 {cardTag}
               </span>
 
-              <h3 className="mt-1 font-display text-2xl text-coffee-dark">
+              <h3 className="mt-2 font-display text-2xl text-coffee-dark">
                 {cardTitle}
               </h3>
 
@@ -101,13 +92,13 @@ const VisitMap = ({
                 {cityCountry}
               </p>
 
-              {/* Directions CTA Button */}
+              {/* Directions Button */}
               {directionsUrl && (
                 <a
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-5 inline-flex items-center gap-2 rounded-coffee-md bg-ethiopian-green px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-coffee-dark focus:outline-none focus:ring-2 focus:ring-ethiopian-green focus:ring-offset-2 focus:ring-offset-coffee-white"
+                  className="group mt-5 inline-flex items-center gap-2 rounded-coffee-md bg-ethiopian-green px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-coffee-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
                   <span>Get Directions</span>
                   <HiArrowTopRightOnSquare
@@ -118,15 +109,24 @@ const VisitMap = ({
               )}
             </div>
           </motion.div>
+
+          {/* Google Maps Iframe */}
+          <iframe
+            title={`${cardTag} location map`}
+            src={mapEmbedUrl}
+            className="order-2 h-[420px] w-full border-0 grayscale-[0.15] md:absolute md:inset-0 md:h-full"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </motion.div>
 
-        {/* Location Footer Note */}
+        {/* Location Badge Note */}
         {locationBadgeText && (
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            transition={{ duration: 0.7 }}
             className="mt-6 flex items-center justify-center gap-2 text-center text-[10px] uppercase tracking-[0.18em] text-coffee-muted"
           >
             <HiMapPin aria-hidden="true" className="text-copper" />

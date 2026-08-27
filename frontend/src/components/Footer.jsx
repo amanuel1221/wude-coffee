@@ -1,8 +1,9 @@
+import PropTypes from "prop-types";
 import { NavLink } from "react-router-dom";
 import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa6";
 import { HiArrowUpRight } from "react-icons/hi2";
 
-const footerLinks = [
+const defaultFooterLinks = [
   {
     title: "Explore",
     links: [
@@ -15,106 +16,110 @@ const footerLinks = [
   {
     title: "Discover",
     links: [
-      { name: "Gallery", path: "/gallery" },
       { name: "Visit Wude", path: "/visit" },
       { name: "Contact", path: "/contact" },
+      { name: "Gallery", path: "/gallery" },
     ],
   },
 ];
 
-const socialLinks = [
-  { name: "Follow Wude Coffee on Instagram", icon: FaInstagram, href: "https://instagram.com" },
-  { name: "Follow Wude Coffee on Facebook", icon: FaFacebookF, href: "https://facebook.com" },
-  { name: "Follow Wude Coffee on TikTok", icon: FaTiktok, href: "https://tiktok.com" },
+const defaultSocialLinks = [
+  { name: "Instagram", icon: FaInstagram, href: "https://instagram.com" },
+  { name: "Facebook", icon: FaFacebookF, href: "https://facebook.com" },
+  { name: "TikTok", icon: FaTiktok, href: "https://tiktok.com" },
 ];
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
+const Footer = ({
+  brandName = "WUDE",
+  brandSubtitle = "Coffee",
+  tagline = "Coffee moments",
+  italicTagline = "made slowly.",
+  brandDescription = "A modern Ethiopian coffee house where tradition, craftsmanship, and meaningful conversations meet in every cup.",
+  aboutText = "Inspired by Ethiopia's legendary coffee culture, Wude creates spaces for connection, comfort, and unforgettable coffee experiences.",
+  location = "Bahir Dar, Ethiopia",
+  hours = "Everyday · 8:00 - 21:00",
+  phoneNumber = "+251 00 000 0000",
+  phoneHref = "tel:+251000000000",
+  navigationGroups = defaultFooterLinks,
+  socials = defaultSocialLinks,
+}) => {
+  const year = new Date().getFullYear();
 
   return (
-    <footer
-      aria-labelledby="footer-brand-heading"
-      itemScope
-      itemType="https://schema.org/CafeOrCoffeeShop"
-      className="bg-coffee-bg text-coffee-dark"
-    >
-      <div className="border-b border-coffee-dark/10 px-5 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 lg:px-10 lg:py-28">
+    <footer aria-label="Site Footer" className="bg-coffee-bg text-coffee-dark">
+      {/* Brand Section */}
+      <section className="border-b border-coffee-dark/10 px-5 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 lg:px-10">
         <div className="mx-auto max-w-7xl text-center">
           <NavLink
             to="/"
-            aria-label="Wude Coffee Home"
-            className="inline-flex items-baseline focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
+            aria-label={`${brandName} ${brandSubtitle} Home`}
+            className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
           >
-            <span
-              itemProp="name"
-              className="font-display text-3xl font-semibold tracking-tight text-coffee-dark"
-            >
-              WUDE
+            <span className="font-display text-4xl font-semibold tracking-tight">
+              {brandName}
             </span>
-            <span className="ml-1.5 text-[9px] font-medium uppercase tracking-[0.25em] text-copper">
-              Coffee
+            <span className="ml-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-copper">
+              {brandSubtitle}
             </span>
           </NavLink>
 
-          <p
-            id="footer-brand-heading"
-            className="mx-auto mt-6 max-w-3xl font-display text-3xl leading-tight text-coffee-dark sm:text-4xl md:text-5xl"
-          >
-            Coffee made for
-            <span className="italic text-copper"> slow moments.</span>
+          <h2 className="mx-auto mt-8 max-w-3xl font-display text-3xl leading-tight sm:text-4xl md:text-5xl">
+            {tagline}
+            <span className="italic text-copper"> {italicTagline}</span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-coffee-muted">
+            {brandDescription}
           </p>
         </div>
-      </div>
+      </section>
 
-      <div className="px-5 py-14 sm:px-6 sm:py-16 md:px-8 lg:px-10 lg:py-20">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-16">
+      {/* Main Footer Links & Info */}
+      <section className="px-5 py-14 sm:px-6 md:px-8 lg:px-10 lg:py-20">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          {/* About & Socials */}
           <div>
-            <p
-              itemProp="description"
-              className="max-w-sm text-sm leading-7 text-coffee-muted"
-            >
-              A modern coffee house inspired by Ethiopia&apos;s rich coffee culture.
-              A place for good coffee, meaningful conversations, and moments
-              worth slowing down for.
+            <p className="max-w-sm text-sm leading-7 text-coffee-muted">
+              {aboutText}
             </p>
 
-            <div className="mt-6 flex items-center gap-2">
-              {socialLinks.map((social) => {
+            <div className="mt-7 flex items-center gap-3">
+              {socials.map((social) => {
                 const Icon = social.icon;
-
                 return (
                   <a
                     key={social.name}
                     href={social.href}
-                    aria-label={social.name}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-coffee-dark/15 text-coffee-muted transition-all duration-300 hover:border-coffee hover:bg-coffee hover:text-coffee-white focus:outline-none focus:ring-2 focus:ring-copper"
+                    aria-label={social.name}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-coffee-dark/15 text-coffee-muted transition-all duration-300 hover:border-ethiopian-green hover:bg-ethiopian-green hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                   >
-                    <Icon aria-hidden="true" className="text-xs" />
+                    <Icon aria-hidden="true" className="text-sm" />
                   </a>
                 );
               })}
             </div>
           </div>
 
-          {footerLinks.map((group) => (
+          {/* Navigation Link Groups */}
+          {navigationGroups.map((group) => (
             <div key={group.title}>
-              <h2 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
+              <h3 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
                 {group.title}
-              </h2>
+              </h3>
 
-              <nav aria-label={`${group.title} navigation`} className="mt-5 flex flex-col gap-3">
+              <nav aria-label={`${group.title} links`} className="mt-6 flex flex-col gap-4">
                 {group.links.map((link) => (
                   <NavLink
                     key={link.path}
                     to={link.path}
-                    className="group flex w-fit items-center gap-1.5 text-sm text-coffee-text transition-colors duration-300 hover:text-copper focus:outline-none focus:ring-2 focus:ring-copper"
+                    className="group flex w-fit items-center gap-2 text-sm text-coffee-text transition-colors duration-300 hover:text-ethiopian-green focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                   >
                     <span>{link.name}</span>
                     <HiArrowUpRight
                       aria-hidden="true"
-                      className="text-xs opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
+                      className="text-xs opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100"
                     />
                   </NavLink>
                 ))}
@@ -122,85 +127,100 @@ const Footer = () => {
             </div>
           ))}
 
+          {/* Location & Contact Information */}
           <address className="not-italic">
-            <h2 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
-              Come Visit
-            </h2>
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
+              Visit Wude
+            </h3>
 
-            <div className="mt-5 space-y-4">
-              <div
-                itemProp="address"
-                itemScope
-                itemType="https://schema.org/PostalAddress"
-              >
-                <span className="block text-[9px] font-semibold uppercase tracking-[0.15em] text-coffee-muted">
+            <div className="mt-6 space-y-5">
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-coffee-muted">
                   Location
                 </span>
-                <p itemProp="addressLocality" className="mt-1 text-sm text-coffee-text">
-                  Bahir Dar, Ethiopia
-                </p>
+                <p className="mt-1 text-sm">{location}</p>
               </div>
 
               <div>
-                <span className="block text-[9px] font-semibold uppercase tracking-[0.15em] text-coffee-muted">
-                  Opening Hours
+                <span className="text-[10px] uppercase tracking-widest text-coffee-muted">
+                  Hours
                 </span>
-                <time
-                  itemProp="openingHours"
-                  dateTime="Mo-Su 08:00-21:00"
-                  className="mt-1 block text-sm text-coffee-text"
-                >
-                  Every day · 8:00 — 21:00
-                </time>
+                <p className="mt-1 text-sm">{hours}</p>
               </div>
 
               <div>
-                <span className="block text-[9px] font-semibold uppercase tracking-[0.15em] text-coffee-muted">
+                <span className="text-[10px] uppercase tracking-widest text-coffee-muted">
                   Phone
                 </span>
                 <a
-                  href="tel:+251000000000"
-                  itemProp="telephone"
-                  aria-label="Call Wude Coffee at +251 00 000 0000"
-                  className="mt-1 block text-sm text-coffee-text transition-colors hover:text-copper focus:outline-none focus:ring-2 focus:ring-copper"
+                  href={phoneHref}
+                  className="mt-1 block text-sm hover:text-ethiopian-green focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
-                  +251 00 000 0000
+                  {phoneNumber}
                 </a>
               </div>
             </div>
           </address>
         </div>
-      </div>
+      </section>
 
-      <div className="border-t border-coffee-dark/10 px-5 py-5 sm:px-6 md:px-8 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
+      {/* Copyright & Legal Bar */}
+      <section className="border-t border-coffee-dark/10 px-5 py-5 sm:px-6 md:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-[10px] tracking-wide text-coffee-muted">
-            © {currentYear} Wude Coffee. All rights reserved.
+            © {year} {brandName} Coffee. All rights reserved.
           </p>
 
-          <nav aria-label="Legal navigation" className="flex items-center gap-5">
+          <div className="flex items-center gap-5">
             <NavLink
               to="/privacy"
-              className="text-[10px] text-coffee-muted transition-colors hover:text-coffee focus:outline-none focus:ring-2 focus:ring-copper"
+              className="text-[10px] text-coffee-muted hover:text-ethiopian-green focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
-              Privacy Policy
+              Privacy
             </NavLink>
-
             <NavLink
               to="/terms"
-              className="text-[10px] text-coffee-muted transition-colors hover:text-coffee focus:outline-none focus:ring-2 focus:ring-copper"
+              className="text-[10px] text-coffee-muted hover:text-ethiopian-green focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
-              Terms of Service
+              Terms
             </NavLink>
-
-            <span className="text-[10px] text-coffee-muted/60">
-              Ethiopia
-            </span>
-          </nav>
+            <span className="text-[10px] text-coffee-muted/70">Ethiopia</span>
+          </div>
         </div>
-      </div>
+      </section>
     </footer>
   );
+};
+
+Footer.propTypes = {
+  brandName: PropTypes.string,
+  brandSubtitle: PropTypes.string,
+  tagline: PropTypes.string,
+  italicTagline: PropTypes.string,
+  brandDescription: PropTypes.string,
+  aboutText: PropTypes.string,
+  location: PropTypes.string,
+  hours: PropTypes.string,
+  phoneNumber: PropTypes.string,
+  phoneHref: PropTypes.string,
+  navigationGroups: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string.isRequired,
+      links: PropTypes.arrayOf(
+        PropTypes.shape({
+          name: PropTypes.string.isRequired,
+          path: PropTypes.string.isRequired,
+        })
+      ).isRequired,
+    })
+  ),
+  socials: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      icon: PropTypes.elementType.isRequired,
+      href: PropTypes.string.isRequired,
+    })
+  ),
 };
 
 export default Footer;

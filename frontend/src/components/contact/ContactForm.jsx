@@ -25,7 +25,7 @@ const defaultContactDetails = [
   {
     icon: <HiMapPin />,
     label: "Visit us",
-    value: "Addis Ababa, Ethiopia",
+    value: "Bahir Dar, Ethiopia",
     href: "/visit",
   },
   {

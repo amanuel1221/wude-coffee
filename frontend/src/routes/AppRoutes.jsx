@@ -7,9 +7,12 @@ import Story from "../pages/Story";
 import Experience from "../pages/Experiance";
 import Visit from "../pages/Visit";
 import Contact from "../pages/Contact";
+import ScrollToTop from "../components/ScrollToTop";
 const AppRoutes = () => {
   return (
     <>
+      <ScrollToTop />
+
       <Navbar />
 
       <Routes>
