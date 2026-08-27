@@ -1,10 +1,21 @@
-import StoryBeginning from "../components/story/StoryBeginning";
-import StoryClosing from "../components/story/StoryClosing";
-import StoryExperience from "../components/story/StoryExperience";
-import StoryHero from "../components/story/StoryHero";
-import StoryOrigin from "../components/story/StoryOrigin";
-import StoryPhilosophy from "../components/story/StoryPhilosophy";
+import { lazy, Suspense } from "react";
 import SEO from "../components/SEO";
+import StoryHero from "../components/story/StoryHero";
+
+const StoryBeginning = lazy(() => import("../components/story/StoryBeginning"));
+const StoryOrigin = lazy(() => import("../components/story/StoryOrigin"));
+const StoryPhilosophy = lazy(() => import("../components/story/StoryPhilosophy"));
+const StoryExperience = lazy(() => import("../components/story/StoryExperience"));
+const StoryClosing = lazy(() => import("../components/story/StoryClosing"));
+
+const SectionFallback = () => (
+  <div
+    aria-hidden="true"
+    className="flex min-h-[300px] items-center justify-center bg-coffee-bg"
+  >
+    <div className="h-6 w-6 animate-spin rounded-full border-2 border-coffee-dark/20 border-t-ethiopian-green" />
+  </div>
+);
 
 const Story = () => {
   return (
@@ -15,13 +26,18 @@ const Story = () => {
         keywords="Wude Coffee story, Ethiopian coffee culture, Wude Ethiopia, coffee culture Bahir Dar"
         url="https://wude-coffee.vercel.app/story"
       />
-      <StoryHero />
-      <StoryBeginning />
-      <StoryOrigin />
-      <StoryPhilosophy />
-      <StoryExperience />
-      <StoryClosing />
 
+      <main>
+        <StoryHero />
+
+        <Suspense fallback={<SectionFallback />}>
+          <StoryBeginning />
+          <StoryOrigin />
+          <StoryPhilosophy />
+          <StoryExperience />
+          <StoryClosing />
+        </Suspense>
+      </main>
     </>
   );
 };

@@ -1,10 +1,20 @@
-import VisitDetails from "../components/visit/VisitDetails";
-import VisitGallery from "../components/visit/VisitGallery";
+import { lazy, Suspense } from "react";
 import VisitHero from "../components/visit/VisitHero";
-import VisitIntro from "../components/visit/VisitIntro";
-import VisitMap from "../components/visit/VisitMap";
 import SEO from "../components/SEO";
 
+const VisitIntro = lazy(() => import("../components/visit/VisitIntro"));
+const VisitDetails = lazy(() => import("../components/visit/VisitDetails"));
+const VisitGallery = lazy(() => import("../components/visit/VisitGallery"));
+const VisitMap = lazy(() => import("../components/visit/VisitMap"));
+
+const SectionFallback = () => (
+  <div
+    aria-hidden="true"
+    className="flex min-h-[300px] items-center justify-center bg-coffee-bg"
+  >
+    <div className="h-6 w-6 animate-spin rounded-full border-2 border-coffee-dark/20 border-t-ethiopian-green" />
+  </div>
+);
 
 const Visit = () => {
   return (
@@ -15,11 +25,15 @@ const Visit = () => {
         keywords="Wude Coffee location, Wude Coffee Bahir Dar, coffee shop Bahir Dar, cafe near me Bahir Dar"
         url="https://wude-coffee.vercel.app/visit"
       />
+
       <VisitHero />
-      <VisitIntro />
-      <VisitDetails />
-      <VisitGallery />
-      <VisitMap />
+
+      <Suspense fallback={<SectionFallback />}>
+        <VisitIntro />
+        <VisitDetails />
+        <VisitGallery />
+        <VisitMap />
+      </Suspense>
     </main>
   );
 };
