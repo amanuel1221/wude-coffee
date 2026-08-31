@@ -964,11 +964,6 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-
-        {/* =======================================
-            QUICK ACTIONS
-        ======================================== */}
-
         <div
           className="
             rounded-2xl
