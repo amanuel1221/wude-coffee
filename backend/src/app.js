@@ -6,6 +6,7 @@ const app = express();
 const authRoutes = require("./routes/authRoutes");
 const menuRoutes=require("./routes/menuRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const analyticsRoutes =require("./routes/analyticsRoutes");
 
 // ========================================
 // MIDDLEWARE
@@ -31,6 +32,10 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/menu", menuRoutes);
 app.use("/api/messages", messageRoutes);
+app.use(
+  "/api/analytics",
+  analyticsRoutes
+);
 
 // ========================================
 // HEALTH CHECK

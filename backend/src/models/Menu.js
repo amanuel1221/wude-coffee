@@ -12,10 +12,10 @@ const menuSchema = new mongoose.Schema(
       type: String,
       required: true,
       enum: [
-        "Drinks",
-        "Specials",
-        "Breakfast",
-        "Sauce",
+        "drinks",
+        "specials",
+        "breakfast",
+        "sauce",
       ],
     },
 
@@ -28,7 +28,6 @@ const menuSchema = new mongoose.Schema(
     image: {
       type: String,
       default: "",
-      trim: true,
     },
 
     imagePublicId: {
@@ -38,7 +37,7 @@ const menuSchema = new mongoose.Schema(
 
     description: {
       type: String,
-      default: "",
+      required: true,
       trim: true,
     },
 
@@ -57,7 +56,5 @@ const menuSchema = new mongoose.Schema(
   }
 );
 
-module.exports = mongoose.model(
-  "Menu",
-  menuSchema
-);
+module.exports =
+  mongoose.model("Menu", menuSchema);

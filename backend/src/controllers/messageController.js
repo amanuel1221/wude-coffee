@@ -298,3 +298,30 @@ exports.deleteMessage = async (req, res) => {
     });
   }
 };
+
+exports.getUnreadMessageCount = async (
+  req,
+  res
+) => {
+  try {
+    const count = await Message.countDocuments({
+      status: "unread",
+    });
+
+    return res.status(200).json({
+      success: true,
+      count,
+    });
+  } catch (error) {
+    console.error(
+      "Unread Message Count Error:",
+      error
+    );
+
+    return res.status(500).json({
+      success: false,
+      message:
+        "Failed to get unread message count",
+    });
+  }
+};

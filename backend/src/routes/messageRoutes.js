@@ -1,52 +1,60 @@
 const express = require("express");
 
-const {
-  createMessage,
-  getMessages,
-  getMessage,
-  markMessageAsRead,
-  markMessageAsUnread,
-  deleteMessage,
-} = require("../controllers/messageController");
+const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
 
-const router = express.Router();
+const {
+  getMessages,
+  getMessage,
+  markMessageAsRead,
+  deleteMessage,
+  getUnreadMessageCount,
+  createMessage,
+} = require("../controllers/messageController");
 
 
 // ========================================
 // PUBLIC
 // ========================================
 
-// Contact form
-router.post("/", createMessage);
+router.post(
+  "/",
+  createMessage
+);
 
 
 // ========================================
 // ADMIN
 // ========================================
 
-// Get all messages
-router.get("/", protect, getMessages);
+// IMPORTANT:
+// Specific route must come before /:id
 
-// Get one message
-router.get("/:id", protect, getMessage);
+router.get(
+  "/unread-count",
+  protect,
+  getUnreadMessageCount
+);
 
-// Mark as read
+router.get(
+  "/",
+  protect,
+  getMessages
+);
+
+router.get(
+  "/:id",
+  protect,
+  getMessage
+);
+
 router.patch(
   "/:id/read",
   protect,
   markMessageAsRead
 );
 
-// Mark as unread
-router.patch(
-  "/:id/unread",
-  protect,
-  markMessageAsUnread
-);
-
-// Delete
 router.delete(
   "/:id",
   protect,
