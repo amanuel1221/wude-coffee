@@ -15,7 +15,6 @@ const StoryHero = ({
       aria-labelledby="story-hero-heading"
       className="relative min-h-[72vh] overflow-hidden bg-coffee-dark pt-20 sm:min-h-[75vh] md:min-h-[78vh] md:pt-24 lg:min-h-[82vh]"
     >
-      {/* Background Image Container */}
       <motion.div
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -34,16 +33,13 @@ const StoryHero = ({
         />
       </motion.div>
 
-      {/* Decorative Overlay Gradients */}
       <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"
       />
 
-      {/* Content Container */}
       <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-7xl flex-col items-center justify-center px-5 pb-20 text-center sm:min-h-[75vh] sm:px-6 md:min-h-[78vh] md:px-8 lg:min-h-[82vh] lg:items-start lg:justify-center lg:px-10 lg:text-left">
-        {/* Eyebrow Label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,7 +56,6 @@ const StoryHero = ({
           />
         </motion.div>
 
-        {/* Heading */}
         <motion.h1
           id="story-hero-heading"
           initial={{ opacity: 0, y: 35 }}
@@ -77,7 +72,6 @@ const StoryHero = ({
           <span className="italic text-warm-gold">{italicTitle}</span>
         </motion.h1>
 
-        {/* Subtitle / Description */}
         <motion.p
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -87,7 +81,6 @@ const StoryHero = ({
           {description}
         </motion.p>
 
-        {/* Scroll Indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -104,7 +97,6 @@ const StoryHero = ({
         </motion.div>
       </div>
 
-      {/* Subtle Bottom Border Accent */}
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-px bg-white/10"

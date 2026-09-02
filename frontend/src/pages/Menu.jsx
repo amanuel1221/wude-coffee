@@ -20,16 +20,16 @@ const Menu = () => {
     <>
       <SEO
         title="Menu"
-        description="Explore the Wude Coffee menu featuring Ethiopian coffee, drinks, breakfast, specials, and house favorites made for every moment."
-        keywords="Wude Coffee menu, coffee menu Bahir Dar, Ethiopian coffee, breakfast Bahir Dar, cafe menu Ethiopia"
-        url="https://wude-coffee.vercel.app/menu"
+        description="Explore the Wude Coffee menu in Bahir Dar, featuring Ethiopian coffee, handcrafted drinks, breakfast, specials, and house favorites made for every moment."
+        keywords="Wude Coffee menu, coffee menu Bahir Dar, Ethiopian coffee, breakfast Bahir Dar, cafe menu Ethiopia, Wude Coffee drinks, coffee shop menu Ethiopia"
+        url="/menu"
+        image="/wude-og.jpg"
       />
 
       <main>
         <MenuHero />
 
         <Suspense fallback={<SectionFallback />}>
-          <MenuHighlights />
           <MenuCategories />
           <MenuClosingCTA />
         </Suspense>

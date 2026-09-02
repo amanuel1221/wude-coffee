@@ -23,8 +23,8 @@ const DEFAULT_CONTACT_DETAILS = [
   {
     icon: <HiEnvelope aria-hidden="true" />,
     label: "Email us",
-    value: "hello@wudecoffee.com",
-    href: "mailto:hello@wudecoffee.com",
+    value: "wudecoffee@gmail.com",
+    href: "mailto:wudecoffee@gmail.com",
   },
   {
     icon: <HiMapPin aria-hidden="true" />,
@@ -40,9 +40,9 @@ const DEFAULT_CONTACT_DETAILS = [
 ];
 
 const DEFAULT_SOCIAL_LINKS = [
-  { label: "Instagram", href: "#" },
-  { label: "Facebook", href: "#" },
-  { label: "TikTok", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/wudecoffee27" },
+  { label: "Facebook", href: "https://www.facebook.com/Bahirdarcoffee" },
+  { label: "TikTok", href: "https://www.tiktok.com/@wudecoffee21" },
 ];
 
 const INITIAL_FORM_DATA = {
@@ -53,9 +53,6 @@ const INITIAL_FORM_DATA = {
   message: "",
 };
 
-// =========================================
-// MEMOIZED INPUT FIELD
-// =========================================
 const InputField = memo(
   ({
     label,
@@ -120,9 +117,6 @@ InputField.propTypes = {
   disabled: PropTypes.bool,
 };
 
-// =========================================
-// MEMOIZED CONTACT ITEM
-// =========================================
 const ContactItem = memo(({ icon, label, value, href }) => {
   const content = (
     <>
@@ -164,9 +158,6 @@ ContactItem.propTypes = {
   href: PropTypes.string,
 };
 
-// =========================================
-// MAIN CONTACT FORM COMPONENT
-// =========================================
 const ContactForm = ({
   eyebrow = "Say Hello",
   title = "We'd love to",
@@ -205,7 +196,6 @@ const ContactForm = ({
     setIsSubmitting(true);
 
     try {
-      // Create minimum 5-second spinner promise for smooth simulation
       const simulationDelay = new Promise((resolve) =>
         setTimeout(resolve, 5000)
       );
@@ -218,7 +208,6 @@ const ContactForm = ({
         message: formData.message.trim(),
       });
 
-      // Wait for both message submission and simulation timer
       await Promise.all([requestPromise, simulationDelay]);
 
       setIsSubmitted(true);
@@ -251,7 +240,6 @@ const ContactForm = ({
     >
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 xl:gap-28">
         
-        {/* Left Information Panel */}
         <motion.div
           initial={{ opacity: 0, x: -35 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -313,7 +301,6 @@ const ContactForm = ({
           )}
         </motion.div>
 
-        {/* Right Form Card */}
         <motion.div
           initial={{ opacity: 0, x: 35 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -330,7 +317,6 @@ const ContactForm = ({
             </h3>
           </div>
 
-          {/* Success Banner */}
           {isSubmitted && (
             <motion.div
               initial={{ opacity: 0, y: -8 }}
@@ -351,7 +337,6 @@ const ContactForm = ({
             </motion.div>
           )}
 
-          {/* Error Banner */}
           {error && (
             <motion.div
               initial={{ opacity: 0, y: -8 }}
@@ -372,7 +357,6 @@ const ContactForm = ({
             </motion.div>
           )}
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <InputField

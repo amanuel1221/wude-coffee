@@ -12,7 +12,7 @@ const ContactHero = ({
   return (
     <section
       aria-labelledby="contact-hero-heading"
-      className="relative overflow-hidden bg-coffee-dark px-5 pt-32 pb-24 sm:px-6 sm:pt-36 sm:pb-28 md:px-8 md:pt-40 md:pb-32 lg:px-10 lg:pt-44 lg:pb-36"
+      className="relative overflow-hidden bg-[#213826]  px-5 pt-32 pb-24 sm:px-6 sm:pt-36 sm:pb-28 md:px-8 md:pt-40 md:pb-32 lg:px-10 lg:pt-44 lg:pb-36"
     >
       {/* Decorative Background Elements */}
       <div

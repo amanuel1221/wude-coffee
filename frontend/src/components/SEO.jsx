@@ -1,44 +1,49 @@
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet-async";
 
-const SEO = ({
-  title,
-  description,
-  keywords = "",
-  image = "/wude-og.jpg",
-  url = "https://wude-coffee.vercel.app",
-  type = "website",
-}) => {
-  const siteName = "Wude Coffee";
+const SITE_NAME = "Wude Coffee";
+const SITE_URL = "https://wude-coffee.vercel.app";
+const DEFAULT_IMAGE = `${SITE_URL}/wude-og.jpg`;
 
-  const fullTitle = title
-    ? `${title} | ${siteName}`
-    : `${siteName} | Ethiopian Coffee & Good Moments`;
+const SEO = ({ title, description, keywords = "", image = DEFAULT_IMAGE, url = SITE_URL, type = "website" }) => {
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Ethiopian Coffee & Good Moments`;
+
+  const canonicalUrl = url.startsWith("http") ? url : `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
+  const imageUrl = image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`;
 
   return (
     <Helmet>
-      {/* Basic Meta Tags */}
+      <html lang="en" />
+
       <title>{fullTitle}</title>
+
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="author" content="Wude Coffee" />
-      <meta name="robots" content="index, follow" />
-      <link rel="canonical" href={url} />
+      <meta name="author" content={SITE_NAME} />
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
-      {/* Open Graph Tags */}
+      <link rel="canonical" href={canonicalUrl} />
+
       <meta property="og:type" content={type} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      <meta property="og:url" content={url} />
-      <meta property="og:site_name" content={siteName} />
+      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content="en_ET" />
+      <meta property="og:locale:alternate" content="am_ET" />
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:secure_url" content={imageUrl} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={`${SITE_NAME} — Ethiopian coffee and good moments`} />
 
-      {/* Twitter Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={`${SITE_NAME} — Ethiopian coffee and good moments`} />
     </Helmet>
   );
 };

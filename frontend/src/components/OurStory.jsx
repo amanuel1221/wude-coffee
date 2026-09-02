@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import {useMemo} from "react"
+import { useMemo } from "react";
 import { NavLink } from "react-router-dom";
 import { HiArrowRight } from "react-icons/hi2";
 import SectionEdge from "./SectionEdge";
@@ -9,10 +9,6 @@ const storyLines = [
   "Inspired by Ethiopia's coffee culture, Wude brings good coffee, good food, and good company into one welcoming place.",
 ];
 
-/* =========================================================
-   FLOATING COFFEE BEANS
-   ========================================================= */
-
 const CoffeeParticles = () => {
   const particles = useMemo(() => {
     return Array.from({ length: 26 }, (_, i) => {
@@ -20,63 +16,23 @@ const CoffeeParticles = () => {
 
       return {
         id: i,
-
-        // Starting position
         x: Math.random() * 110 - 5,
         y: Math.random() * 110 - 5,
-
-        // Size based on depth
-        size:
-          depth > 0.8
-            ? Math.random() * 28 + 32
-            : depth > 0.45
-              ? Math.random() * 16 + 20
-              : Math.random() * 8 + 10,
-
-        // Animation speed
-        duration:
-          depth > 0.8
-            ? Math.random() * 10 + 18
-            : Math.random() * 10 + 14,
-
-        // Negative delay means particles are already
-        // at different points in their animation
+        size: depth > 0.8 ? Math.random() * 28 + 32 : depth > 0.45 ? Math.random() * 16 + 20 : Math.random() * 8 + 10,
+        duration: depth > 0.8 ? Math.random() * 10 + 18 : Math.random() * 10 + 14,
         delay: Math.random() * -15,
-
-        // Floating movement
         moveX: (Math.random() - 0.5) * 120,
         moveY: (Math.random() - 0.5) * 160,
-
-        // Rotation
         startRotation: Math.random() * 360,
-
-        rotation:
-          Math.random() > 0.5
-            ? Math.random() * 180 + 180
-            : -(Math.random() * 180 + 180),
-
-        // Opacity based on depth
-        opacity:
-          depth > 0.8
-            ? Math.random() * 0.2 + 0.55
-            : Math.random() * 0.25 + 0.25,
-
-        // Slight blur for distant beans
-        blur:
-          depth > 0.8
-            ? Math.random() * 1.5
-            : depth < 0.25
-              ? 0.8
-              : 0,
+        rotation: Math.random() > 0.5 ? Math.random() * 180 + 180 : -(Math.random() * 180 + 180),
+        opacity: depth > 0.8 ? Math.random() * 0.2 + 0.55 : Math.random() * 0.25 + 0.25,
+        blur: depth > 0.8 ? Math.random() * 1.5 : depth < 0.25 ? 0.8 : 0,
       };
     });
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-    >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
@@ -95,27 +51,14 @@ const CoffeeParticles = () => {
             rotate: particle.startRotation,
           }}
           animate={{
-            x: [
-              0,
-              particle.moveX,
-              particle.moveX * -0.35,
-              0,
-            ],
-
-            y: [
-              0,
-              particle.moveY,
-              particle.moveY * -0.4,
-              0,
-            ],
-
+            x: [0, particle.moveX, particle.moveX * -0.35, 0],
+            y: [0, particle.moveY, particle.moveY * -0.4, 0],
             rotate: [
               particle.startRotation,
               particle.startRotation + particle.rotation * 0.4,
               particle.startRotation + particle.rotation * 0.75,
               particle.startRotation + particle.rotation,
             ],
-
             scale: [1, 1.08, 0.96, 1],
           }}
           transition={{
@@ -125,7 +68,6 @@ const CoffeeParticles = () => {
             ease: "easeInOut",
           }}
         >
-          {/* Coffee Bean */}
           <div
             className="relative h-full w-full rounded-[50%]"
             style={{
@@ -144,7 +86,6 @@ const CoffeeParticles = () => {
                   #24130c 100%
                 )
               `,
-
               boxShadow: `
                 inset -3px -4px 6px rgba(0,0,0,0.4),
                 inset 2px 2px 4px rgba(255,255,255,0.12),
@@ -152,7 +93,6 @@ const CoffeeParticles = () => {
               `,
             }}
           >
-            {/* Coffee Bean Groove */}
             <span
               className="absolute left-1/2 top-[5%] h-[90%] w-[18%] -translate-x-1/2 rotate-[20deg] rounded-full"
               style={{
@@ -169,7 +109,6 @@ const CoffeeParticles = () => {
               }}
             />
 
-            {/* Bean Highlight */}
             <span className="absolute left-[20%] top-[18%] h-[15%] w-[20%] rounded-full bg-white/10 blur-[1px]" />
           </div>
         </motion.div>
@@ -178,13 +117,8 @@ const CoffeeParticles = () => {
   );
 };
 
-/* =========================================================
-   STORY ANIMATION VARIANTS
-   ========================================================= */
-
 const containerVariants = {
   hidden: {},
-
   visible: {
     transition: {
       staggerChildren: 0.15,
@@ -197,11 +131,9 @@ const itemVariants = {
     opacity: 0,
     y: 35,
   },
-
   visible: {
     opacity: 1,
     y: 0,
-
     transition: {
       duration: 0.8,
       ease: [0.22, 1, 0.36, 1],
@@ -209,46 +141,16 @@ const itemVariants = {
   },
 };
 
-/* =========================================================
-   OUR STORY
-   ========================================================= */
-
 const OurStory = () => {
   return (
-    <section
-      aria-labelledby="our-story-heading"
-      className="relative overflow-hidden bg-coffee-surface px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-40"
-    >
-      {/* =====================================================
-          FLOATING COFFEE BEANS
-          ===================================================== */}
-
+    <section aria-labelledby="our-story-heading" className="relative overflow-hidden bg-coffee-surface px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-40">
       <CoffeeParticles />
 
-      {/* =====================================================
-          DECORATIVE BACKGROUND
-          ===================================================== */}
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 z-0 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/3 z-0 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl"
-      />
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 z-0 h-96 w-96 rounded-full bg-ethiopian-green/5 blur-3xl"
-      />
-
-      {/* =====================================================
-          MAIN CONTENT
-          ===================================================== */}
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 z-0 h-96 w-96 rounded-full bg-ethiopian-green/5 blur-3xl" />
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-
-        {/* ===================================================
-            IMAGE
-            =================================================== */}
-
         <motion.div
           initial={{
             opacity: 0,
@@ -268,7 +170,6 @@ const OurStory = () => {
           }}
           className="relative mx-auto w-full max-w-lg lg:mx-0"
         >
-          {/* Main Image */}
           <figure className="relative overflow-hidden rounded-coffee-lg">
             <motion.img
               src="/Story/coffee-house.webp"
@@ -291,16 +192,8 @@ const OurStory = () => {
               }}
             />
 
-            {/* Image Overlay */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
-            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </figure>
-
-          {/* =================================================
-              WUDE BRAND BADGE
-              ================================================= */}
 
           <motion.div
             initial={{
@@ -329,10 +222,6 @@ const OurStory = () => {
             </span>
           </motion.div>
 
-          {/* =================================================
-              SECTION NUMBER
-              ================================================= */}
-
           <motion.span
             initial={{
               opacity: 0,
@@ -356,10 +245,6 @@ const OurStory = () => {
           </motion.span>
         </motion.div>
 
-        {/* ===================================================
-            STORY CONTENT
-            =================================================== */}
-
         <motion.article
           initial="hidden"
           whileInView="visible"
@@ -370,27 +255,13 @@ const OurStory = () => {
           variants={containerVariants}
           className="text-center lg:text-left"
         >
-          {/* =================================================
-              EYEBROW
-              ================================================= */}
-
-          <motion.div
-            variants={itemVariants}
-            className="mb-6 flex items-center justify-center gap-3 lg:justify-start"
-          >
-            <span
-              aria-hidden="true"
-              className="h-px w-8 bg-copper"
-            />
+          <motion.div variants={itemVariants} className="mb-6 flex items-center justify-center gap-3 lg:justify-start">
+            <span aria-hidden="true" className="h-px w-8 bg-copper" />
 
             <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-coffee-muted sm:text-xs">
               Our Story
             </span>
           </motion.div>
-
-          {/* =================================================
-              HEADING
-              ================================================= */}
 
           <motion.h2
             id="our-story-heading"
@@ -399,15 +270,10 @@ const OurStory = () => {
           >
             Built around
             <br />
-
             <span className="italic text-copper">
               good moments.
             </span>
           </motion.h2>
-
-          {/* =================================================
-              STORY TEXT
-              ================================================= */}
 
           <div className="mt-8 space-y-5">
             {storyLines.map((line) => (
@@ -421,18 +287,7 @@ const OurStory = () => {
             ))}
           </div>
 
-          {/* =================================================
-              DIVIDER
-              ================================================= */}
-
-          <motion.hr
-            variants={itemVariants}
-            className="mx-auto my-8 max-w-xl border-t border-coffee-dark/10 lg:mx-0"
-          />
-
-          {/* =================================================
-              BRAND STATEMENT
-              ================================================= */}
+          <motion.hr variants={itemVariants} className="mx-auto my-8 max-w-xl border-t border-coffee-dark/10 lg:mx-0" />
 
           <motion.blockquote
             variants={itemVariants}
@@ -443,14 +298,7 @@ const OurStory = () => {
             Stay for the connection."
           </motion.blockquote>
 
-          {/* =================================================
-              CTA
-              ================================================= */}
-
-          <motion.div
-            variants={itemVariants}
-            className="mt-9 flex justify-center lg:justify-start"
-          >
+          <motion.div variants={itemVariants} className="mt-9 flex justify-center lg:justify-start">
             <NavLink
               to="/story"
               aria-label="Learn more about the story behind Wude Coffee House"
@@ -458,18 +306,11 @@ const OurStory = () => {
             >
               <span>Our Story</span>
 
-              <HiArrowRight
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+              <HiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
             </NavLink>
           </motion.div>
         </motion.article>
       </div>
-
-      {/* =====================================================
-          TORN SECTION EDGE
-          ===================================================== */}
 
       <SectionEdge
         variant="torn"

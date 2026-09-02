@@ -6,22 +6,20 @@ import { Link } from "react-router-dom";
 const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
   return (
     <section
-      aria-labelledby="closing-cta-heading"
-      className="relative overflow-hidden bg-coffee-dark px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
-    >
-      {/* DECORATIVE BACKGROUND */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-copper/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-ethiopian-green/10 blur-3xl"
-      />
+  aria-labelledby="closing-cta-heading"
+  className="relative overflow-hidden bg-[#17251A] px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
+>
+     <div
+  aria-hidden="true"
+  className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl"
+/>
 
-      {/* CONTENT */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-ethiopian-green/20 blur-3xl"
+/>
+
       <div className="relative z-10 mx-auto max-w-4xl text-center">
-        {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -36,7 +34,6 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold/60" />
         </motion.div>
 
-        {/* Heading */}
         <motion.h2
           id="closing-cta-heading"
           initial={{ opacity: 0, y: 25 }}
@@ -50,7 +47,6 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
           <span className="italic text-warm-gold">Stay for the moment.</span>
         </motion.h2>
 
-        {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +58,6 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
           room for one more.
         </motion.p>
 
-        {/* CTA BUTTONS */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +87,6 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
         </motion.div>
       </div>
 
-      {/* BOTTOM DECORATION */}
       <motion.div
         aria-hidden="true"
         initial={{ scaleX: 0, opacity: 0 }}

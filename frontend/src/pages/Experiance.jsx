@@ -12,22 +12,17 @@ const Experience = () => {
     <main className="overflow-hidden">
       <SEO
         title="The Wude Experience"
-        description="Experience Wude Coffee — carefully crafted Ethiopian coffee, welcoming spaces, meaningful conversations, and moments worth slowing down for."
-        keywords="Wude Coffee experience, coffee experience Ethiopia, cafe Bahir Dar, Ethiopian coffee house"
-        url="https://https://wude-coffee.vercel.app/experience"
+        description="Discover the Wude Coffee experience in Ethiopia — authentic Ethiopian coffee, handcrafted drinks, good food, warm hospitality, and a welcoming space made for slow moments."
+        keywords="Wude Coffee experience, Wude Coffee House, Ethiopian coffee experience, Ethiopian coffee house, coffee house Ethiopia, cafe Ethiopia, Ethiopian coffee, coffee shop Ethiopia"
+        url="https://wude-coffee.vercel.app/experience"
       />
+
       <ExperienceHero />
-
       <ExperienceMoment />
-
       <ExperienceCoffee />
-
       <ExperienceFood />
-
       <ExperienceAtmosphere />
-
       <ExperienceGallery />
-
       <ExperienceCTA />
     </main>
   );

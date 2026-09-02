@@ -24,11 +24,11 @@ const HomePage = () => {
     <>
       <SEO
         title="Ethiopian Coffee & Good Moments"
-        description="Discover Wude Coffee — a modern Ethiopian coffee house serving carefully crafted coffee, breakfast, and house favorites in Bahir Dar, Ethiopia."
-        keywords="Wude Coffee, Ethiopian coffee, coffee shop Bahir Dar, cafe Bahir Dar, Ethiopian cafe, specialty coffee Ethiopia"
-        url="https://wude-coffee.vercel.app/"
+        description="Discover Wude Coffee in Bahir Dar, Ethiopia — a welcoming coffee house serving Ethiopian coffee, handcrafted drinks, breakfast, and house favorites."
+        keywords="Wude Coffee, Ethiopian coffee, coffee shop Bahir Dar, cafe Bahir Dar, Ethiopian cafe, specialty coffee Ethiopia, coffee house Bahir Dar"
+        url="/"
+        image="/wude-og.jpg"
       />
-
       <main>
         <Hero />
         <BrandIntro />

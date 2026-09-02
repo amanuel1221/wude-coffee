@@ -21,9 +21,10 @@ const Visit = () => {
     <main className="overflow-hidden">
       <SEO
         title="Visit Wude Coffee"
-        description="Plan your visit to Wude Coffee in Bahir Dar, Ethiopia. Find our location, opening hours, directions, and everything you need before your visit."
-        keywords="Wude Coffee location, Wude Coffee Bahir Dar, coffee shop Bahir Dar, cafe near me Bahir Dar"
-        url="https://wude-coffee.vercel.app/visit"
+        description="Plan your visit to Wude Coffee in Bahir Dar, Ethiopia. Find our location, opening hours, directions, and everything you need for a relaxed coffee experience."
+        keywords="Wude Coffee location, Wude Coffee Bahir Dar, coffee shop Bahir Dar, cafe Bahir Dar, Ethiopian coffee house, Wude Coffee opening hours"
+        url="/visit"
+        image="/wude-og.jpg"
       />
 
       <VisitHero />

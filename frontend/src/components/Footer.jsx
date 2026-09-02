@@ -27,17 +27,17 @@ const defaultSocialLinks = [
   {
     name: "Instagram",
     icon: FaInstagram,
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/wudecoffee27",
   },
   {
     name: "Facebook",
     icon: FaFacebookF,
-    href: "https://facebook.com",
+    href: "https://www.facebook.com/Bahirdarcoffee",
   },
   {
     name: "TikTok",
     icon: FaTiktok,
-    href: "https://tiktok.com",
+    href: "https://www.tiktok.com/@wudecoffee21",
   },
 ];
 
@@ -52,6 +52,7 @@ const Footer = ({
     "Wude Coffee House brings Ethiopian coffee culture into a warm, modern space made for gathering, slowing down, and sharing time.",
   location = "Bahir Dar, Ethiopia",
   hours = "Everyday · 8:00 — 21:00",
+  emailAddress="wudecoffee@gmail.com",
   phoneNumber = "+251 00 000 0000",
   phoneHref = "tel:+251000000000",
   navigationGroups = defaultFooterLinks,
@@ -64,9 +65,7 @@ const Footer = ({
       aria-label="Wude Coffee House footer"
       className="bg-coffee-bg text-coffee-dark"
     >
-      {/* ================================
-          BRAND INTRO
-      ================================= */}
+  
       <section className="border-b border-coffee-dark/10 px-5 py-16 sm:px-6 sm:py-20 md:px-8 md:py-24 lg:px-10">
         <div className="mx-auto max-w-7xl text-center">
           {/* Brand */}
@@ -84,7 +83,6 @@ const Footer = ({
             </span>
           </NavLink>
 
-          {/* Tagline */}
           <h2 className="mx-auto mt-8 max-w-3xl font-display text-3xl leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
             {tagline}
             <br className="hidden sm:block" />
@@ -94,19 +92,14 @@ const Footer = ({
             </span>
           </h2>
 
-          {/* Description */}
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8">
             {brandDescription}
           </p>
         </div>
       </section>
 
-      {/* ================================
-          MAIN FOOTER
-      ================================= */}
       <section className="px-5 py-14 sm:px-6 md:px-8 lg:px-10 lg:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1fr]">
-          {/* About Wude */}
           <div>
             <div className="mb-5 flex items-center gap-3">
               <span
@@ -123,7 +116,6 @@ const Footer = ({
               {aboutText}
             </p>
 
-            {/* Socials */}
             <div className="mt-7 flex items-center gap-3">
               {socials.map((social) => {
                 const Icon = social.icon;
@@ -147,7 +139,6 @@ const Footer = ({
             </div>
           </div>
 
-          {/* Navigation Groups */}
           {navigationGroups.map((group) => (
             <div key={group.title}>
               <h3 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
@@ -176,14 +167,12 @@ const Footer = ({
             </div>
           ))}
 
-          {/* Visit Wude */}
           <address className="not-italic">
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.25em] text-coffee-muted">
               Visit Wude
             </h3>
 
             <div className="mt-6 space-y-5">
-              {/* Location */}
               <div>
                 <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
                   Location
@@ -194,7 +183,7 @@ const Footer = ({
                 </p>
               </div>
 
-              {/* Hours */}
+           
               <div>
                 <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
                   Hours
@@ -205,7 +194,6 @@ const Footer = ({
                 </p>
               </div>
 
-              {/* Phone */}
               <div>
                 <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
                   Phone
@@ -217,15 +205,22 @@ const Footer = ({
                 >
                   {phoneNumber}
                 </a>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
+  Email
+</span>
+
+<a
+  href={`mailto:${emailAddress}`}
+  className="mt-1 block text-sm text-coffee-text transition-colors hover:text-ethiopian-green focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+>
+  {emailAddress}
+</a>
               </div>
             </div>
           </address>
         </div>
       </section>
 
-      {/* ================================
-          BOTTOM BAR
-      ================================= */}
       <section className="border-t border-coffee-dark/10 px-5 py-5 sm:px-6 md:px-8 lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           {/* Copyright */}
@@ -233,7 +228,6 @@ const Footer = ({
             © {year} Wude Coffee House. All rights reserved.
           </p>
 
-          {/* Legal */}
           <div className="flex items-center gap-5">
             <NavLink
               to="/privacy"
