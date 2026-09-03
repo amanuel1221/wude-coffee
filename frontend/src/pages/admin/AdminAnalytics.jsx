@@ -290,11 +290,10 @@ const AdminAnalytics = () => {
             type="button"
             onClick={() => setSelectedDays(period.days)}
             disabled={isLoading}
-            className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
-              selectedDays === period.days
+            className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${selectedDays === period.days
                 ? "bg-coffee-dark text-white"
                 : "bg-white text-coffee-muted hover:bg-coffee-surface hover:text-coffee-dark"
-            }`}
+              }`}
           >
             {period.label}
           </button>
@@ -453,9 +452,9 @@ const AdminAnalytics = () => {
               const height =
                 maxVisitors > 0
                   ? Math.max(
-                      (visitors / maxVisitors) * 100,
-                      visitors > 0 ? 4 : 0
-                    )
+                    (visitors / maxVisitors) * 100,
+                    visitors > 0 ? 4 : 0
+                  )
                   : 0;
 
               return (
@@ -511,8 +510,8 @@ const AdminAnalytics = () => {
                 const percentage =
                   totalPopularPageViews > 0
                     ? Math.round(
-                        (page.views / totalPopularPageViews) * 100
-                      )
+                      (page.views / totalPopularPageViews) * 100
+                    )
                     : 0;
 
                 return (
@@ -577,8 +576,8 @@ const AdminAnalytics = () => {
                 const percentage =
                   totalTrafficVisitors > 0
                     ? Math.round(
-                        (source.visitors / totalTrafficVisitors) * 100
-                      )
+                      (source.visitors / totalTrafficVisitors) * 100
+                    )
                     : 0;
 
                 return (

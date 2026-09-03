@@ -20,9 +20,10 @@ const Contact = () => {
     <>
       <SEO
         title="Contact Wude Coffee"
-        description="Get in touch with Wude Coffee. Send us a message, ask a question, or connect with our coffee house in Bahir Dar, Ethiopia."
-        keywords="contact Wude Coffee, Wude Coffee phone, Wude Coffee Bahir Dar, coffee shop contact Ethiopia"
-        url="https://wude-coffee.vercel.app/contact"
+        description="Get in touch with Wude Coffee in Bahir Dar, Ethiopia. Send us a message, ask a question, or connect with our coffee house."
+        keywords="contact Wude Coffee, Wude Coffee contact, Wude Coffee Bahir Dar, coffee shop Bahir Dar, Ethiopian coffee house, coffee Ethiopia"
+        url="/contact"
+        image="/wude-og.jpg"
       />
 
       <main>

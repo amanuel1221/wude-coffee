@@ -22,11 +22,11 @@ const Story = () => {
     <>
       <SEO
         title="Our Story"
-        description="Discover the story behind Wude Coffee and our connection to Ethiopia's rich coffee culture, community, and tradition."
-        keywords="Wude Coffee story, Ethiopian coffee culture, Wude Ethiopia, coffee culture Bahir Dar"
-        url="https://wude-coffee.vercel.app/story"
+        description="Discover the story behind Wude Coffee in Bahir Dar — inspired by Ethiopia's rich coffee culture, tradition, community, and the simple joy of sharing good moments."
+        keywords="Wude Coffee story, Wude Coffee Bahir Dar, Ethiopian coffee culture, Ethiopian coffee tradition, coffee culture Bahir Dar, Wude Ethiopia, Ethiopian coffee house"
+        url="/story"
+        image="/wude-og.jpg"
       />
-
       <main>
         <StoryHero />
 

@@ -27,7 +27,6 @@ const Navbar = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  /* Scroll State */
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -42,7 +41,6 @@ const Navbar = ({
     };
   }, []);
 
-  /* Close Mobile Menu on Desktop Resize */
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -57,7 +55,6 @@ const Navbar = ({
     };
   }, []);
 
-  /* Lock Body Scroll When Mobile Menu is Open */
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -76,56 +73,43 @@ const Navbar = ({
 
   return (
     <>
-      {/* =========================
-          NAVBAR
-      ========================== */}
+
       <header
-        className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${
-          isScrolled
+        className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${isScrolled
             ? "bg-coffee-light/95 shadow-lg backdrop-blur-md"
             : "bg-transparent"
-        }`}
+          }`}
       >
         <nav
           aria-label="Main navigation"
           className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-6 md:h-22 md:px-8 lg:h-24 lg:px-10"
         >
-          {/* =========================
-              BRAND LOGO
-          ========================== */}
-        {/* Brand Logo */}
-{/* =========================
-    BRAND LOGO
-========================== */}
-<NavLink
-  to="/"
-  onClick={closeMenu}
-  aria-label="Wude Coffee House Home"
-  className="group relative z-[120] flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
->
-  <div className="h-14 w-32 sm:h-16 sm:w-36 lg:h-[72px] lg:w-40">
-    <img
-      src={logoSrc}
-      alt={logoAlt}
-      decoding="async"
-      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-    />
-  </div>
-</NavLink>
 
-          {/* =========================
-              DESKTOP NAVIGATION
-          ========================== */}
+          <NavLink
+            to="/"
+            onClick={closeMenu}
+            aria-label="Wude Coffee House Home"
+            className="group relative z-[120] flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
+          >
+            <div className="h-14 w-32 sm:h-16 sm:w-36 lg:h-[72px] lg:w-40">
+              <img
+                src={logoSrc}
+                alt={logoAlt}
+                decoding="async"
+                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </NavLink>
+
           <div className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
                 className={({ isActive }) =>
-                  `group relative py-2 text-[13px] font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper ${
-                    isActive
-                      ? "text-coffee-dark"
-                      : "text-coffee-muted hover:text-coffee-dark"
+                  `group relative py-2 text-[13px] font-medium transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper ${isActive
+                    ? "text-coffee-dark"
+                    : "text-coffee-muted hover:text-coffee-dark"
                   }`
                 }
               >
@@ -135,11 +119,10 @@ const Navbar = ({
 
                     <span
                       aria-hidden="true"
-                      className={`absolute bottom-0 left-1/2 h-px -translate-x-1/2 bg-copper transition-all duration-300 ${
-                        isActive
+                      className={`absolute bottom-0 left-1/2 h-px -translate-x-1/2 bg-copper transition-all duration-300 ${isActive
                           ? "w-full"
                           : "w-0 group-hover:w-full"
-                      }`}
+                        }`}
                     />
                   </>
                 )}
@@ -147,9 +130,6 @@ const Navbar = ({
             ))}
           </div>
 
-          {/* =========================
-              DESKTOP CTA
-          ========================== */}
           <div className="hidden lg:block">
             <NavLink
               to={ctaPath}
@@ -164,9 +144,6 @@ const Navbar = ({
             </NavLink>
           </div>
 
-          {/* =========================
-              MOBILE MENU BUTTON
-          ========================== */}
           <button
             type="button"
             aria-label={
@@ -194,27 +171,20 @@ const Navbar = ({
         </nav>
       </header>
 
-      {/* =========================
-          MOBILE NAVIGATION
-      ========================== */}
       <div
         id="mobile-navigation"
-        className={`fixed inset-0 z-[90] bg-coffee-bg transition-all duration-500 lg:hidden ${
-          isMenuOpen
+        className={`fixed inset-0 z-[90] bg-coffee-bg transition-all duration-500 lg:hidden ${isMenuOpen
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0"
-        }`}
+          }`}
       >
         <div className="flex h-full w-full flex-col overflow-y-auto px-5 pb-8 pt-28 sm:px-8 sm:pt-32 md:px-12">
-          {/* =========================
-              MOBILE BRAND
-          ========================== */}
+
           <div
-            className={`mb-8 flex items-baseline transition-all duration-500 sm:mb-10 ${
-              isMenuOpen
+            className={`mb-8 flex items-baseline transition-all duration-500 sm:mb-10 ${isMenuOpen
                 ? "translate-y-0 opacity-100"
                 : "-translate-y-5 opacity-0"
-            }`}
+              }`}
           >
             <span className="font-display text-3xl font-semibold tracking-tight text-coffee-dark sm:text-4xl">
               WUDE
@@ -225,9 +195,6 @@ const Navbar = ({
             </span>
           </div>
 
-          {/* =========================
-              MOBILE NAVIGATION LINKS
-          ========================== */}
           <nav
             aria-label="Mobile navigation"
             className="flex flex-col"
@@ -242,25 +209,21 @@ const Navbar = ({
               >
                 {({ isActive }) => (
                   <>
-                    {/* NUMBER */}
                     <span
                       aria-hidden="true"
-                      className={`mr-4 min-w-[24px] font-sans text-[10px] font-medium tracking-[0.2em] sm:min-w-[30px] sm:text-xs ${
-                        isActive
+                      className={`mr-4 min-w-[24px] font-sans text-[10px] font-medium tracking-[0.2em] sm:min-w-[30px] sm:text-xs ${isActive
                           ? "text-copper"
                           : "text-coffee-muted"
-                      }`}
+                        }`}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    {/* LINK NAME */}
                     <span
-                      className={`transition-colors duration-300 ${
-                        isActive
+                      className={`transition-colors duration-300 ${isActive
                           ? "text-ethiopian-green"
                           : "text-coffee-dark group-hover:text-ethiopian-green"
-                      }`}
+                        }`}
                     >
                       {link.name}
                     </span>
@@ -268,11 +231,10 @@ const Navbar = ({
                     {/* ACTIVE INDICATOR */}
                     <span
                       aria-hidden="true"
-                      className={`ml-auto h-2 w-2 shrink-0 rounded-full bg-copper transition-all duration-300 ${
-                        isActive
+                      className={`ml-auto h-2 w-2 shrink-0 rounded-full bg-copper transition-all duration-300 ${isActive
                           ? "scale-100 opacity-100"
                           : "scale-0 opacity-0"
-                      }`}
+                        }`}
                     />
                   </>
                 )}
@@ -280,15 +242,11 @@ const Navbar = ({
             ))}
           </nav>
 
-          {/* =========================
-              MOBILE CTA
-          ========================== */}
           <div
-            className={`mt-auto pt-10 transition-all duration-500 ${
-              isMenuOpen
+            className={`mt-auto pt-10 transition-all duration-500 ${isMenuOpen
                 ? "translate-y-0 opacity-100"
                 : "translate-y-5 opacity-0"
-            }`}
+              }`}
           >
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
               {mobileCtaSubtext}

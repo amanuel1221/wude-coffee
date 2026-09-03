@@ -2,11 +2,9 @@ import PropTypes from "prop-types";
 import { useEffect, useRef, useState } from "react";
 import { HiPhoto, HiXMark } from "react-icons/hi2";
 
-const categories = ["drinks", "specials", "breakfast", "sauce"];
-
 const emptyForm = {
   name: "",
-  category: "drinks",
+  category: "",
   price: "",
   description: "",
   ingredients: "",
@@ -44,21 +42,27 @@ const MenuFormModal = ({
     if (item) {
       setForm({
         name: item.name || "",
-        category: item.category || "drinks",
-        price: item.price !== undefined && item.price !== null ? item.price : "",
+        category: item.category || "",
+        price:
+          item.price !== undefined && item.price !== null
+            ? item.price
+            : "",
         description: item.description || "",
         ingredients: Array.isArray(item.ingredients)
           ? item.ingredients.join(", ")
           : item.ingredients || "",
         image: item.image || "",
         imageFile: null,
-        isAvailable: item.isAvailable ?? item.available ?? true,
+        isAvailable:
+          item.isAvailable ?? item.available ?? true,
       });
+
       setPreview(item.image || "");
     } else {
       setForm(emptyForm);
       setPreview("");
     }
+
     setError("");
   }, [isOpen, item]);
 
@@ -76,15 +80,20 @@ const MenuFormModal = ({
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen, isSaving]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
+
     setForm((current) => ({
       ...current,
       [name]: value,
     }));
+
     setError("");
   };
 
@@ -93,10 +102,13 @@ const MenuFormModal = ({
       ...current,
       isAvailable: event.target.checked,
     }));
+
+    setError("");
   };
 
   const handleImageChange = (event) => {
     const file = event.target.files?.[0];
+
     if (!file) return;
 
     const allowedTypes = [
@@ -107,13 +119,17 @@ const MenuFormModal = ({
     ];
 
     if (!allowedTypes.includes(file.type)) {
-      setError("Please select a JPG, PNG, WEBP, or AVIF image.");
+      setError(
+        "Please select a JPG, PNG, WEBP, or AVIF image."
+      );
+
       event.target.value = "";
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
       setError("Image must be smaller than 5MB.");
+
       event.target.value = "";
       return;
     }
@@ -121,21 +137,25 @@ const MenuFormModal = ({
     cleanupObjectUrl();
 
     const objectUrl = URL.createObjectURL(file);
+
     objectUrlRef.current = objectUrl;
 
     setForm((current) => ({
       ...current,
       imageFile: file,
     }));
+
     setPreview(objectUrl);
     setError("");
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+
     if (isSaving) return;
 
     const name = form.name.trim();
+    const category = form.category.trim().toLowerCase();
     const description = form.description.trim();
     const price = Number(form.price);
 
@@ -144,7 +164,16 @@ const MenuFormModal = ({
       return;
     }
 
-    if (form.price === "" || Number.isNaN(price) || price < 0) {
+    if (!category) {
+      setError("Category is required.");
+      return;
+    }
+
+    if (
+      form.price === "" ||
+      Number.isNaN(price) ||
+      price < 0
+    ) {
       setError("Please enter a valid price.");
       return;
     }
@@ -161,8 +190,8 @@ const MenuFormModal = ({
 
     const menuItem = {
       ...(item || {}),
-      category: form.category,
       name,
+      category,
       price,
       description,
       ingredients,
@@ -178,9 +207,11 @@ const MenuFormModal = ({
     if (isSaving) return;
 
     cleanupObjectUrl();
+
     setForm(emptyForm);
     setPreview("");
     setError("");
+
     onClose();
   };
 
@@ -192,21 +223,27 @@ const MenuFormModal = ({
       aria-modal="true"
       aria-labelledby="menu-modal-title"
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-sm sm:p-6"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) handleClose();
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          handleClose();
+        }
       }}
     >
       <div className="my-auto w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+        {/* HEADER */}
         <div className="flex items-center justify-between border-b border-coffee-dark/10 px-5 py-4 sm:px-6">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-copper">
               Menu Management
             </p>
+
             <h2
               id="menu-modal-title"
               className="mt-1 font-display text-2xl text-coffee-dark"
             >
-              {isEditing ? "Edit Menu Item" : "Add Menu Item"}
+              {isEditing
+                ? "Edit Menu Item"
+                : "Add Menu Item"}
             </h2>
           </div>
 
@@ -221,10 +258,12 @@ const MenuFormModal = ({
           </button>
         </div>
 
+        {/* FORM */}
         <form
           onSubmit={handleSubmit}
           className="max-h-[80vh] overflow-y-auto p-5 sm:p-6"
         >
+          {/* ERROR */}
           {error && (
             <div
               role="alert"
@@ -235,6 +274,7 @@ const MenuFormModal = ({
           )}
 
           <div className="grid gap-5 sm:grid-cols-2">
+            {/* NAME */}
             <div className="sm:col-span-2">
               <label
                 htmlFor="menu-name"
@@ -242,6 +282,7 @@ const MenuFormModal = ({
               >
                 Item Name
               </label>
+
               <input
                 id="menu-name"
                 name="name"
@@ -255,6 +296,7 @@ const MenuFormModal = ({
               />
             </div>
 
+            {/* DYNAMIC CATEGORY */}
             <div>
               <label
                 htmlFor="menu-category"
@@ -262,22 +304,28 @@ const MenuFormModal = ({
               >
                 Category
               </label>
-              <select
+
+              <input
                 id="menu-category"
                 name="category"
+                type="text"
                 value={form.category}
                 onChange={handleChange}
+                placeholder="Drinks"
+                autoComplete="off"
                 disabled={isSaving}
-                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm capitalize text-coffee-dark outline-none focus:border-ethiopian-green disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {categories.map((category) => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
-                ))}
-              </select>
+                maxLength={50}
+                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm text-coffee-dark outline-none transition placeholder:text-coffee-muted/50 focus:border-ethiopian-green focus:ring-2 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
+                required
+              />
+
+              <p className="mt-2 text-[10px] leading-5 text-coffee-muted">
+                Enter any category, such as Drinks, Breakfast,
+                Desserts, Lunch, or Specials.
+              </p>
             </div>
 
+            {/* PRICE */}
             <div>
               <label
                 htmlFor="menu-price"
@@ -285,6 +333,7 @@ const MenuFormModal = ({
               >
                 Price · ETB
               </label>
+
               <input
                 id="menu-price"
                 name="price"
@@ -295,11 +344,12 @@ const MenuFormModal = ({
                 onChange={handleChange}
                 placeholder="120"
                 disabled={isSaving}
-                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm text-coffee-dark outline-none focus:border-ethiopian-green disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm text-coffee-dark outline-none focus:border-ethiopian-green focus:ring-2 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
                 required
               />
             </div>
 
+            {/* IMAGE */}
             <div className="sm:col-span-2">
               <label
                 htmlFor="menu-image"
@@ -307,18 +357,25 @@ const MenuFormModal = ({
               >
                 Food Image
               </label>
+
               <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-coffee-surface">
                   {preview ? (
                     <img
                       src={preview}
-                      alt={form.name || "Menu preview"}
+                      alt={
+                        form.name ||
+                        "Menu preview"
+                      }
                       className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center text-coffee-muted">
                       <HiPhoto className="text-3xl" />
-                      <span className="mt-2 text-[10px]">No image</span>
+
+                      <span className="mt-2 text-[10px]">
+                        No image
+                      </span>
                     </div>
                   )}
                 </div>
@@ -328,23 +385,27 @@ const MenuFormModal = ({
                     id="menu-image"
                     name="image"
                     type="file"
-                    accept="image/jpeg, image/png, image/webp, image/avif"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
                     onChange={handleImageChange}
                     disabled={isSaving}
                     className="block w-full cursor-pointer rounded-xl border border-coffee-dark/10 bg-coffee-surface text-xs text-coffee-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-ethiopian-green file:px-4 file:py-3 file:text-xs file:font-semibold file:text-white hover:file:bg-coffee-dark"
                   />
+
                   <p className="mt-3 text-[10px] leading-5 text-coffee-muted">
                     JPG, PNG, WEBP, or AVIF · Maximum 5MB.
                   </p>
+
                   {isEditing && (
                     <p className="mt-1 text-[10px] leading-5 text-coffee-muted">
-                      Select a new image only when you want to replace the current image.
+                      Select a new image only when you want
+                      to replace the current image.
                     </p>
                   )}
                 </div>
               </div>
             </div>
 
+            {/* DESCRIPTION */}
             <div className="sm:col-span-2">
               <label
                 htmlFor="menu-description"
@@ -352,6 +413,7 @@ const MenuFormModal = ({
               >
                 Description
               </label>
+
               <textarea
                 id="menu-description"
                 name="description"
@@ -364,11 +426,13 @@ const MenuFormModal = ({
                 className="w-full resize-none rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm leading-6 text-coffee-dark outline-none focus:border-ethiopian-green focus:ring-2 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
                 required
               />
+
               <p className="mt-1 text-right text-[9px] text-coffee-muted/60">
                 {form.description.length}/1000
               </p>
             </div>
 
+            {/* INGREDIENTS */}
             <div className="sm:col-span-2">
               <label
                 htmlFor="menu-ingredients"
@@ -376,6 +440,7 @@ const MenuFormModal = ({
               >
                 Ingredients
               </label>
+
               <input
                 id="menu-ingredients"
                 name="ingredients"
@@ -384,13 +449,15 @@ const MenuFormModal = ({
                 onChange={handleChange}
                 placeholder="Ethiopian coffee, steamed milk, milk foam"
                 disabled={isSaving}
-                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm text-coffee-dark outline-none focus:border-ethiopian-green disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-3.5 text-sm text-coffee-dark outline-none focus:border-ethiopian-green focus:ring-2 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
               />
+
               <p className="mt-2 text-[10px] text-coffee-muted">
                 Separate ingredients with commas.
               </p>
             </div>
 
+            {/* AVAILABILITY */}
             <div className="sm:col-span-2">
               <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-coffee-dark/10 bg-coffee-surface px-4 py-4">
                 <input
@@ -400,18 +467,22 @@ const MenuFormModal = ({
                   disabled={isSaving}
                   className="h-4 w-4 accent-[#2F6B3C]"
                 />
+
                 <span>
                   <span className="block text-sm font-semibold text-coffee-dark">
                     Available on menu
                   </span>
+
                   <span className="mt-0.5 block text-[10px] leading-5 text-coffee-muted">
-                    Turn this off when the item is temporarily unavailable.
+                    Turn this off when the item is temporarily
+                    unavailable.
                   </span>
                 </span>
               </label>
             </div>
           </div>
 
+          {/* ACTIONS */}
           <div className="mt-7 flex flex-col-reverse gap-3 border-t border-coffee-dark/10 pt-5 sm:flex-row sm:justify-end">
             <button
               type="button"
@@ -430,10 +501,17 @@ const MenuFormModal = ({
               {isSaving ? (
                 <>
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                  {isEditing ? "Saving..." : "Adding..."}
+
+                  {isEditing
+                    ? "Saving..."
+                    : "Adding..."}
                 </>
               ) : (
-                <>{isEditing ? "Save Changes" : "Add Menu Item"}</>
+                <>
+                  {isEditing
+                    ? "Save Changes"
+                    : "Add Menu Item"}
+                </>
               )}
             </button>
           </div>
@@ -441,7 +519,7 @@ const MenuFormModal = ({
       </div>
     </div>
   );
-}
+};
 
 MenuFormModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,

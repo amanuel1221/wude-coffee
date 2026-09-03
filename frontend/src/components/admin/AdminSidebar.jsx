@@ -7,12 +7,12 @@ import {
   HiCake,
   HiChatBubbleLeftRight,
   HiChartBar,
+  HiStar,
   HiXMark,
   HiArrowTopRightOnSquare,
 } from "react-icons/hi2";
 
 import { getUnreadMessageCount } from "../../api/message";
-
 
 const adminLinks = [
   {
@@ -26,6 +26,11 @@ const adminLinks = [
     icon: HiCake,
   },
   {
+    name: "Reviews",
+    path: "/admin/reviews",
+    icon: HiStar,
+  },
+  {
     name: "Messages",
     path: "/admin/messages",
     icon: HiChatBubbleLeftRight,
@@ -37,17 +42,10 @@ const adminLinks = [
   },
 ];
 
+const AdminSidebar = ({ isOpen, onClose }) => {
+  const [unreadCount, setUnreadCount] = useState(0);
 
-const AdminSidebar = ({
-  isOpen,
-  onClose,
-}) => {
-  const [unreadCount, setUnreadCount] =
-    useState(0);
-
-  const [isLoadingCount, setIsLoadingCount] =
-    useState(true);
-
+  const [isLoadingCount, setIsLoadingCount] = useState(true);
 
   // ========================================
   // LOAD UNREAD MESSAGE COUNT
@@ -58,23 +56,18 @@ const AdminSidebar = ({
 
     const loadUnreadCount = async () => {
       try {
-        const response =
-          await getUnreadMessageCount();
+        const response = await getUnreadMessageCount();
 
         if (!isMounted) {
           return;
         }
 
         const count = Number(
-          response?.count ??
-            response?.unreadCount ??
-            0
+          response?.count ?? response?.unreadCount ?? 0
         );
 
         setUnreadCount(
-          Number.isFinite(count)
-            ? count
-            : 0
+          Number.isFinite(count) ? count : 0
         );
       } catch (error) {
         console.error(
@@ -99,14 +92,11 @@ const AdminSidebar = ({
     };
   }, []);
 
-
   // ========================================
-  // BADGE
+  // MESSAGE BADGE
   // ========================================
 
-  const renderMessageBadge = (
-    isActive
-  ) => {
+  const renderMessageBadge = (isActive) => {
     if (isLoadingCount) {
       return (
         <span
@@ -154,13 +144,10 @@ const AdminSidebar = ({
           }
         `}
       >
-        {unreadCount > 99
-          ? "99+"
-          : unreadCount}
+        {unreadCount > 99 ? "99+" : unreadCount}
       </span>
     );
   };
-
 
   return (
     <>
@@ -189,7 +176,6 @@ const AdminSidebar = ({
           }
         `}
       />
-
 
       {/* =========================================
           SIDEBAR
@@ -223,7 +209,6 @@ const AdminSidebar = ({
           }
         `}
       >
-
         {/* =========================================
             SIDEBAR HEADER
         ========================================== */}
@@ -275,19 +260,21 @@ const AdminSidebar = ({
               "
             >
               <div className="h-14 w-32 sm:h-16 sm:w-36 lg:h-[72px] lg:w-40">
-    
-    
-  
-              <img
-                src="/ss.svg"
-                alt="Wude Coffee Logo"
-                width="44"
-                height="44"
-                decoding="async"
-                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-
-                
-              />
+                <img
+                  src="/ss.svg"
+                  alt="Wude Coffee Logo"
+                  width="44"
+                  height="44"
+                  decoding="async"
+                  className="
+                    h-full
+                    w-full
+                    object-contain
+                    transition-transform
+                    duration-500
+                    group-hover:scale-105
+                  "
+                />
               </div>
             </div>
 
@@ -319,7 +306,6 @@ const AdminSidebar = ({
               </p>
             </div>
           </NavLink>
-
 
           {/* Mobile close */}
 
@@ -355,7 +341,6 @@ const AdminSidebar = ({
           </button>
         </div>
 
-
         {/* =========================================
             NAVIGATION
         ========================================== */}
@@ -388,119 +373,103 @@ const AdminSidebar = ({
               space-y-1
             "
           >
-            {adminLinks.map(
-              (link) => {
-                const Icon = link.icon;
+            {adminLinks.map((link) => {
+              const Icon = link.icon;
 
-                return (
-                  <NavLink
-                    key={link.path}
-                    to={link.path}
-                    end={
-                      link.path ===
-                      "/admin"
-                    }
-                    onClick={onClose}
-                    className={({
-                      isActive,
-                    }) =>
-                      `
-                        group
-                        relative
-                        flex
-                        items-center
-                        gap-3
-                        rounded-lg
-                        px-4
-                        py-3
-                        text-sm
-                        font-medium
-                        transition-all
-                        duration-200
+              return (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  end={link.path === "/admin"}
+                  onClick={onClose}
+                  className={({ isActive }) =>
+                    `
+                      group
+                      relative
+                      flex
+                      items-center
+                      gap-3
+                      rounded-lg
+                      px-4
+                      py-3
+                      text-sm
+                      font-medium
+                      transition-all
+                      duration-200
 
-                        focus:outline-none
-                        focus-visible:ring-2
-                        focus-visible:ring-copper
+                      focus:outline-none
+                      focus-visible:ring-2
+                      focus-visible:ring-copper
 
-                        ${
-                          isActive
-                            ? "bg-ethiopian-green/10 text-ethiopian-green"
-                            : "text-coffee-muted hover:bg-coffee-surface hover:text-coffee-dark"
-                        }
-                      `
-                    }
-                  >
-                    {({
-                      isActive,
-                    }) => (
-                      <>
-                        {/* Active indicator */}
+                      ${
+                        isActive
+                          ? "bg-ethiopian-green/10 text-ethiopian-green"
+                          : "text-coffee-muted hover:bg-coffee-surface hover:text-coffee-dark"
+                      }
+                    `
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {/* Active indicator */}
 
-                        <span
-                          aria-hidden="true"
-                          className={`
-                            absolute
-                            left-0
-                            top-1/2
-                            h-6
-                            w-1
-                            -translate-y-1/2
-                            rounded-r-full
-                            bg-ethiopian-green
-                            transition-all
-                            duration-200
+                      <span
+                        aria-hidden="true"
+                        className={`
+                          absolute
+                          left-0
+                          top-1/2
+                          h-6
+                          w-1
+                          -translate-y-1/2
+                          rounded-r-full
+                          bg-ethiopian-green
+                          transition-all
+                          duration-200
 
-                            ${
-                              isActive
-                                ? "opacity-100"
-                                : "opacity-0"
-                            }
-                          `}
-                        />
-
-
-                        {/* Icon */}
-
-                        <Icon
-                          aria-hidden="true"
-                          className={`
-                            shrink-0
-                            text-lg
-                            transition-colors
-                            duration-200
-
-                            ${
-                              isActive
-                                ? "text-ethiopian-green"
-                                : "text-coffee-muted group-hover:text-coffee-dark"
-                            }
-                          `}
-                        />
-
-
-                        {/* Name */}
-
-                        <span className="truncate">
-                          {link.name}
-                        </span>
-
-
-                        {/* Message count */}
-
-                        {link.name ===
-                          "Messages" &&
-                          renderMessageBadge(
+                          ${
                             isActive
-                          )}
-                      </>
-                    )}
-                  </NavLink>
-                );
-              }
-            )}
+                              ? "opacity-100"
+                              : "opacity-0"
+                          }
+                        `}
+                      />
+
+                      {/* Icon */}
+
+                      <Icon
+                        aria-hidden="true"
+                        className={`
+                          shrink-0
+                          text-lg
+                          transition-colors
+                          duration-200
+
+                          ${
+                            isActive
+                              ? "text-ethiopian-green"
+                              : "text-coffee-muted group-hover:text-coffee-dark"
+                          }
+                        `}
+                      />
+
+                      {/* Name */}
+
+                      <span className="truncate">
+                        {link.name}
+                      </span>
+
+                      {/* Message count */}
+
+                      {link.name === "Messages" &&
+                        renderMessageBadge(isActive)}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
           </nav>
         </div>
-
 
         {/* =========================================
             BOTTOM
@@ -589,7 +558,6 @@ const AdminSidebar = ({
             </span>
           </NavLink>
 
-
           <div className="mt-3 px-3">
             <p
               className="
@@ -603,20 +571,14 @@ const AdminSidebar = ({
             </p>
           </div>
         </div>
-
       </aside>
     </>
   );
 };
 
-
 AdminSidebar.propTypes = {
-  isOpen:
-    PropTypes.bool.isRequired,
-
-  onClose:
-    PropTypes.func.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
 };
-
 
 export default AdminSidebar;

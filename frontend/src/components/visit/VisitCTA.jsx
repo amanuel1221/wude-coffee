@@ -23,7 +23,6 @@ const VisitCTA = ({
       aria-labelledby="visit-cta-heading"
       className="relative overflow-hidden bg-ethiopian-green px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-36 lg:px-10 lg:py-44"
     >
-      {/* Decorative Background Elements */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full border border-white/10 sm:h-96 sm:w-96"
@@ -37,9 +36,7 @@ const VisitCTA = ({
         className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-warm-gold/10 blur-3xl"
       />
 
-      {/* Content Container */}
       <div className="relative z-10 mx-auto max-w-5xl text-center">
-        {/* Eyebrow Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -54,7 +51,6 @@ const VisitCTA = ({
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold" />
         </motion.div>
 
-        {/* Heading */}
         <motion.h2
           id="visit-cta-heading"
           initial={{ opacity: 0, y: 30 }}
@@ -72,7 +68,6 @@ const VisitCTA = ({
           <span className="italic text-warm-gold">{italicTitle}</span>
         </motion.h2>
 
-        {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,7 +78,6 @@ const VisitCTA = ({
           {description}
         </motion.p>
 
-        {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -115,7 +109,6 @@ const VisitCTA = ({
           )}
         </motion.div>
 
-        {/* Bottom Decorative Phrase */}
         {footerPhrase && (
           <motion.div
             initial={{ opacity: 0 }}

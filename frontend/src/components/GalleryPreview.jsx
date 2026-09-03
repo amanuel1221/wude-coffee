@@ -63,7 +63,6 @@ const GalleryPreview = () => {
       aria-labelledby="gallery-preview-heading"
       className="relative overflow-hidden bg-coffee-bg px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
-      {/* Decorative Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-96 -translate-x-1/2 rounded-full bg-warm-gold/5 blur-3xl"
@@ -71,7 +70,6 @@ const GalleryPreview = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl">
 
-        {/* Header */}
         <motion.header
           initial="hidden"
           whileInView="visible"
@@ -82,7 +80,6 @@ const GalleryPreview = () => {
           variants={containerVariants}
           className="mb-12 text-center md:mb-16"
         >
-          {/* Eyebrow */}
           <motion.div
             variants={itemVariants}
             className="mb-5 flex items-center justify-center gap-3"
@@ -102,7 +99,6 @@ const GalleryPreview = () => {
             />
           </motion.div>
 
-          {/* Heading */}
           <motion.h2
             id="gallery-preview-heading"
             variants={itemVariants}
@@ -115,7 +111,6 @@ const GalleryPreview = () => {
             </span>
           </motion.h2>
 
-          {/* Short Description */}
           <motion.p
             variants={itemVariants}
             className="mx-auto mt-6 max-w-lg text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8"
@@ -124,7 +119,6 @@ const GalleryPreview = () => {
           </motion.p>
         </motion.header>
 
-        {/* Gallery */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -142,7 +136,6 @@ const GalleryPreview = () => {
               variants={itemVariants}
               className={`group relative overflow-hidden rounded-coffee-md ${item.className}`}
             >
-              {/* Image */}
               <motion.img
                 src={item.image}
                 alt={item.alt}
@@ -158,13 +151,11 @@ const GalleryPreview = () => {
                 }}
               />
 
-              {/* Hover Overlay */}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-black/0 transition-all duration-500 group-hover:bg-black/25"
               />
 
-              {/* Number */}
               <figcaption
                 aria-hidden="true"
                 className="absolute left-4 top-4 font-display text-lg text-white/0 transition-all duration-500 group-hover:text-white/80"
@@ -172,7 +163,6 @@ const GalleryPreview = () => {
                 0{index + 1}
               </figcaption>
 
-              {/* Arrow */}
               <div
                 aria-hidden="true"
                 className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-3 items-center justify-center rounded-full bg-white text-coffee-dark opacity-0 shadow-sm transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
@@ -218,7 +208,6 @@ const GalleryPreview = () => {
         </motion.div>
       </div>
 
-      {/* Section Edge */}
       <SectionEdge
         variant="wave"
         color="text-coffee-surface"

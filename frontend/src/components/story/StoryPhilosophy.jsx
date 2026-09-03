@@ -41,9 +41,7 @@ const StoryPhilosophy = ({
       className="overflow-hidden bg-coffee-bg px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Intro Section */}
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          {/* Eyebrow Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +56,6 @@ const StoryPhilosophy = ({
             </div>
           </motion.div>
 
-          {/* Main Heading & Intro Body */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -80,7 +77,6 @@ const StoryPhilosophy = ({
           </motion.div>
         </div>
 
-        {/* Principles List */}
         <div className="mt-16 border-t border-coffee-dark/10 md:mt-24">
           {principles.map((principle, index) => (
             <motion.article
@@ -95,14 +91,12 @@ const StoryPhilosophy = ({
               }}
               className="group grid gap-6 border-b border-coffee-dark/10 py-10 md:grid-cols-[100px_0.8fr_1.2fr] md:items-center md:gap-10 md:py-14 lg:grid-cols-[120px_0.8fr_1.2fr] lg:gap-16"
             >
-              {/* Number Accent */}
               <div>
                 <span className="block font-display text-3xl text-copper transition-transform duration-500 group-hover:translate-x-2 md:text-4xl">
                   {principle.number}
                 </span>
               </div>
 
-              {/* Principle Title & Subtitle */}
               <div>
                 <h3 className="font-display text-4xl text-coffee-dark transition-colors duration-300 group-hover:text-copper sm:text-5xl md:text-6xl">
                   {principle.title}
@@ -113,7 +107,6 @@ const StoryPhilosophy = ({
                 </p>
               </div>
 
-              {/* Principle Description */}
               <div className="max-w-xl">
                 <p className="text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8">
                   {principle.description}
@@ -123,7 +116,6 @@ const StoryPhilosophy = ({
           ))}
         </div>
 
-        {/* Bottom Statement / Closing Quote */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

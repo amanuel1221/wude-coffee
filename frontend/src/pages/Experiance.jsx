@@ -14,7 +14,8 @@ const Experience = () => {
         title="The Wude Experience"
         description="Discover the Wude Coffee experience in Ethiopia — authentic Ethiopian coffee, handcrafted drinks, good food, warm hospitality, and a welcoming space made for slow moments."
         keywords="Wude Coffee experience, Wude Coffee House, Ethiopian coffee experience, Ethiopian coffee house, coffee house Ethiopia, cafe Ethiopia, Ethiopian coffee, coffee shop Ethiopia"
-        url="https://wude-coffee.vercel.app/experience"
+        url="/experience"
+        image="/wude-og.jpg"
       />
 
       <ExperienceHero />

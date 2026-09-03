@@ -219,9 +219,7 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* CONTENT GRID */}
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
-        {/* RECENT MESSAGES */}
         <div className="rounded-2xl border border-coffee-dark/10 bg-white">
           <div className="flex items-center justify-between border-b border-coffee-dark/10 p-5">
             <div>
@@ -259,9 +257,9 @@ const AdminDashboard = () => {
                   message.name?.charAt(0)?.toUpperCase() || "?";
                 const createdDate = message.createdAt
                   ? new Date(message.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                    })
+                    month: "short",
+                    day: "numeric",
+                  })
                   : message.date || "";
 
                 return (

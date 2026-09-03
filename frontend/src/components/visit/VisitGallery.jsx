@@ -53,7 +53,6 @@ const VisitGallery = ({
       className="overflow-hidden bg-coffee-dark px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -82,14 +81,12 @@ const VisitGallery = ({
           </p>
         </motion.div>
 
-        {/* Gallery Grid */}
         <div className="grid gap-4 md:grid-cols-12 md:grid-rows-[300px_300px_260px] lg:grid-rows-[360px_360px_300px]">
           {images.map((item, index) => (
             <GalleryItem key={item.id} item={item} index={index} />
           ))}
         </div>
 
-        {/* Closing Footer Phrase */}
         {footerPhrase && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -127,7 +124,6 @@ VisitGallery.propTypes = {
   footerPhrase: PropTypes.string,
 };
 
-/* Reusable Gallery Item Component */
 const GalleryItem = ({ item, index }) => {
   return (
     <motion.div
@@ -143,7 +139,6 @@ const GalleryItem = ({ item, index }) => {
         item.className || ""
       }`}
     >
-      {/* Background Image */}
       <img
         src={item.image}
         alt={`${item.label} - ${item.title}`}
@@ -151,13 +146,11 @@ const GalleryItem = ({ item, index }) => {
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
 
-      {/* Gradient Overlay */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"
       />
 
-      {/* Text Overlay */}
       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-8">
         <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-warm-gold">
           {item.label}

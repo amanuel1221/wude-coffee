@@ -14,6 +14,7 @@ import AdminMessages from "../pages/admin/AdminMessages";
 import AdminMenu from "../pages/admin/AdminMenu";
 import AdminAnalytics from "../pages/admin/AdminAnalytics";
 import AdminLogin from "../pages/admin/AdminLogin";
+import Reviews from "../components/admin/Reviews";
 
 const AppRoutes = () => {
   return (
@@ -38,6 +39,7 @@ const AppRoutes = () => {
             <Route path="messages" element={<AdminMessages />} />
             <Route path="menu" element={<AdminMenu />} />
             <Route path="analytics" element={<AdminAnalytics />} />
+            <Route path="reviews" element={<Reviews/>}/>
           </Route>
         </Route>
       </Routes>

@@ -12,7 +12,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
       itemType="https://schema.org/CafeOrCoffeeShop"
       className="relative overflow-hidden bg-coffee-dark px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
-      {/* Decorative glow */}
 
       <div
         aria-hidden="true"
@@ -25,10 +24,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-
-        {/* --------------------------------
-            Header
-        -------------------------------- */}
 
         <motion.header
           initial={{ opacity: 0, y: 35 }}
@@ -76,15 +71,7 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
           </p>
         </motion.header>
 
-        {/* --------------------------------
-            Main Visit Card
-        -------------------------------- */}
-
         <div className="grid grid-cols-1 overflow-hidden rounded-coffee-lg bg-coffee-surface lg:grid-cols-[1.15fr_0.85fr]">
-
-          {/* --------------------------------
-              Image
-          -------------------------------- */}
 
           <motion.figure
             initial={{
@@ -105,7 +92,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
             }}
             className="relative min-h-[420px] overflow-hidden md:min-h-[520px] lg:min-h-[600px]"
           >
-            {/* Slow moving image */}
 
             <motion.img
               src="/Story/coffee-house.webp"
@@ -135,8 +121,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
               className="absolute inset-0 h-[104%] w-full object-cover"
             />
 
-            {/* Slow continuous movement */}
-
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0"
@@ -153,15 +137,10 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
               }}
             />
 
-            {/* Image overlay */}
-
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"
             />
-
-            {/* Image caption */}
-
             <figcaption className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-8">
               <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/60">
                 WUDE COFFEE HOUSE
@@ -175,10 +154,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
               </p>
             </figcaption>
           </motion.figure>
-
-          {/* --------------------------------
-              Information
-          -------------------------------- */}
 
           <motion.address
             initial={{
@@ -200,9 +175,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
             }}
             className="flex flex-col justify-center px-6 py-12 not-italic sm:px-10 sm:py-14 md:px-14 md:py-16"
           >
-            {/* --------------------------------
-                Location
-            -------------------------------- */}
 
             <div className="flex gap-4">
               <div
@@ -237,16 +209,12 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
               </div>
             </div>
 
-            {/* Divider */}
 
             <div
               aria-hidden="true"
               className="my-8 h-px bg-coffee-dark/10"
             />
 
-            {/* --------------------------------
-                Opening Hours
-            -------------------------------- */}
 
             <div className="flex gap-4">
               <div
@@ -289,16 +257,10 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
               </div>
             </div>
 
-            {/* Divider */}
-
             <div
               aria-hidden="true"
               className="my-8 h-px bg-coffee-dark/10"
             />
-
-            {/* --------------------------------
-                Contact
-            -------------------------------- */}
 
             <div className="flex gap-4">
               <div
@@ -323,10 +285,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
                 </a>
               </div>
             </div>
-
-            {/* --------------------------------
-                Buttons
-            -------------------------------- */}
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a
@@ -356,9 +314,6 @@ const VisitWude = ({ edgeVariant = "torn", showEdge = true }) => {
         </div>
       </div>
 
-      {/* --------------------------------
-          Section Edge
-      -------------------------------- */}
 
       {showEdge && (
         <SectionEdge

@@ -1,12 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
-import { HiXMark } from "react-icons/hi2";
+import { HiXMark, HiStar, HiOutlineStar } from "react-icons/hi2";
+
+import { getMenuItemReviews, getMenuItemRating } from "../../api/reviews";
+import ReviewModal from "./ReviewModal";
 
 const MenuItemModal = ({ item, onClose }) => {
-  /* =========================================
-     LOCK BODY SCROLL & ESCAPE KEY
-  ========================================== */
+  const [reviews, setReviews] = useState([]);
+  const [averageRating, setAverageRating] = useState(0);
+  const [reviewCount, setReviewCount] = useState(0);
+
+  const [isReviewsLoading, setIsReviewsLoading] = useState(false);
+  const [reviewsError, setReviewsError] = useState("");
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
 
   useEffect(() => {
     if (!item) return;
@@ -27,157 +34,267 @@ const MenuItemModal = ({ item, onClose }) => {
     };
   }, [item, onClose]);
 
+  const loadReviews = async () => {
+    const menuItemId = item?._id || item?.id;
+
+    if (!menuItemId) return;
+
+    try {
+      setIsReviewsLoading(true);
+      setReviewsError("");
+
+      const [reviewsResponse, ratingResponse] = await Promise.all([
+        getMenuItemReviews(menuItemId),
+        getMenuItemRating(menuItemId),
+      ]);
+
+      setReviews(reviewsResponse?.reviews || []);
+      setAverageRating(Number(ratingResponse?.averageRating || 0));
+      setReviewCount(Number(ratingResponse?.reviewCount || 0));
+    } catch (error) {
+      console.error("Failed to load menu reviews:", error);
+      setReviewsError(
+        error.message || "Unable to load reviews right now."
+      );
+    } finally {
+      setIsReviewsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!item?._id && !item?.id) return;
+    loadReviews();
+  }, [item]);
+
+  const renderStars = (rating, size = "text-base") => {
+    return (
+      <div
+        className={`flex items-center gap-0.5 ${size}`}
+        aria-label={`${rating} out of 5 stars`}
+      >
+        {[1, 2, 3, 4, 5].map((star) =>
+          star <= Math.round(rating) ? (
+            <HiStar key={star} aria-hidden="true" className="text-amber-400" />
+          ) : (
+            <HiOutlineStar
+              key={star}
+              aria-hidden="true"
+              className="text-stone-300"
+            />
+          )
+        )}
+      </div>
+    );
+  };
+
+  const handleReviewSubmitted = async () => {
+    await loadReviews();
+  };
+
   return (
-    <AnimatePresence>
-      {item && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-item-title"
-          aria-describedby="modal-item-description"
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-6 lg:p-10"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              onClose();
-            }
-          }}
-        >
-          {/* MODAL CARD */}
+    <>
+      <AnimatePresence>
+        {item && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 40, scale: 0.98 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-[24px] bg-coffee-bg shadow-coffee-medium sm:max-w-3xl sm:rounded-coffee-xl lg:max-h-[85vh] lg:max-w-5xl lg:flex-row"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-item-title"
+            className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) {
+                onClose();
+              }
+            }}
           >
-            {/* CLOSE BUTTON */}
-            <button
-              type="button"
-              aria-label="Close item details"
-              onClick={onClose}
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-coffee-white/90 text-coffee-dark shadow-coffee-soft transition-all duration-300 hover:bg-coffee hover:text-coffee-white focus:outline-none focus:ring-2 focus:ring-copper sm:right-5 sm:top-5"
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 30 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-[#F8F6F0] shadow-xl sm:max-w-2xl sm:rounded-3xl"
             >
-              <HiXMark aria-hidden="true" className="text-xl" />
-            </button>
-
-            {/* IMAGE SECTION */}
-            <div className="relative h-64 shrink-0 overflow-hidden bg-coffee-surface sm:h-80 lg:h-auto lg:w-1/2">
-              <motion.img
-                initial={{ scale: 1.05 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.8 }}
-                src={item.image}
-                alt={item.name}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-
-              {/* Image Overlay */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
-              />
-
-              {/* Category Badge */}
-              <div className="absolute bottom-5 left-5 rounded-full bg-black/30 px-3 py-1.5 backdrop-blur-md">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white">
-                  {item.category}
-                </span>
-              </div>
-            </div>
-
-            {/* CONTENT SECTION */}
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 py-7 sm:px-8 sm:py-9 lg:w-1/2 lg:px-10 lg:py-12">
-              {/* Eyebrow */}
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-                Wude Menu
-              </span>
-
-              {/* Title & Price */}
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <h2
-                  id="modal-item-title"
-                  className="max-w-md font-display text-3xl leading-tight text-coffee-dark sm:text-4xl lg:text-5xl"
-                >
-                  {item.name}
-                </h2>
-
-                <span className="shrink-0 font-display text-xl font-semibold text-copper sm:text-2xl">
-                  {item.price} ETB
-                </span>
-              </div>
-
-              {/* Divider */}
-              <div
-                aria-hidden="true"
-                className="my-6 h-px w-full bg-coffee-dark/10"
-              />
-
-              {/* Description */}
-              <p
-                id="modal-item-description"
-                className="text-sm leading-7 text-coffee-muted sm:text-base"
+              {/* CLOSE BUTTON */}
+              <button
+                type="button"
+                aria-label="Close item details"
+                onClick={onClose}
+                className="absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-md transition-all hover:bg-stone-100 focus:outline-none"
               >
-                {item.description}
-              </p>
+                <HiXMark aria-hidden="true" className="text-xl" />
+              </button>
 
-              {/* Ingredients List */}
-              {item.ingredients && item.ingredients.length > 0 && (
-                <div className="mt-8">
-                  <h3 className="font-display text-xl text-coffee-dark">
-                    Ingredients
-                  </h3>
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                {/* IMAGE HERO */}
+                <div className="p-4 sm:p-6">
+                  <div className="relative h-52 overflow-hidden rounded-2xl bg-stone-100 sm:h-64">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {item.ingredients.map((ingredient) => (
-                      <span
-                        key={ingredient}
-                        className="rounded-full border border-coffee-dark/10 bg-coffee-surface/60 px-3 py-2 text-xs text-coffee-muted"
-                      >
-                        {ingredient}
+                    <div className="absolute bottom-3 left-3">
+                      <span className="rounded-full bg-black/40 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
+                        {item.category}
                       </span>
-                    ))}
+                    </div>
+
+                    {item.isAvailable !== false && (
+                      <div className="absolute right-3 top-3">
+                        <span className="rounded-full bg-[#006B3F] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                          Available
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
 
-              {/* Modal Footer */}
-              <div className="mt-auto pt-8">
-                <div className="flex items-center gap-3 border-t border-coffee-dark/10 pt-5">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ethiopian-green/10 text-ethiopian-green"
-                  >
-                    ✓
-                  </span>
+                {/* ITEM DETAILS */}
+                <div className="px-4 pb-6 sm:px-6">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#8C5E3C]">
+                          Wude Coffee
+                        </span>
+                        <h2
+                          id="modal-item-title"
+                          className="mt-1 font-display text-2xl font-bold text-[#006B3F]"
+                        >
+                          {item.name}
+                        </h2>
+                      </div>
 
-                  <p className="text-xs leading-5 text-coffee-muted">
-                    Prepared fresh with carefully selected ingredients.
-                  </p>
+                      <span className="font-display text-xl font-extrabold text-[#006B3F]">
+                        {item.price} ETB
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-center gap-2">
+                      {renderStars(averageRating, "text-sm")}
+                      <span className="text-xs font-bold text-stone-800">
+                        {averageRating > 0
+                          ? averageRating.toFixed(1)
+                          : "No rating"}
+                      </span>
+                      <span className="text-xs text-stone-400">
+                        ({reviewCount} {reviewCount === 1 ? "review" : "reviews"})
+                      </span>
+                    </div>
+
+                    <div className="my-4 h-px w-full bg-stone-100" />
+
+                    <p className="text-xs leading-relaxed text-[#665A52] sm:text-sm">
+                      {item.description}
+                    </p>
+
+                    {item.ingredients && item.ingredients.length > 0 && (
+                      <div className="mt-5">
+                        <h3 className="font-display text-sm font-bold text-[#2D211A]">
+                          Ingredients
+                        </h3>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {item.ingredients.map((ingredient) => (
+                            <span
+                              key={ingredient}
+                              className="rounded-full bg-stone-100 px-3 py-1 text-[11px] font-medium text-stone-600"
+                            >
+                              {ingredient}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* REVIEWS */}
+                  <div className="mt-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#8C5E3C]">
+                          Reviews
+                        </span>
+                        <h3 className="font-display text-lg font-bold text-[#2D211A]">
+                          Customer Feedback
+                        </h3>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setIsReviewModalOpen(true)}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#006B3F] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#005230]"
+                      >
+                        <HiStar className="text-amber-300" />
+                        Give Rating
+                      </button>
+                    </div>
+
+                    <div className="mt-4">
+                      {isReviewsLoading ? (
+                        <div className="flex items-center justify-center py-6">
+                          <div className="h-6 w-6 animate-spin rounded-full border-2 border-stone-200 border-t-[#006B3F]" />
+                        </div>
+                      ) : reviewsError ? (
+                        <p className="text-xs text-red-600">{reviewsError}</p>
+                      ) : reviews.length === 0 ? (
+                        <p className="text-center text-xs text-stone-500 py-4">
+                          No reviews yet. Be the first to review!
+                        </p>
+                      ) : (
+                        <div className="space-y-2.5">
+                          {reviews.map((review) => (
+                            <div
+                              key={review._id}
+                              className="rounded-xl border border-stone-100 bg-[#F8F6F0]/60 p-3"
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold text-stone-800">
+                                  {review.name}
+                                </span>
+                                {renderStars(review.rating, "text-xs")}
+                              </div>
+                              <p className="mt-1.5 text-xs text-[#665A52]">
+                                {review.description}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+
+      <ReviewModal
+        item={item}
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        onSubmitted={handleReviewSubmitted}
+      />
+    </>
   );
 };
 
 MenuItemModal.propTypes = {
   item: PropTypes.shape({
     id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+    _id: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
     name: PropTypes.string.isRequired,
     category: PropTypes.string.isRequired,
     price: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     image: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
     ingredients: PropTypes.arrayOf(PropTypes.string),
+    isAvailable: PropTypes.bool,
   }),
   onClose: PropTypes.func.isRequired,
 };

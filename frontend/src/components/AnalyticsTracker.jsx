@@ -11,11 +11,6 @@ const SESSION_KEY = "wude_session_id";
 
 const SESSION_TIMEOUT = 30 * 60 * 1000;
 
-
-// ========================================
-// CREATE ANONYMOUS ID
-// ========================================
-
 const createId = () => {
   if (
     typeof crypto !== "undefined" &&
@@ -29,10 +24,6 @@ const createId = () => {
     .slice(2)}`;
 };
 
-
-// ========================================
-// GET / CREATE VISITOR ID
-// ========================================
 
 const getVisitorId = () => {
   try {
@@ -58,11 +49,6 @@ const getVisitorId = () => {
     return createId();
   }
 };
-
-
-// ========================================
-// GET / CREATE SESSION ID
-// ========================================
 
 const getSessionId = () => {
   try {
@@ -91,11 +77,6 @@ const getSessionId = () => {
   }
 };
 
-
-// ========================================
-// UPDATE SESSION ACTIVITY
-// ========================================
-
 const updateSessionActivity = () => {
   try {
     sessionStorage.setItem(
@@ -110,11 +91,6 @@ const updateSessionActivity = () => {
   }
 };
 
-
-// ========================================
-// CHECK SESSION TIMEOUT
-// ========================================
-
 const hasSessionExpired = () => {
   try {
     const lastActivity =
@@ -128,18 +104,13 @@ const hasSessionExpired = () => {
 
     return (
       Date.now() -
-        Number(lastActivity) >
+      Number(lastActivity) >
       SESSION_TIMEOUT
     );
   } catch (error) {
     return false;
   }
 };
-
-
-// ========================================
-// ANALYTICS TRACKER
-// ========================================
 
 const AnalyticsTracker = () => {
   const location = useLocation();
@@ -155,11 +126,6 @@ const AnalyticsTracker = () => {
 
   const currentPathRef =
     useRef("/");
-
-
-  // ======================================
-  // INITIALIZE IDS
-  // ======================================
 
   useEffect(() => {
     visitorIdRef.current =
@@ -181,10 +147,6 @@ const AnalyticsTracker = () => {
     updateSessionActivity();
   }, []);
 
-
-  // ======================================
-  // TRACK ROUTE
-  // ======================================
 
   useEffect(() => {
     const visitorId =
@@ -209,16 +171,11 @@ const AnalyticsTracker = () => {
 
     const now = Date.now();
 
-
-    // ------------------------------------
-    // Finish previous route
-    // ------------------------------------
-
     if (routeStartedAtRef.current) {
       const duration = Math.round(
         (now -
           routeStartedAtRef.current) /
-          1000
+        1000
       );
 
       sendSessionEvent({
@@ -229,11 +186,6 @@ const AnalyticsTracker = () => {
       });
     }
 
-
-    // ------------------------------------
-    // Start current route
-    // ------------------------------------
-
     routeStartedAtRef.current =
       now;
 
@@ -241,11 +193,6 @@ const AnalyticsTracker = () => {
       path;
 
     updateSessionActivity();
-
-
-    // ------------------------------------
-    // Track current page
-    // ------------------------------------
 
     sendPageViewEvent({
       visitorId,
@@ -255,11 +202,6 @@ const AnalyticsTracker = () => {
         document.referrer,
     });
 
-
-    // ------------------------------------
-    // Cleanup
-    // ------------------------------------
-
     return () => {
       updateSessionActivity();
     };
@@ -267,11 +209,6 @@ const AnalyticsTracker = () => {
     location.pathname,
     location.search,
   ]);
-
-
-  // ======================================
-  // HANDLE PAGE LEAVE
-  // ======================================
 
   useEffect(() => {
     const handlePageLeave = () => {
@@ -297,7 +234,7 @@ const AnalyticsTracker = () => {
       const duration = Math.round(
         (Date.now() -
           startedAt) /
-          1000
+        1000
       );
 
       sendSessionEvent({
@@ -323,11 +260,6 @@ const AnalyticsTracker = () => {
     };
   }, []);
 
-
-  // ======================================
-  // ACTIVITY TIMER
-  // ======================================
-
   useEffect(() => {
     const interval =
       setInterval(() => {
@@ -348,11 +280,6 @@ const AnalyticsTracker = () => {
 
   return null;
 };
-
-
-// ========================================
-// SEND PAGE VIEW
-// ========================================
 
 const sendPageViewEvent = async ({
   visitorId,
@@ -375,11 +302,6 @@ const sendPageViewEvent = async ({
   }
 };
 
-
-// ========================================
-// SEND SESSION
-// ========================================
-
 const sendSessionEvent = ({
   visitorId,
   sessionId,
@@ -398,15 +320,10 @@ const sendSessionEvent = ({
     duration,
   });
 
-
-  // sendBeacon is better for page
-  // termination because the browser can
-  // continue sending while leaving.
-
   if (
     typeof navigator !== "undefined" &&
     typeof navigator.sendBeacon ===
-      "function"
+    "function"
   ) {
     try {
       const blob = new Blob(
@@ -429,10 +346,6 @@ const sendSessionEvent = ({
       );
     }
   }
-
-
-  // Fallback for browsers where
-  // sendBeacon fails.
 
   fetch(
     `${apiUrl}/analytics/session`,

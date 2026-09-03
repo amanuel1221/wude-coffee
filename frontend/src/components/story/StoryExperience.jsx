@@ -28,7 +28,6 @@ const StoryExperience = ({
       className="overflow-hidden bg-coffee-surface px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section Header */}
         <motion.header
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -53,7 +52,6 @@ const StoryExperience = ({
           </h2>
         </motion.header>
 
-        {/* Main Experience Visual Container */}
         <div className="relative min-h-[620px] overflow-hidden rounded-coffee-xl sm:min-h-[680px] md:min-h-[720px] lg:min-h-[760px]">
           <motion.div
             initial={{ scale: 1.08 }}
@@ -77,7 +75,6 @@ const StoryExperience = ({
             className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/5"
           />
 
-          {/* Floating Quote Card */}
           <motion.blockquote
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +105,6 @@ const StoryExperience = ({
             </footer>
           </motion.blockquote>
 
-          {/* Top Label Badge */}
           <motion.div
             initial={{ opacity: 0, y: -15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -122,7 +118,6 @@ const StoryExperience = ({
           </motion.div>
         </div>
 
-        {/* Bottom Details Section */}
         <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:items-end md:gap-16">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -135,7 +130,6 @@ const StoryExperience = ({
             </p>
           </motion.div>
 
-          {/* Experience Pillars */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -156,7 +150,6 @@ const StoryExperience = ({
           </motion.div>
         </div>
 
-        {/* Call to Action Link */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

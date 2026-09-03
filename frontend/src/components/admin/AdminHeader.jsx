@@ -13,6 +13,7 @@ import {
   HiCake,
   HiChatBubbleLeftRight,
   HiChartBar,
+  HiStar,
 } from "react-icons/hi2";
 
 import {
@@ -37,6 +38,11 @@ const adminLinks = [
     path: "/admin/menu",
     icon: HiCake,
   },
+  {
+      name: "Reviews",
+      path: "/admin/reviews",
+      icon: HiStar,
+    },
 
   {
     name: "Messages",

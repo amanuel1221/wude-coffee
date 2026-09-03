@@ -69,7 +69,7 @@ const AdminLogin = () => {
 
       setError(
         err.message ||
-          "Invalid username or password. Please check your credentials and try again."
+        "Invalid username or password. Please check your credentials and try again."
       );
     } finally {
       setIsLoading(false);
@@ -78,7 +78,7 @@ const AdminLogin = () => {
 
   return (
     <main className="flex min-h-screen bg-coffee-bg">
-     
+
       <section className="relative hidden overflow-hidden bg-coffee-dark lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div
           aria-hidden="true"
@@ -127,7 +127,7 @@ const AdminLogin = () => {
           </p>
         </div>
 
-x        <p className="relative z-10 text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
+        x        <p className="relative z-10 text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
           Wude Coffee · Bahir Dar, Ethiopia
         </p>
       </section>

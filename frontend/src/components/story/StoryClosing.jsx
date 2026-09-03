@@ -18,7 +18,6 @@ const StoryClosing = ({
       aria-labelledby="story-closing-heading"
       className="relative overflow-hidden bg-coffee-dark px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-36 lg:px-10 lg:py-44"
     >
-      {/* Decorative Background Elements */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl"
@@ -28,9 +27,7 @@ const StoryClosing = ({
         className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-copper/10 blur-3xl"
       />
 
-      {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-5xl text-center">
-        {/* Eyebrow */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -45,7 +42,6 @@ const StoryClosing = ({
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold" />
         </motion.div>
 
-        {/* Section Heading */}
         <motion.h2
           id="story-closing-heading"
           initial={{ opacity: 0, y: 35 }}
@@ -59,7 +55,6 @@ const StoryClosing = ({
           <span className="italic text-warm-gold">{italicTitle}</span>
         </motion.h2>
 
-        {/* Description Paragraph */}
         <motion.p
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,7 +65,6 @@ const StoryClosing = ({
           {description}
         </motion.p>
 
-        {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -99,7 +93,6 @@ const StoryClosing = ({
           </Link>
         </motion.div>
 
-        {/* Brand Signature */}
         <motion.footer
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

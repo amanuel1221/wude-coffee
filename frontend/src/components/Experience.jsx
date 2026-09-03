@@ -39,7 +39,6 @@ const Experience = () => {
       aria-labelledby="experience-heading"
       className="relative overflow-hidden bg-coffee-bg px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
     >
-      {/* Background Details */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-1/4 h-72 w-72 rounded-full bg-warm-gold/10 blur-3xl"
@@ -51,7 +50,6 @@ const Experience = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
-        {/* Section Intro */}
         <motion.header
           initial="hidden"
           whileInView="visible"
@@ -89,11 +87,8 @@ const Experience = () => {
           </motion.h2>
         </motion.header>
 
-        {/* Main Content */}
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-24">
-          {/* Image Collage */}
           <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-            {/* Main Image */}
             <motion.figure
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -120,7 +115,6 @@ const Experience = () => {
               />
             </motion.figure>
 
-            {/* Secondary Image */}
             <motion.figure
               initial={{
                 opacity: 0,
@@ -152,7 +146,6 @@ const Experience = () => {
               />
             </motion.figure>
 
-            {/* Section Number */}
             <motion.div
               initial={{
                 opacity: 0,
@@ -176,7 +169,6 @@ const Experience = () => {
             </motion.div>
           </div>
 
-          {/* Brand Content */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -187,7 +179,6 @@ const Experience = () => {
             variants={containerVariants}
             className="text-center lg:text-left"
           >
-            {/* Small Label */}
             <motion.div
               variants={itemVariants}
               className="mb-5 flex items-center justify-center gap-3 lg:justify-start"
@@ -202,7 +193,6 @@ const Experience = () => {
               </span>
             </motion.div>
 
-            {/* Heading */}
             <motion.h3
               variants={itemVariants}
               className="mx-auto max-w-xl font-display text-3xl font-medium leading-[1.05] tracking-tight text-coffee-dark sm:text-4xl md:text-5xl lg:mx-0"
@@ -214,7 +204,6 @@ const Experience = () => {
               </span>
             </motion.h3>
 
-            {/* Description */}
             <motion.p
               variants={itemVariants}
               className="mx-auto mt-7 max-w-lg text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8 lg:mx-0"
@@ -224,7 +213,6 @@ const Experience = () => {
               time spent with people who matter.
             </motion.p>
 
-            {/* Experience Highlights */}
             <motion.dl
               variants={itemVariants}
               className="mx-auto mt-9 grid max-w-lg grid-cols-3 border-y border-coffee-dark/10 lg:mx-0"
@@ -249,7 +237,6 @@ const Experience = () => {
               ))}
             </motion.dl>
 
-            {/* CTA */}
             <motion.div
               variants={itemVariants}
               className="mt-9 flex justify-center lg:justify-start"
@@ -271,7 +258,6 @@ const Experience = () => {
         </div>
       </div>
 
-      {/* Section Edge */}
       <SectionEdge
         variant="wave"
         color="text-coffee-surface"

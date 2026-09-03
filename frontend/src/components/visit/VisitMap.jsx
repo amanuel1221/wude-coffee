@@ -22,7 +22,6 @@ const VisitMap = ({
       className="relative overflow-hidden bg-coffee-bg px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,7 +51,6 @@ const VisitMap = ({
           </p>
         </motion.div>
 
-        {/* Map Container Box */}
         <motion.div
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -60,7 +58,6 @@ const VisitMap = ({
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col overflow-hidden rounded-coffee-xl bg-coffee-surface shadow-coffee-soft md:relative md:min-h-[560px] lg:min-h-[620px]"
         >
-          {/* Location Overlay Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +65,6 @@ const VisitMap = ({
             transition={{ duration: 0.7 }}
             className="order-1 bg-coffee-white p-5 md:absolute md:bottom-8 md:left-8 md:z-20 md:max-w-sm md:rounded-coffee-lg md:p-7 md:shadow-coffee-medium md:backdrop-blur-md"
           >
-            {/* Icon */}
             <div
               aria-hidden="true"
               className="flex h-11 w-11 items-center justify-center rounded-full bg-ethiopian-green/10 text-lg text-ethiopian-green"
@@ -76,7 +72,6 @@ const VisitMap = ({
               <HiMapPin />
             </div>
 
-            {/* Content Details */}
             <div className="mt-5">
               <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-copper">
                 {cardTag}
@@ -92,7 +87,6 @@ const VisitMap = ({
                 {cityCountry}
               </p>
 
-              {/* Directions Button */}
               {directionsUrl && (
                 <a
                   href={directionsUrl}
@@ -110,7 +104,6 @@ const VisitMap = ({
             </div>
           </motion.div>
 
-          {/* Google Maps Iframe */}
           <iframe
             title={`${cardTag} location map`}
             src={mapEmbedUrl}
@@ -120,7 +113,6 @@ const VisitMap = ({
           />
         </motion.div>
 
-        {/* Location Badge Note */}
         {locationBadgeText && (
           <motion.div
             initial={{ opacity: 0 }}

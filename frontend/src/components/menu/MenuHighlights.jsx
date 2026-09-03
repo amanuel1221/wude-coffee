@@ -61,7 +61,6 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
       className="overflow-hidden bg-coffee-bg px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-28 lg:px-10 lg:py-32"
     >
       <div className="mx-auto max-w-7xl">
-        {/* SECTION INTRO */}
         <header className="mb-10 flex flex-col gap-3 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
@@ -82,9 +81,7 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
           </p>
         </header>
 
-        {/* FEATURED EXPERIENCE */}
         <div className="relative min-h-[560px] overflow-hidden rounded-coffee-xl bg-coffee-dark sm:min-h-[600px] md:min-h-[650px] lg:min-h-[680px]">
-          {/* BACKGROUND IMAGE */}
           <AnimatePresence mode="sync">
             <motion.div
               key={slide.id}
@@ -107,7 +104,6 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
             </motion.div>
           </AnimatePresence>
 
-          {/* OVERLAYS */}
           <div aria-hidden="true" className="absolute inset-0 bg-black/15" />
           <div
             aria-hidden="true"
@@ -118,7 +114,6 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
             className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/60 to-transparent"
           />
 
-          {/* CONTENT CARD */}
           <div className="relative z-10 flex h-full min-h-[560px] flex-col justify-end p-6 sm:min-h-[600px] sm:p-8 md:min-h-[650px] md:p-12 lg:min-h-[680px] lg:p-16">
             <AnimatePresence mode="wait">
               <motion.article
@@ -129,7 +124,6 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-2xl"
               >
-                {/* Category */}
                 <div className="mb-4 flex items-center gap-3">
                   <span aria-hidden="true" className="h-px w-8 bg-warm-gold" />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/75">
@@ -137,17 +131,14 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
                   </span>
                 </div>
 
-                {/* Title */}
                 <h3 className="max-w-xl font-display text-4xl leading-[1] text-white sm:text-5xl md:text-6xl lg:text-7xl">
                   {slide.title}
                 </h3>
 
-                {/* Description */}
                 <p className="mt-5 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
                   {slide.description}
                 </p>
 
-                {/* CTA Link */}
                 <a
                   href="/menu"
                   className="group mt-7 inline-flex items-center gap-2 border-b border-white/40 pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-warm-gold hover:text-warm-gold focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark"
@@ -161,9 +152,7 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
               </motion.article>
             </AnimatePresence>
 
-            {/* CONTROLS */}
             <div className="mt-10 flex items-center justify-between border-t border-white/20 pt-5 sm:mt-12">
-              {/* Counter */}
               <div
                 aria-live="polite"
                 aria-atomic="true"
@@ -178,7 +167,6 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
                 </span>
               </div>
 
-              {/* Navigation Indicators */}
               <div
                 role="tablist"
                 aria-label="Highlight slides"
@@ -197,11 +185,10 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
                       className="group py-2 focus:outline-none focus:ring-2 focus:ring-warm-gold"
                     >
                       <span
-                        className={`block h-px transition-all duration-500 ${
-                          isActive
+                        className={`block h-px transition-all duration-500 ${isActive
                             ? "w-12 bg-warm-gold"
                             : "w-5 bg-white/40 group-hover:bg-white/70"
-                        }`}
+                          }`}
                       />
                     </button>
                   );

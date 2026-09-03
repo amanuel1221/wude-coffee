@@ -25,7 +25,6 @@ const VisitHero = ({
       aria-labelledby="visit-hero-heading"
       className="relative min-h-[78vh] overflow-hidden bg-coffee-dark pt-20 sm:min-h-[80vh] md:pt-24 lg:min-h-[84vh]"
     >
-      {/* Background Image */}
       <motion.div
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -39,7 +38,6 @@ const VisitHero = ({
         />
       </motion.div>
 
-      {/* Overlays */}
       <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
       <div
         aria-hidden="true"
@@ -50,9 +48,7 @@ const VisitHero = ({
         className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent"
       />
 
-      {/* Main Content */}
       <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col items-center justify-center px-5 pb-20 pt-24 text-center sm:min-h-[80vh] sm:px-6 md:min-h-[80vh] md:px-8 lg:min-h-[84vh] lg:items-start lg:px-10 lg:text-left">
-        {/* Eyebrow Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -69,7 +65,6 @@ const VisitHero = ({
           />
         </motion.div>
 
-        {/* Heading */}
         <motion.h1
           id="visit-hero-heading"
           initial={{ opacity: 0, y: 35 }}
@@ -86,7 +81,6 @@ const VisitHero = ({
           <span className="italic text-warm-gold">{italicTitle}</span>
         </motion.h1>
 
-        {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
@@ -96,7 +90,6 @@ const VisitHero = ({
           {description}
         </motion.p>
 
-        {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,7 +120,6 @@ const VisitHero = ({
           )}
         </motion.div>
 
-        {/* Bottom Location Label */}
         {locationBadgeText && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
@@ -142,7 +134,6 @@ const VisitHero = ({
           </motion.div>
         )}
 
-        {/* Scroll Indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -40,7 +40,6 @@ const VisitDetails = ({
       className="overflow-hidden bg-coffee-surface px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -65,9 +64,7 @@ const VisitDetails = ({
           </h2>
         </motion.div>
 
-        {/* Details Grid */}
         <div className="mt-14 grid gap-px overflow-hidden rounded-coffee-xl bg-coffee-dark/10 md:grid-cols-3">
-          {/* Location Block */}
           <DetailBlock
             icon={<HiMapPin />}
             number="01"
@@ -94,7 +91,6 @@ const VisitDetails = ({
             </a>
           </DetailBlock>
 
-          {/* Opening Hours Block */}
           <DetailBlock
             icon={<HiClock />}
             number="02"
@@ -123,7 +119,6 @@ const VisitDetails = ({
             )}
           </DetailBlock>
 
-          {/* Contact Block */}
           <DetailBlock
             icon={<HiPhone />}
             number="03"
@@ -161,7 +156,6 @@ const VisitDetails = ({
           </DetailBlock>
         </div>
 
-        {/* Small Note */}
         {notice && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -207,7 +201,6 @@ VisitDetails.propTypes = {
   notice: PropTypes.string,
 };
 
-/* Reusable Detail Block Component */
 const DetailBlock = ({ icon, number, title, children, delay }) => {
   return (
     <motion.div
@@ -221,7 +214,6 @@ const DetailBlock = ({ icon, number, title, children, delay }) => {
       }}
       className="group bg-coffee-bg p-7 transition-colors duration-500 hover:bg-coffee-white sm:p-8 md:min-h-[360px] md:p-10 lg:p-12"
     >
-      {/* Number & Icon */}
       <div className="flex items-center justify-between">
         <span className="font-display text-sm italic text-coffee-muted/60">
           {number}
@@ -234,12 +226,10 @@ const DetailBlock = ({ icon, number, title, children, delay }) => {
         </div>
       </div>
 
-      {/* Block Title */}
       <h3 className="mt-10 font-display text-3xl text-coffee-dark">
         {title}
       </h3>
 
-      {/* Content */}
       <div className="mt-5 text-sm leading-6 text-coffee-muted">
         {children}
       </div>

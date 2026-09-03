@@ -1,11 +1,5 @@
 import api from "./api";
 
-
-// ========================================
-// GET ALL MENU ITEMS
-// PUBLIC
-// ========================================
-
 export const getMenuItems = async (
   category = ""
 ) => {
@@ -18,21 +12,10 @@ export const getMenuItems = async (
   return api(endpoint);
 };
 
-
-// ========================================
-// GET SINGLE MENU ITEM
-// PUBLIC
-// ========================================
-
 export const getMenuItem = async (id) => {
   return api(`/menu/${id}`);
 };
 
-
-// ========================================
-// CREATE MENU ITEM
-// ADMIN
-// ========================================
 
 export const createMenuItem = async ({
   name,
@@ -73,11 +56,6 @@ export const createMenuItem = async ({
   });
 };
 
-
-// ========================================
-// UPDATE MENU ITEM
-// ADMIN
-// ========================================
 
 export const updateMenuItem = async (
   id,
@@ -120,12 +98,6 @@ export const updateMenuItem = async (
     body: formData,
   });
 };
-
-
-// ========================================
-// DELETE MENU ITEM
-// ADMIN
-// ========================================
 
 export const deleteMenuItem = async (id) => {
   return api(`/menu/${id}`, {

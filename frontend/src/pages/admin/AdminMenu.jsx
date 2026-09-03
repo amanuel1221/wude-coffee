@@ -368,11 +368,10 @@ const AdminMenu = () => {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold capitalize transition ${
-                  activeCategory === category
+                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold capitalize transition ${activeCategory === category
                     ? "bg-coffee-dark text-white shadow-sm"
                     : "bg-coffee-surface text-coffee-muted hover:text-coffee-dark"
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -446,14 +445,12 @@ const AdminMenu = () => {
                       type="button"
                       onClick={() => toggleAvailability(item)}
                       disabled={isActionLoading}
-                      aria-label={`Mark ${item.name} as ${
-                        isAvailable ? "unavailable" : "available"
-                      }`}
-                      className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[9px] font-bold backdrop-blur-sm shadow-sm transition-opacity ${
-                        isAvailable
+                      aria-label={`Mark ${item.name} as ${isAvailable ? "unavailable" : "available"
+                        }`}
+                      className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[9px] font-bold backdrop-blur-sm shadow-sm transition-opacity ${isAvailable
                           ? "bg-white/90 text-ethiopian-green hover:bg-white"
                           : "bg-red-50/95 text-red-600 hover:bg-red-100"
-                      } disabled:cursor-not-allowed disabled:opacity-60`}
+                        } disabled:cursor-not-allowed disabled:opacity-60`}
                     >
                       {isActionLoading ? (
                         <span className="h-3 w-3 animate-spin rounded-full border border-current/30 border-t-current" />
@@ -530,7 +527,6 @@ const AdminMenu = () => {
         </div>
       )}
 
-      {/* MODALS */}
       <MenuFormModal
         isOpen={isFormOpen}
         item={editingItem}

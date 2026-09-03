@@ -223,9 +223,8 @@ const AdminMessages = () => {
             return (
               <article
                 key={message._id}
-                className={`border-b border-coffee-dark/10 p-5 transition-colors last:border-b-0 ${
-                  !isRead ? "bg-copper/[0.025]" : "bg-white"
-                }`}
+                className={`border-b border-coffee-dark/10 p-5 transition-colors last:border-b-0 ${!isRead ? "bg-copper/[0.025]" : "bg-white"
+                  }`}
               >
                 <div className="flex gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-coffee-surface text-sm font-semibold text-coffee-dark">
@@ -321,7 +320,6 @@ const AdminMessages = () => {
         </div>
       )}
 
-      {/* MESSAGE MODAL */}
       {selectedMessage && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-5 backdrop-blur-sm"
