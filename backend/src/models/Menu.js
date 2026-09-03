@@ -11,12 +11,8 @@ const menuSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
-      enum: [
-        "drinks",
-        "specials",
-        "breakfast",
-        "sauce",
-      ],
+      trim: true,
+      lowercase: true,
     },
 
     price: {

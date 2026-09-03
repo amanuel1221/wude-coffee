@@ -3,7 +3,6 @@ const Admin = require("../models/Admin");
 
 const protect = async (req, res, next) => {
   try {
-    // Get JWT from HTTP-only cookie
     const token = req.cookies.token;
 
     if (!token) {
@@ -13,13 +12,11 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Verify JWT
     const decoded = jwt.verify(
       token,
       process.env.JWT_SECRET
     );
 
-    // Find admin
     const admin = await Admin.findById(decoded.id);
 
     if (!admin) {
@@ -29,7 +26,6 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Check if admin is still active
     if (!admin.isActive) {
       return res.status(403).json({
         success: false,
@@ -37,7 +33,6 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Attach admin to request
     req.admin = admin;
 
     next();

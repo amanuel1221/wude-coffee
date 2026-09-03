@@ -1,11 +1,6 @@
 const cloudinary = require("../config/cloudinary");
 const streamifier = require("streamifier");
 
-
-// ========================================
-// UPLOAD MENU IMAGE
-// ========================================
-
 const uploadMenuImage = (fileBuffer) => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
@@ -28,11 +23,6 @@ const uploadMenuImage = (fileBuffer) => {
       .pipe(stream);
   });
 };
-
-
-// ========================================
-// DELETE MENU IMAGE
-// ========================================
 
 const deleteMenuImage = async (publicId) => {
   if (!publicId) {

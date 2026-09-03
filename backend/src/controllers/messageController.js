@@ -1,11 +1,5 @@
 const Message = require("../models/Message");
 
-
-// ========================================
-// CREATE MESSAGE
-// PUBLIC
-// ========================================
-
 exports.createMessage = async (req, res) => {
   try {
     const {
@@ -17,7 +11,6 @@ exports.createMessage = async (req, res) => {
     } = req.body;
 
 
-    // Validate required fields
     if (!name || !email || !message) {
       return res.status(400).json({
         success: false,
@@ -25,9 +18,6 @@ exports.createMessage = async (req, res) => {
           "Name, email, and message are required",
       });
     }
-
-
-    // Basic email validation
     const emailRegex =
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -71,12 +61,6 @@ exports.createMessage = async (req, res) => {
   }
 };
 
-
-// ========================================
-// GET ALL MESSAGES
-// ADMIN ONLY
-// ========================================
-
 exports.getMessages = async (req, res) => {
   try {
     const messages = await Message.find()
@@ -109,12 +93,6 @@ exports.getMessages = async (req, res) => {
     });
   }
 };
-
-
-// ========================================
-// GET SINGLE MESSAGE
-// ADMIN ONLY
-// ========================================
 
 exports.getMessage = async (req, res) => {
   try {
@@ -149,12 +127,6 @@ exports.getMessage = async (req, res) => {
     });
   }
 };
-
-
-// ========================================
-// MARK MESSAGE AS READ
-// ADMIN ONLY
-// ========================================
 
 exports.markMessageAsRead = async (
   req,
@@ -202,12 +174,6 @@ exports.markMessageAsRead = async (
   }
 };
 
-
-// ========================================
-// MARK MESSAGE AS UNREAD
-// ADMIN ONLY
-// ========================================
-
 exports.markMessageAsUnread = async (
   req,
   res
@@ -253,12 +219,6 @@ exports.markMessageAsUnread = async (
     });
   }
 };
-
-
-// ========================================
-// DELETE MESSAGE
-// ADMIN ONLY
-// ========================================
 
 exports.deleteMessage = async (req, res) => {
   try {

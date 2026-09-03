@@ -7,11 +7,7 @@ const authRoutes = require("./routes/authRoutes");
 const menuRoutes=require("./routes/menuRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const analyticsRoutes =require("./routes/analyticsRoutes");
-
-// ========================================
-// MIDDLEWARE
-// ========================================
-
+const reviewRoutes=require("./routes/reviewRoutes");
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -36,10 +32,7 @@ app.use(
   "/api/analytics",
   analyticsRoutes
 );
-
-// ========================================
-// HEALTH CHECK
-// ========================================
+app.use("/api/reviews",reviewRoutes);
 
 app.get("/api/health", (req, res) => {
   res.status(200).json({
@@ -48,34 +41,12 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-
-// ========================================
-// API ROUTES
-// ========================================
-
-// We'll add these as we build the backend.
-//
-// app.use("/api/auth", require("./routes/authRoutes"));
-// app.use("/api/menu", require("./routes/menuRoutes"));
-// app.use("/api/messages", require("./routes/messageRoutes"));
-// app.use("/api/analytics", require("./routes/analyticsRoutes"));
-
-
-// ========================================
-// 404 HANDLER
-// ========================================
-
 app.use((req, res) => {
   res.status(404).json({
     success: false,
     message: "Route not found",
   });
 });
-
-
-// ========================================
-// ERROR HANDLER
-// ========================================
 
 app.use((err, req, res, next) => {
   console.error(err.stack);

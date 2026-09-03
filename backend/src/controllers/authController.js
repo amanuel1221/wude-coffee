@@ -3,16 +3,10 @@ const jwt = require("jsonwebtoken");
 
 const Admin = require("../models/Admin");
 
-
-// ========================================
-// LOGIN
-// ========================================
-
 exports.login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    // Validate input
     if (!username || !password) {
       return res.status(400).json({
         success: false,
@@ -20,7 +14,6 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Find admin
     const admin = await Admin.findOne({
       username: username.toLowerCase().trim(),
     });
@@ -32,7 +25,6 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Check if admin is active
     if (!admin.isActive) {
       return res.status(403).json({
         success: false,
@@ -40,7 +32,6 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Compare password
     const isPasswordCorrect = await bcrypt.compare(
       password,
       admin.password
@@ -53,7 +44,6 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Create JWT
     const token = jwt.sign(
       {
         id: admin._id,
@@ -65,7 +55,6 @@ exports.login = async (req, res) => {
       }
     );
 
-    // Cookie configuration
     const isProduction =
       process.env.NODE_ENV === "production";
 
@@ -94,11 +83,6 @@ exports.login = async (req, res) => {
     });
   }
 };
-
-
-// ========================================
-// GET CURRENT ADMIN
-// ========================================
 
 exports.me = async (req, res) => {
   try {
@@ -132,11 +116,6 @@ exports.me = async (req, res) => {
     });
   }
 };
-
-
-// ========================================
-// LOGOUT
-// ========================================
 
 exports.logout = async (req, res) => {
   try {

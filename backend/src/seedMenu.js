@@ -8,11 +8,6 @@ const streamifier = require("streamifier");
 const Menu = require("./models/Menu");
 const cloudinary = require("./config/cloudinary");
 
-
-// ========================================
-// CONFIG
-// ========================================
-
 const FRONTEND_DIR = path.resolve(
   __dirname,
   "../../frontend"
@@ -24,11 +19,6 @@ const MENU_DATA_PATH = path.join(
   "data",
   "menuData.json"
 );
-
-
-// ========================================
-// UPLOAD LOCAL IMAGE TO CLOUDINARY
-// ========================================
 
 const uploadImage = (filePath) => {
   return new Promise(
@@ -59,11 +49,6 @@ const uploadImage = (filePath) => {
   );
 };
 
-
-// ========================================
-// SEED
-// ========================================
-
 const seedMenu = async () => {
   try {
     console.log(
@@ -77,11 +62,6 @@ const seedMenu = async () => {
     console.log(
       "MongoDB connected."
     );
-
-
-    // ------------------------------------
-    // READ JSON
-    // ------------------------------------
 
     if (
       !fs.existsSync(
@@ -107,21 +87,11 @@ const seedMenu = async () => {
     );
 
 
-    // ------------------------------------
-    // OPTIONAL:
-    // CLEAR EXISTING MENU
-    // ------------------------------------
-
     await Menu.deleteMany({});
 
     console.log(
       "Existing menu cleared."
     );
-
-
-    // ------------------------------------
-    // INSERT ITEMS
-    // ------------------------------------
 
     const menuItems = [];
 
@@ -142,10 +112,6 @@ const seedMenu = async () => {
       let imageUrl = "";
       let imagePublicId = "";
 
-
-      // ----------------------------------
-      // LOCAL IMAGE PATH
-      // ----------------------------------
 
       if (item.image) {
         const relativeImagePath =
@@ -193,10 +159,6 @@ const seedMenu = async () => {
       }
 
 
-      // ----------------------------------
-      // MONGODB DOCUMENT
-      // ----------------------------------
-
       menuItems.push({
         name: item.name,
 
@@ -227,10 +189,6 @@ const seedMenu = async () => {
       });
     }
 
-
-    // ------------------------------------
-    // INSERT
-    // ------------------------------------
 
     if (menuItems.length > 0) {
       await Menu.insertMany(

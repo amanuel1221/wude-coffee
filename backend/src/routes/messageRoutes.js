@@ -13,23 +13,10 @@ const {
   createMessage,
 } = require("../controllers/messageController");
 
-
-// ========================================
-// PUBLIC
-// ========================================
-
 router.post(
   "/",
   createMessage
 );
-
-
-// ========================================
-// ADMIN
-// ========================================
-
-// IMPORTANT:
-// Specific route must come before /:id
 
 router.get(
   "/unread-count",

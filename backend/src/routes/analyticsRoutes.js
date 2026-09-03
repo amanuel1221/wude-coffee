@@ -10,11 +10,6 @@ const {
 
 const protect = require("../middleware/authMiddleware");
 
-
-// ========================================
-// PUBLIC
-// ========================================
-
 router.post(
   "/track",
   trackPageView
@@ -24,11 +19,6 @@ router.post(
   "/session",
   trackSessionEnd
 );
-
-
-// ========================================
-// ADMIN ONLY
-// ========================================
 
 router.get(
   "/",

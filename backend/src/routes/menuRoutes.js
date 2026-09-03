@@ -16,19 +16,9 @@ const upload = require(
 
 const router = express.Router();
 
-
-// ========================================
-// PUBLIC
-// ========================================
-
 router.get("/", getMenuItems);
 
 router.get("/:id", getMenuItem);
-
-
-// ========================================
-// ADMIN ONLY
-// ========================================
 
 router.post(
   "/",

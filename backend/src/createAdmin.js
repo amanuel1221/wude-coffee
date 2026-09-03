@@ -19,12 +19,10 @@ const question = (text) => {
 
 const createAdmin = async () => {
   try {
-    // Connect to MongoDB
     await mongoose.connect(process.env.MONGO_URI);
 
     console.log("\nConnected to MongoDB\n");
 
-    // Get admin credentials
     const username = (
       await question("Enter admin username: ")
     )
@@ -35,7 +33,6 @@ const createAdmin = async () => {
       "Enter admin password: "
     );
 
-    // Validate
     if (!username || !password) {
       console.log(
         "\nUsername and password are required."
@@ -52,7 +49,6 @@ const createAdmin = async () => {
       process.exit(1);
     }
 
-    // Check if admin already exists
     const existingAdmin = await Admin.findOne({
       username,
     });
@@ -65,13 +61,11 @@ const createAdmin = async () => {
       process.exit(1);
     }
 
-    // Hash password
     const hashedPassword = await bcrypt.hash(
       password,
       10
     );
 
-    // Create admin
     const admin = await Admin.create({
       username,
       password: hashedPassword,

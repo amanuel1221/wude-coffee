@@ -5,11 +5,6 @@ const {
   deleteMenuImage,
 } = require("../services/cloudinaryService");
 
-
-// ========================================
-// GET ALL MENU ITEMS
-// ========================================
-
 exports.getMenuItems = async (req, res) => {
   try {
     const { category } = req.query;
@@ -42,11 +37,6 @@ exports.getMenuItems = async (req, res) => {
   }
 };
 
-
-// ========================================
-// GET SINGLE MENU ITEM
-// ========================================
-
 exports.getMenuItem = async (req, res) => {
   try {
     const menuItem = await Menu.findById(
@@ -78,11 +68,6 @@ exports.getMenuItem = async (req, res) => {
   }
 };
 
-
-// ========================================
-// CREATE MENU ITEM
-// ========================================
-
 exports.createMenuItem = async (req, res) => {
   try {
     const {
@@ -95,16 +80,16 @@ exports.createMenuItem = async (req, res) => {
     } = req.body;
 
 
-    // Validate required fields
     if (
-      !name ||
-      !category ||
-      price === undefined
+      !name?.trim() ||
+      !category?.trim() ||
+      price === undefined ||
+      price === null ||
+      !description?.trim()
     ) {
       return res.status(400).json({
         success: false,
-        message:
-          "Name, category, and price are required",
+        message: "Name, category, price, and description are required",
       });
     }
 
@@ -113,7 +98,6 @@ exports.createMenuItem = async (req, res) => {
     let imagePublicId = "";
 
 
-    // Upload image if provided
     if (req.file) {
       const result = await uploadMenuImage(
         req.file.buffer
@@ -124,7 +108,6 @@ exports.createMenuItem = async (req, res) => {
     }
 
 
-    // Convert ingredients if sent as JSON string
     let parsedIngredients = [];
 
     if (ingredients) {
@@ -150,7 +133,7 @@ exports.createMenuItem = async (req, res) => {
       isAvailable:
         isAvailable !== undefined
           ? isAvailable === "true" ||
-            isAvailable === true
+          isAvailable === true
           : true,
     });
 
@@ -176,11 +159,6 @@ exports.createMenuItem = async (req, res) => {
   }
 };
 
-
-// ========================================
-// UPDATE MENU ITEM
-// ========================================
-
 exports.updateMenuItem = async (req, res) => {
   try {
     const menuItem = await Menu.findById(
@@ -205,7 +183,6 @@ exports.updateMenuItem = async (req, res) => {
     } = req.body;
 
 
-    // Update normal fields
     if (name !== undefined) {
       menuItem.name = name;
     }
@@ -244,20 +221,13 @@ exports.updateMenuItem = async (req, res) => {
         isAvailable === true;
     }
 
-
-    // ========================================
-    // REPLACE IMAGE
-    // ========================================
-
     if (req.file) {
 
-      // Upload new image first
       const result = await uploadMenuImage(
         req.file.buffer
       );
 
 
-      // Delete old image
       if (menuItem.imagePublicId) {
         try {
           await deleteMenuImage(
@@ -304,11 +274,6 @@ exports.updateMenuItem = async (req, res) => {
   }
 };
 
-
-// ========================================
-// DELETE MENU ITEM
-// ========================================
-
 exports.deleteMenuItem = async (req, res) => {
   try {
     const menuItem = await Menu.findById(
@@ -323,7 +288,6 @@ exports.deleteMenuItem = async (req, res) => {
     }
 
 
-    // Delete Cloudinary image
     if (menuItem.imagePublicId) {
       try {
         await deleteMenuImage(
@@ -338,7 +302,6 @@ exports.deleteMenuItem = async (req, res) => {
     }
 
 
-    // Delete database record
     await menuItem.deleteOne();
 
 
