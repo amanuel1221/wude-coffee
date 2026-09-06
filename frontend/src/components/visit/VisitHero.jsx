@@ -2,24 +2,43 @@ import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { HiArrowRight, HiMapPin, HiChevronDown } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const VisitHero = ({
   backgroundImage = "/Visit/coffee-house.webp",
-  imageAlt = "The Wude Coffee space",
-  eyebrow = "Visit Wude",
-  title = "Your table",
-  italicTitle = "is waiting.",
-  description = "Come for the coffee, stay for the atmosphere. Find us, take a seat, and make yourself at home.",
+  imageAlt,
+  eyebrow,
+  title,
+  italicTitle,
+  description,
   primaryAction = {
-    label: "Find Us",
     href: "#location",
   },
   secondaryAction = {
-    label: "Explore Menu",
     to: "/menu",
   },
-  locationBadgeText = "Find your way to Wude",
+  locationBadgeText,
 }) => {
+  const { t } = useTranslation();
+
+  const translatedImageAlt =
+    imageAlt || t("visitHero.imageAlt");
+
+  const translatedEyebrow =
+    eyebrow || t("visitHero.eyebrow");
+
+  const translatedTitle =
+    title || t("visitHero.title");
+
+  const translatedItalicTitle =
+    italicTitle || t("visitHero.italicTitle");
+
+  const translatedDescription =
+    description || t("visitHero.description");
+
+  const translatedLocationBadgeText =
+    locationBadgeText || t("visitHero.locationBadgeText");
+
   return (
     <section
       aria-labelledby="visit-hero-heading"
@@ -33,16 +52,18 @@ const VisitHero = ({
       >
         <img
           src={backgroundImage}
-          alt={imageAlt}
+          alt={translatedImageAlt}
           className="h-full w-full object-cover"
         />
       </motion.div>
 
       <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
+
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"
       />
+
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent"
@@ -56,9 +77,11 @@ const VisitHero = ({
           className="mb-5 flex items-center gap-3"
         >
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold" />
+
           <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/75 sm:text-xs">
-            {eyebrow}
+            {translatedEyebrow}
           </span>
+
           <span
             aria-hidden="true"
             className="h-px w-8 bg-warm-gold lg:hidden"
@@ -76,9 +99,11 @@ const VisitHero = ({
           }}
           className="max-w-4xl font-display text-5xl leading-[0.95] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
         >
-          {title}
+          {translatedTitle}
           <br />
-          <span className="italic text-warm-gold">{italicTitle}</span>
+          <span className="italic text-warm-gold">
+            {translatedItalicTitle}
+          </span>
         </motion.h1>
 
         <motion.p
@@ -87,7 +112,7 @@ const VisitHero = ({
           transition={{ duration: 0.8, delay: 0.55 }}
           className="mt-6 max-w-lg text-sm leading-7 text-white/70 sm:text-base sm:leading-8"
         >
-          {description}
+          {translatedDescription}
         </motion.p>
 
         <motion.div
@@ -102,7 +127,9 @@ const VisitHero = ({
               className="group inline-flex w-full items-center justify-center gap-2 rounded-coffee-md bg-ethiopian-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-warm-gold focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark sm:w-auto"
             >
               <HiMapPin aria-hidden="true" className="text-base" />
-              <span>{primaryAction.label}</span>
+
+              <span>{t("visitHero.primaryAction")}</span>
+
               <HiArrowRight
                 aria-hidden="true"
                 className="transition-transform duration-300 group-hover:translate-x-1"
@@ -115,21 +142,25 @@ const VisitHero = ({
               to={secondaryAction.to}
               className="inline-flex w-full items-center justify-center rounded-coffee-md border border-white/25 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-white/50 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-coffee-dark sm:w-auto"
             >
-              {secondaryAction.label}
+              {t("visitHero.secondaryAction")}
             </Link>
           )}
         </motion.div>
 
-        {locationBadgeText && (
+        {translatedLocationBadgeText && (
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1 }}
             className="absolute bottom-7 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-white/60 lg:left-auto lg:right-10 lg:translate-x-0"
           >
-            <HiMapPin aria-hidden="true" className="text-sm text-warm-gold" />
+            <HiMapPin
+              aria-hidden="true"
+              className="text-sm text-warm-gold"
+            />
+
             <span className="text-[9px] uppercase tracking-[0.25em]">
-              {locationBadgeText}
+              {translatedLocationBadgeText}
             </span>
           </motion.div>
         )}
@@ -140,8 +171,14 @@ const VisitHero = ({
           transition={{ delay: 1.4, duration: 1 }}
           className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/50 lg:flex"
         >
-          <span className="text-[9px] uppercase tracking-[0.3em]">Scroll</span>
-          <HiChevronDown aria-hidden="true" className="animate-bounce" />
+          <span className="text-[9px] uppercase tracking-[0.3em]">
+            {t("visitHero.scroll")}
+          </span>
+
+          <HiChevronDown
+            aria-hidden="true"
+            className="animate-bounce"
+          />
         </motion.div>
       </div>
     </section>
@@ -156,11 +193,9 @@ VisitHero.propTypes = {
   italicTitle: PropTypes.string,
   description: PropTypes.string,
   primaryAction: PropTypes.shape({
-    label: PropTypes.string.isRequired,
     href: PropTypes.string.isRequired,
   }),
   secondaryAction: PropTypes.shape({
-    label: PropTypes.string.isRequired,
     to: PropTypes.string.isRequired,
   }),
   locationBadgeText: PropTypes.string,

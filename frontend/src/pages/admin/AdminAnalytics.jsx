@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   HiArrowPath,
   HiArrowTrendingDown,
@@ -13,30 +14,37 @@ import {
 import { getAnalytics } from "../../api/analytics";
 
 const periods = [
-  { label: "Last 7 days", days: 7 },
-  { label: "Last 30 days", days: 30 },
-  { label: "Last 90 days", days: 90 },
+  { key: "last7Days", days: 7 },
+  { key: "last30Days", days: 30 },
+  { key: "last90Days", days: 90 },
 ];
 
 const formatNumber = (value = 0) => {
   return Number(value || 0).toLocaleString();
 };
 
-const formatDuration = (seconds = 0) => {
+const formatDuration = (seconds = 0, t) => {
   const totalSeconds = Math.max(0, Math.round(Number(seconds) || 0));
 
   if (totalSeconds < 60) {
-    return `${totalSeconds}s`;
+    return t("adminAnalytics.time.seconds", {
+      count: totalSeconds,
+    });
   }
 
   const minutes = Math.floor(totalSeconds / 60);
   const remainingSeconds = totalSeconds % 60;
 
   if (remainingSeconds === 0) {
-    return `${minutes}m`;
+    return t("adminAnalytics.time.minutes", {
+      count: minutes,
+    });
   }
 
-  return `${minutes}m ${remainingSeconds}s`;
+  return t("adminAnalytics.time.minutesSeconds", {
+    minutes,
+    seconds: remainingSeconds,
+  });
 };
 
 const formatChange = (value = 0) => {
@@ -49,44 +57,44 @@ const formatChange = (value = 0) => {
   return `${change.toFixed(1)}%`;
 };
 
-const formatShortDate = (date) => {
+const formatShortDate = (date, language, t) => {
   if (!date) {
-    return "No data";
+    return t("adminAnalytics.time.noData");
   }
 
   const parsed = new Date(`${date}T00:00:00`);
 
   if (Number.isNaN(parsed.getTime())) {
-    return "No data";
+    return t("adminAnalytics.time.noData");
   }
 
-  return parsed.toLocaleDateString("en-US", {
+  return parsed.toLocaleDateString(language === "am" ? "am-ET" : "en-US", {
     month: "short",
     day: "numeric",
   });
 };
 
-const formatLongDate = (date) => {
+const formatLongDate = (date, language, t) => {
   if (!date) {
-    return "No data";
+    return t("adminAnalytics.time.noData");
   }
 
   const parsed = new Date(`${date}T00:00:00`);
 
   if (Number.isNaN(parsed.getTime())) {
-    return "No data";
+    return t("adminAnalytics.time.noData");
   }
 
-  return parsed.toLocaleDateString("en-US", {
+  return parsed.toLocaleDateString(language === "am" ? "am-ET" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 };
 
-const formatPathName = (path = "/") => {
+const formatPathName = (path = "/", t) => {
   if (path === "/") {
-    return "Home";
+    return t("adminAnalytics.path.home");
   }
 
   const cleanPath = path
@@ -95,7 +103,7 @@ const formatPathName = (path = "/") => {
     .replace(/\/+$/, "");
 
   if (!cleanPath) {
-    return "Home";
+    return t("adminAnalytics.path.home");
   }
 
   return cleanPath
@@ -119,6 +127,7 @@ const StatCard = ({
   subtitle,
   icon: Icon,
   iconClassName,
+  previousPeriodLabel,
 }) => {
   const positive = isPositive(change);
 
@@ -152,7 +161,7 @@ const StatCard = ({
         </span>
 
         <span className="text-[10px] text-coffee-muted">
-          vs. previous period
+          {previousPeriodLabel}
         </span>
       </div>
 
@@ -164,6 +173,8 @@ const StatCard = ({
 };
 
 const AdminAnalytics = () => {
+  const { t, i18n } = useTranslation();
+
   const [analytics, setAnalytics] = useState(null);
   const [selectedDays, setSelectedDays] = useState(7);
   const [isLoading, setIsLoading] = useState(true);
@@ -180,7 +191,9 @@ const AdminAnalytics = () => {
     } catch (requestError) {
       console.error("Failed to load analytics:", requestError);
 
-      setError(requestError.message || "Failed to load analytics.");
+      setError(
+        requestError.message || t("adminAnalytics.error.fallback")
+      );
     } finally {
       setIsLoading(false);
     }
@@ -240,6 +253,10 @@ const AdminAnalytics = () => {
     );
   }, [trafficSources]);
 
+  const selectedPeriod =
+    periods.find((period) => period.days === selectedDays)?.key ||
+    "last7Days";
+
   if (isLoading && !analytics) {
     return (
       <div className="flex min-h-[500px] items-center justify-center rounded-2xl border border-coffee-dark/10 bg-white">
@@ -247,7 +264,7 @@ const AdminAnalytics = () => {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-coffee-dark/15 border-t-ethiopian-green" />
 
           <p className="mt-4 text-xs text-coffee-muted">
-            Loading analytics...
+            {t("adminAnalytics.header.eyebrow")}...
           </p>
         </div>
       </div>
@@ -259,16 +276,15 @@ const AdminAnalytics = () => {
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-            Website analytics
+            {t("adminAnalytics.header.eyebrow")}
           </p>
 
           <h1 className="mt-2 font-display text-3xl text-coffee-dark sm:text-4xl">
-            Understand your visitors.
+            {t("adminAnalytics.header.title")}
           </h1>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-coffee-muted">
-            See how people discover Wude, which pages they visit, and how your
-            website is performing.
+            {t("adminAnalytics.header.description")}
           </p>
         </div>
 
@@ -279,7 +295,7 @@ const AdminAnalytics = () => {
           className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-coffee-dark/10 bg-white px-4 py-3 text-xs font-semibold text-coffee-muted transition-all hover:bg-coffee-surface hover:text-coffee-dark disabled:cursor-not-allowed disabled:opacity-50 lg:self-auto"
         >
           <HiArrowPath className={isLoading ? "animate-spin" : ""} />
-          Refresh
+          {t("adminAnalytics.header.refresh")}
         </button>
       </div>
 
@@ -290,12 +306,9 @@ const AdminAnalytics = () => {
             type="button"
             onClick={() => setSelectedDays(period.days)}
             disabled={isLoading}
-            className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${selectedDays === period.days
-                ? "bg-coffee-dark text-white"
-                : "bg-white text-coffee-muted hover:bg-coffee-surface hover:text-coffee-dark"
-              }`}
+            className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${selectedDays === period.days ? "bg-coffee-dark text-white" : "bg-white text-coffee-muted hover:bg-coffee-surface hover:text-coffee-dark"}`}
           >
-            {period.label}
+            {t(`adminAnalytics.periods.${period.key}`)}
           </button>
         ))}
       </div>
@@ -312,46 +325,50 @@ const AdminAnalytics = () => {
             onClick={() => loadAnalytics(selectedDays)}
             className="shrink-0 font-semibold text-red-700 hover:underline"
           >
-            Try again
+            {t("adminAnalytics.error.tryAgain")}
           </button>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Total Visitors"
+          title={t("adminAnalytics.stats.totalVisitors")}
           value={formatNumber(stats.totalVisitors)}
           change={stats.changes.totalVisitors}
-          subtitle="Unique visitors in this period"
+          subtitle={t("adminAnalytics.stats.totalVisitorsSubtitle")}
           icon={HiUsers}
           iconClassName="bg-ethiopian-green/10 text-ethiopian-green"
+          previousPeriodLabel={t("adminAnalytics.stats.previousPeriod")}
         />
 
         <StatCard
-          title="Page Views"
+          title={t("adminAnalytics.stats.pageViews")}
           value={formatNumber(stats.pageviews)}
           change={stats.changes.pageviews}
-          subtitle="Total pages viewed"
+          subtitle={t("adminAnalytics.stats.pageViewsSubtitle")}
           icon={HiEye}
           iconClassName="bg-copper/10 text-copper"
+          previousPeriodLabel={t("adminAnalytics.stats.previousPeriod")}
         />
 
         <StatCard
-          title="Avg. Session"
-          value={formatDuration(stats.averageSession)}
+          title={t("adminAnalytics.stats.averageSession")}
+          value={formatDuration(stats.averageSession, t)}
           change={stats.changes.averageSession}
-          subtitle="Average tracked session duration"
+          subtitle={t("adminAnalytics.stats.averageSessionSubtitle")}
           icon={HiClock}
           iconClassName="bg-warm-gold/10 text-warm-gold"
+          previousPeriodLabel={t("adminAnalytics.stats.previousPeriod")}
         />
 
         <StatCard
-          title="Returning Visitors"
+          title={t("adminAnalytics.stats.returningVisitors")}
           value={`${Number(stats.returningVisitors || 0).toFixed(1)}%`}
           change={stats.changes.returningVisitors}
-          subtitle="Visitors with multiple page views"
+          subtitle={t("adminAnalytics.stats.returningVisitorsSubtitle")}
           icon={HiGlobeAlt}
           iconClassName="bg-ethiopian-green/10 text-ethiopian-green"
+          previousPeriodLabel={t("adminAnalytics.stats.previousPeriod")}
         />
       </div>
 
@@ -360,7 +377,7 @@ const AdminAnalytics = () => {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-coffee-muted">
-                Today's Visitors
+                {t("adminAnalytics.summary.todayVisitors")}
               </p>
 
               <p className="mt-3 font-display text-4xl text-coffee-dark">
@@ -368,7 +385,7 @@ const AdminAnalytics = () => {
               </p>
 
               <p className="mt-1 text-xs text-coffee-muted">
-                Unique visitors today
+                {t("adminAnalytics.summary.uniqueVisitorsToday")}
               </p>
             </div>
 
@@ -382,20 +399,29 @@ const AdminAnalytics = () => {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-coffee-muted">
-                Highest View Day
+                {t("adminAnalytics.summary.highestViewDay")}
               </p>
 
               <p className="mt-3 font-display text-3xl text-coffee-dark">
-                {formatShortDate(highestViewDay.date)}
+                {formatShortDate(
+                  highestViewDay.date,
+                  i18n.language,
+                  t
+                )}
               </p>
 
               <p className="mt-1 text-xs text-coffee-muted">
-                {formatNumber(highestViewDay.visitors)} unique visitors
+                {formatNumber(highestViewDay.visitors)}{" "}
+                {t("adminAnalytics.summary.uniqueVisitors")}
               </p>
 
               {highestViewDay.date && (
                 <p className="mt-1 text-[10px] text-coffee-muted/70">
-                  {formatLongDate(highestViewDay.date)}
+                  {formatLongDate(
+                    highestViewDay.date,
+                    i18n.language,
+                    t
+                  )}
                 </p>
               )}
             </div>
@@ -411,11 +437,11 @@ const AdminAnalytics = () => {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h2 className="font-display text-xl text-coffee-dark">
-              Visitors
+              {t("adminAnalytics.visitors.title")}
             </h2>
 
             <p className="mt-1 text-xs text-coffee-muted">
-              Unique visitors by day
+              {t("adminAnalytics.visitors.description")}
             </p>
           </div>
 
@@ -423,8 +449,7 @@ const AdminAnalytics = () => {
             <HiChartBar className="text-ethiopian-green" />
 
             <span className="text-[10px] text-coffee-muted">
-              {periods.find((period) => period.days === selectedDays)?.label ||
-                `Last ${selectedDays} days`}
+              {t(`adminAnalytics.periods.${selectedPeriod}`)}
             </span>
           </div>
         </div>
@@ -435,12 +460,11 @@ const AdminAnalytics = () => {
               <HiUsers className="mx-auto text-4xl text-coffee-muted/25" />
 
               <p className="mt-3 text-sm font-medium text-coffee-dark">
-                No visitor data yet
+                {t("adminAnalytics.visitors.noDataTitle")}
               </p>
 
               <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-coffee-muted">
-                Visitor activity will appear here once people visit your
-                website.
+                {t("adminAnalytics.visitors.noDataDescription")}
               </p>
             </div>
           </div>
@@ -452,9 +476,9 @@ const AdminAnalytics = () => {
               const height =
                 maxVisitors > 0
                   ? Math.max(
-                    (visitors / maxVisitors) * 100,
-                    visitors > 0 ? 4 : 0
-                  )
+                      (visitors / maxVisitors) * 100,
+                      visitors > 0 ? 4 : 0
+                    )
                   : 0;
 
               return (
@@ -464,8 +488,15 @@ const AdminAnalytics = () => {
                 >
                   <div className="relative flex h-full w-full items-end">
                     <div className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-lg bg-coffee-dark px-2.5 py-1.5 text-[9px] font-semibold text-white shadow-lg group-hover:block">
-                      {formatShortDate(item.date)} · {formatNumber(visitors)}{" "}
-                      visitors
+                      {formatShortDate(
+                        item.date,
+                        i18n.language,
+                        t
+                      )}{" "}
+                      · {formatNumber(visitors)}{" "}
+                      {visitors === 1
+                        ? t("adminAnalytics.visitors.visitor")
+                        : t("adminAnalytics.visitors.visitors")}
                     </div>
 
                     <div
@@ -475,7 +506,11 @@ const AdminAnalytics = () => {
                   </div>
 
                   <span className="max-w-full truncate text-[8px] text-coffee-muted sm:text-[10px]">
-                    {formatShortDate(item.date)}
+                    {formatShortDate(
+                      item.date,
+                      i18n.language,
+                      t
+                    )}
                   </span>
                 </div>
               );
@@ -488,11 +523,11 @@ const AdminAnalytics = () => {
         <div className="rounded-2xl border border-coffee-dark/10 bg-white p-5 shadow-[0_4px_20px_rgba(36,26,21,0.04)] sm:p-6">
           <div className="mb-6">
             <h2 className="font-display text-xl text-coffee-dark">
-              Popular Pages
+              {t("adminAnalytics.popularPages.title")}
             </h2>
 
             <p className="mt-1 text-xs text-coffee-muted">
-              Pages visitors view most often.
+              {t("adminAnalytics.popularPages.description")}
             </p>
           </div>
 
@@ -501,7 +536,7 @@ const AdminAnalytics = () => {
               <HiEye className="mx-auto text-4xl text-coffee-muted/25" />
 
               <p className="mt-3 text-sm font-medium text-coffee-dark">
-                No page data yet
+                {t("adminAnalytics.popularPages.noData")}
               </p>
             </div>
           ) : (
@@ -510,8 +545,8 @@ const AdminAnalytics = () => {
                 const percentage =
                   totalPopularPageViews > 0
                     ? Math.round(
-                      (page.views / totalPopularPageViews) * 100
-                    )
+                        (page.views / totalPopularPageViews) * 100
+                      )
                     : 0;
 
                 return (
@@ -519,7 +554,7 @@ const AdminAnalytics = () => {
                     <div className="mb-2 flex items-center justify-between gap-4">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-coffee-dark">
-                          {formatPathName(page.path)}
+                          {formatPathName(page.path, t)}
                         </p>
 
                         <p className="truncate text-[10px] text-coffee-muted">
@@ -554,11 +589,11 @@ const AdminAnalytics = () => {
         <div className="rounded-2xl border border-coffee-dark/10 bg-white p-5 shadow-[0_4px_20px_rgba(36,26,21,0.04)] sm:p-6">
           <div className="mb-6">
             <h2 className="font-display text-xl text-coffee-dark">
-              Traffic Sources
+              {t("adminAnalytics.trafficSources.title")}
             </h2>
 
             <p className="mt-1 text-xs text-coffee-muted">
-              Where your visitors are coming from.
+              {t("adminAnalytics.trafficSources.description")}
             </p>
           </div>
 
@@ -567,7 +602,7 @@ const AdminAnalytics = () => {
               <HiGlobeAlt className="mx-auto text-4xl text-coffee-muted/25" />
 
               <p className="mt-3 text-sm font-medium text-coffee-dark">
-                No traffic data yet
+                {t("adminAnalytics.trafficSources.noData")}
               </p>
             </div>
           ) : (
@@ -576,8 +611,8 @@ const AdminAnalytics = () => {
                 const percentage =
                   totalTrafficVisitors > 0
                     ? Math.round(
-                      (source.visitors / totalTrafficVisitors) * 100
-                    )
+                        (source.visitors / totalTrafficVisitors) * 100
+                      )
                     : 0;
 
                 return (
@@ -614,12 +649,13 @@ const AdminAnalytics = () => {
 
       <div className="flex flex-col gap-2 rounded-xl border border-coffee-dark/10 bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[10px] leading-5 text-coffee-muted">
-          Analytics are based on anonymous visitor activity collected by Wude
-          Coffee.
+          {t("adminAnalytics.footer.privacy")}
         </p>
 
         <p className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.15em] text-coffee-muted">
-          Last {selectedDays} days
+          {t("adminAnalytics.footer.lastDays", {
+            count: selectedDays,
+          })}
         </p>
       </div>
     </div>

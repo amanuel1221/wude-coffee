@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import SectionEdge from "./SectionEdge";
 
 const containerVariants = {
@@ -28,6 +29,8 @@ const itemVariants = {
 };
 
 const CoffeeOrigin = () => {
+  const { t } = useTranslation();
+
   return (
     <section aria-labelledby="coffee-origin-title" className="relative overflow-hidden bg-coffee-dark">
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/2 h-96 w-96 -translate-y-1/2 rounded-full bg-ethiopian-green/20 blur-3xl" />
@@ -47,7 +50,7 @@ const CoffeeOrigin = () => {
         >
           <motion.img
             src="/Farm/farm1.webp"
-            alt="Lush green coffee trees on an Ethiopian highland farm"
+            alt={t("coffeeOrigin.imageAlt")}
             loading="lazy"
             decoding="async"
             className="aspect-[4/5] h-full w-full object-cover"
@@ -64,7 +67,7 @@ const CoffeeOrigin = () => {
 
           <figcaption className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6">
             <span className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/80">
-              Ethiopian Highlands
+              {t("coffeeOrigin.imageLabel")}
             </span>
 
             <div aria-hidden="true" className="mt-2 h-px w-full bg-white/20" />
@@ -82,7 +85,7 @@ const CoffeeOrigin = () => {
             <span aria-hidden="true" className="h-px w-8 bg-warm-gold/80" />
 
             <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/60 sm:text-[11px]">
-              Where Coffee Begins
+              {t("coffeeOrigin.eyebrow")}
             </span>
           </motion.div>
 
@@ -91,14 +94,14 @@ const CoffeeOrigin = () => {
             variants={itemVariants}
             className="mx-auto max-w-2xl font-display text-[2.8rem] font-medium leading-[1] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:mx-0 lg:text-7xl"
           >
-            Born in Ethiopia.
+            {t("coffeeOrigin.title")}
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
             className="mx-auto mt-7 max-w-lg text-sm leading-7 text-white/70 sm:text-base sm:leading-8 lg:mx-0"
           >
-            Coffee is part of how we gather, welcome, and share time. At Wude, that tradition inspires every cup.
+            {t("coffeeOrigin.description")}
           </motion.p>
 
           <motion.dl
@@ -111,7 +114,7 @@ const CoffeeOrigin = () => {
               </dd>
 
               <dt className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.2em] text-white/50">
-                Origin
+                {t("coffeeOrigin.origin")}
               </dt>
             </div>
 
@@ -121,7 +124,7 @@ const CoffeeOrigin = () => {
               </dd>
 
               <dt className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.2em] text-white/50">
-                Craft
+                {t("coffeeOrigin.craft")}
               </dt>
             </div>
           </motion.dl>
@@ -129,10 +132,10 @@ const CoffeeOrigin = () => {
           <motion.div variants={itemVariants} className="mt-9 flex justify-center lg:justify-start">
             <NavLink
               to="/story"
-              aria-label="Read the Wude Coffee story"
+              aria-label={t("coffeeOrigin.storyAriaLabel")}
               className="group inline-flex items-center gap-3 rounded-coffee-md border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-warm-gold hover:bg-warm-gold hover:text-coffee-dark focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark"
             >
-              <span>Our Story</span>
+              <span>{t("coffeeOrigin.storyButton")}</span>
 
               <HiArrowRight
                 aria-hidden="true"

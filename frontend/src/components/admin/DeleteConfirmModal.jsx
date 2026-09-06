@@ -1,5 +1,7 @@
 import PropTypes from "prop-types";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+
 import {
   HiExclamationTriangle,
   HiXMark,
@@ -14,6 +16,8 @@ const DeleteConfirmModal = ({
   onConfirm,
   isDeleting = false,
 }) => {
+  const { t } = useTranslation();
+
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape" && isOpen && !isDeleting) {
@@ -22,6 +26,7 @@ const DeleteConfirmModal = ({
     };
 
     window.addEventListener("keydown", handleKeyDown);
+
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, isDeleting, onClose]);
 
@@ -30,7 +35,10 @@ const DeleteConfirmModal = ({
   }
 
   const handleConfirm = () => {
-    if (isDeleting) return;
+    if (isDeleting) {
+      return;
+    }
+
     onConfirm(item);
   };
 
@@ -49,38 +57,39 @@ const DeleteConfirmModal = ({
       <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
         <div className="flex items-start justify-between gap-4 p-6">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-500">
-            <HiExclamationTriangle className="text-xl" />
+            <HiExclamationTriangle
+              aria-hidden="true"
+              className="text-xl"
+            />
           </div>
 
           <button
             type="button"
             onClick={onClose}
             disabled={isDeleting}
-            aria-label="Close delete confirmation"
+            aria-label={t("deleteConfirmModal.close")}
             className="flex h-9 w-9 items-center justify-center rounded-full text-coffee-muted transition-colors hover:bg-coffee-surface hover:text-coffee-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <HiXMark className="text-xl" />
+            <HiXMark aria-hidden="true" className="text-xl" />
           </button>
         </div>
 
         <div className="px-6 pb-6">
           <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-red-500">
-            Permanent action
+            {t("deleteConfirmModal.permanentAction")}
           </p>
 
           <h2
             id="delete-modal-title"
             className="mt-2 font-display text-2xl leading-tight text-coffee-dark"
           >
-            Delete this menu item?
+            {t("deleteConfirmModal.title")}
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-coffee-muted">
-            You are about to permanently delete{" "}
-            <span className="font-semibold text-coffee-dark">
-              {item.name}
-            </span>
-            . This action cannot be undone.
+            {t("deleteConfirmModal.description", {
+              name: item.name,
+            })}
           </p>
 
           <div className="mt-5 flex items-center gap-3 rounded-xl bg-coffee-surface p-3">
@@ -88,13 +97,22 @@ const DeleteConfirmModal = ({
               {item.image ? (
                 <img
                   src={item.image}
-                  alt={item.name || "Menu thumbnail"}
+                  alt={
+                    item.name ||
+                    t("deleteConfirmModal.menuThumbnail")
+                  }
                   className="h-full w-full object-cover"
                 />
               ) : (
                 <div className="flex h-full flex-col items-center justify-center text-coffee-muted">
-                  <HiPhoto className="text-lg" />
-                  <span className="text-[8px]">No image</span>
+                  <HiPhoto
+                    aria-hidden="true"
+                    className="text-lg"
+                  />
+
+                  <span className="text-[8px]">
+                    {t("deleteConfirmModal.noImage")}
+                  </span>
                 </div>
               )}
             </div>
@@ -122,7 +140,7 @@ const DeleteConfirmModal = ({
             disabled={isDeleting}
             className="rounded-xl border border-coffee-dark/10 px-5 py-3 text-sm font-semibold text-coffee-muted transition-colors hover:bg-coffee-surface hover:text-coffee-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Cancel
+            {t("deleteConfirmModal.cancel")}
           </button>
 
           <button
@@ -134,12 +152,12 @@ const DeleteConfirmModal = ({
             {isDeleting ? (
               <>
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                Deleting...
+                {t("deleteConfirmModal.deleting")}
               </>
             ) : (
               <>
-                <HiTrash />
-                Delete Item
+                <HiTrash aria-hidden="true" />
+                {t("deleteConfirmModal.deleteItem")}
               </>
             )}
           </button>

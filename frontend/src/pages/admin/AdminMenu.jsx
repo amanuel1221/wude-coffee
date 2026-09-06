@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   HiPlus,
   HiPencilSquare,
@@ -24,6 +25,8 @@ import {
 const categories = ["all", "drinks", "specials", "breakfast", "sauce"];
 
 const AdminMenu = () => {
+  const { t } = useTranslation();
+
   const [menuItems, setMenuItems] = useState([]);
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
@@ -47,7 +50,7 @@ const AdminMenu = () => {
       setMenuItems(data.menuItems || []);
     } catch (err) {
       console.error("Failed to load menu:", err);
-      setError(err.message || "Failed to load menu items.");
+      setError(err.message || t("adminMenu.loadError"));
     } finally {
       setIsLoading(false);
     }
@@ -115,13 +118,19 @@ const AdminMenu = () => {
 
       if (!editingItem) {
         const response = await createMenuItem(payload);
+
         if (response.menuItem) {
           setMenuItems((current) => [response.menuItem, ...current]);
         }
-        setSuccess(`${item.name} added successfully.`);
+
+        setSuccess(
+          t("adminMenu.addedSuccess", {
+            name: item.name,
+          })
+        );
       } else {
-        // UPDATE
         const response = await updateMenuItem(editingItem._id, payload);
+
         if (response.menuItem) {
           setMenuItems((current) =>
             current.map((menuItem) =>
@@ -129,14 +138,19 @@ const AdminMenu = () => {
             )
           );
         }
-        setSuccess(`${item.name} updated successfully.`);
+
+        setSuccess(
+          t("adminMenu.updatedSuccess", {
+            name: item.name,
+          })
+        );
       }
 
       setIsFormOpen(false);
       setEditingItem(null);
     } catch (err) {
       console.error("Failed to save menu item:", err);
-      setError(err.message || "Failed to save menu item.");
+      setError(err.message || t("adminMenu.saveError"));
     } finally {
       setIsSaving(false);
     }
@@ -157,11 +171,16 @@ const AdminMenu = () => {
         current.filter((item) => item._id !== deletingItem._id)
       );
 
-      setSuccess(`${deletingItem.name} was deleted successfully.`);
+      setSuccess(
+        t("adminMenu.deletedSuccess", {
+          name: deletingItem.name,
+        })
+      );
+
       setDeletingItem(null);
     } catch (err) {
       console.error("Failed to delete menu item:", err);
-      setError(err.message || "Failed to delete menu item.");
+      setError(err.message || t("adminMenu.deleteError"));
     } finally {
       setIsDeleting(false);
       setActionItemId(null);
@@ -207,8 +226,12 @@ const AdminMenu = () => {
 
       setSuccess(
         newStatus
-          ? `${item.name} is now available.`
-          : `${item.name} is now marked unavailable.`
+          ? t("adminMenu.nowAvailable", {
+              name: item.name,
+            })
+          : t("adminMenu.nowUnavailable", {
+              name: item.name,
+            })
       );
     } catch (err) {
       console.error("Failed to update availability:", err);
@@ -221,7 +244,7 @@ const AdminMenu = () => {
         )
       );
 
-      setError(err.message || "Failed to update item availability.");
+      setError(err.message || t("adminMenu.availabilityError"));
     } finally {
       setActionItemId(null);
     }
@@ -229,6 +252,7 @@ const AdminMenu = () => {
 
   const handleCloseForm = () => {
     if (isSaving) return;
+
     setIsFormOpen(false);
     setEditingItem(null);
   };
@@ -249,7 +273,7 @@ const AdminMenu = () => {
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-coffee-dark/15 border-t-ethiopian-green" />
           <p className="text-xs font-medium text-coffee-muted">
-            Fetching menu items...
+            {t("adminMenu.fetching")}
           </p>
         </div>
       </div>
@@ -261,14 +285,15 @@ const AdminMenu = () => {
       <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-            Menu Management
+            {t("adminMenu.eyebrow")}
           </p>
+
           <h1 className="mt-2 font-display text-3xl text-coffee-dark sm:text-4xl">
-            Your Menu
+            {t("adminMenu.title")}
           </h1>
+
           <p className="mt-2 max-w-2xl text-sm leading-6 text-coffee-muted">
-            Manage drinks, breakfast items, specials, and sauces served at
-            Wude Coffee.
+            {t("adminMenu.description")}
           </p>
         </div>
 
@@ -277,7 +302,7 @@ const AdminMenu = () => {
             type="button"
             onClick={handleRefresh}
             disabled={isLoading}
-            aria-label="Refresh menu items"
+            aria-label={t("adminMenu.refresh")}
             className="flex h-12 w-12 items-center justify-center rounded-xl border border-coffee-dark/10 bg-white text-coffee-muted transition-all hover:bg-coffee-surface hover:text-coffee-dark disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             <HiArrowPath className="text-lg" />
@@ -289,7 +314,7 @@ const AdminMenu = () => {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-ethiopian-green px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-coffee-dark hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             <HiPlus className="text-lg" />
-            <span>Add Menu Item</span>
+            <span>{t("adminMenu.addMenuItem")}</span>
           </button>
         </div>
       </div>
@@ -319,32 +344,44 @@ const AdminMenu = () => {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-coffee-dark/10 bg-white p-5">
           <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
-            Total Items
+            {t("adminMenu.totalItems")}
           </p>
+
           <p className="mt-2 font-display text-3xl text-coffee-dark">
             {menuItems.length}
           </p>
-          <p className="mt-1 text-xs text-coffee-muted">Across all categories</p>
+
+          <p className="mt-1 text-xs text-coffee-muted">
+            {t("adminMenu.acrossCategories")}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-coffee-dark/10 bg-white p-5">
           <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
-            Available
+            {t("adminMenu.available")}
           </p>
+
           <p className="mt-2 font-display text-3xl text-ethiopian-green">
             {availableCount}
           </p>
-          <p className="mt-1 text-xs text-coffee-muted">Currently active on menu</p>
+
+          <p className="mt-1 text-xs text-coffee-muted">
+            {t("adminMenu.currentlyActive")}
+          </p>
         </div>
 
         <div className="rounded-2xl border border-coffee-dark/10 bg-white p-5">
           <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
-            Unavailable
+            {t("adminMenu.unavailable")}
           </p>
+
           <p className="mt-2 font-display text-3xl text-red-500">
             {unavailableCount}
           </p>
-          <p className="mt-1 text-xs text-coffee-muted">Temporarily unlisted</p>
+
+          <p className="mt-1 text-xs text-coffee-muted">
+            {t("adminMenu.temporarilyUnlisted")}
+          </p>
         </div>
       </div>
 
@@ -352,28 +389,31 @@ const AdminMenu = () => {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-sm">
             <HiMagnifyingGlass className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-coffee-muted" />
+
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search menu items..."
+              placeholder={t("adminMenu.searchPlaceholder")}
               className="w-full rounded-xl border border-coffee-dark/10 bg-coffee-surface py-3 pl-11 pr-4 text-sm text-coffee-dark outline-none transition-colors placeholder:text-coffee-muted focus:border-ethiopian-green"
             />
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             <HiFunnel className="mr-1 shrink-0 text-sm text-coffee-muted" />
+
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold capitalize transition ${activeCategory === category
+                className={`shrink-0 rounded-full px-4 py-2.5 text-xs font-semibold transition ${
+                  activeCategory === category
                     ? "bg-coffee-dark text-white shadow-sm"
                     : "bg-coffee-surface text-coffee-muted hover:text-coffee-dark"
-                  }`}
+                }`}
               >
-                {category}
+                {t(`adminMenu.categories.${category}`)}
               </button>
             ))}
           </div>
@@ -382,11 +422,13 @@ const AdminMenu = () => {
 
       <div className="flex items-center justify-between">
         <p className="text-xs text-coffee-muted">
-          Showing{" "}
+          {t("adminMenu.showing")}{" "}
           <span className="font-semibold text-coffee-dark">
             {filteredItems.length}
           </span>{" "}
-          {filteredItems.length === 1 ? "item" : "items"}
+          {filteredItems.length === 1
+            ? t("adminMenu.item")
+            : t("adminMenu.items")}
         </p>
 
         {(search || activeCategory !== "all") && (
@@ -395,7 +437,7 @@ const AdminMenu = () => {
             onClick={clearFilters}
             className="text-xs font-semibold text-ethiopian-green transition-colors hover:text-coffee-dark"
           >
-            Clear filters
+            {t("adminMenu.clearFilters")}
           </button>
         )}
       </div>
@@ -403,11 +445,13 @@ const AdminMenu = () => {
       {filteredItems.length === 0 ? (
         <div className="rounded-2xl border border-coffee-dark/10 bg-white px-5 py-20 text-center">
           <HiMagnifyingGlass className="mx-auto text-4xl text-coffee-muted/30" />
+
           <h2 className="mt-5 font-display text-2xl text-coffee-dark">
-            No menu items found
+            {t("adminMenu.noItemsFound")}
           </h2>
+
           <p className="mt-2 text-sm text-coffee-muted">
-            Try adjusting your search terms or category selection.
+            {t("adminMenu.adjustSearch")}
           </p>
         </div>
       ) : (
@@ -433,7 +477,7 @@ const AdminMenu = () => {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center text-xs font-medium text-coffee-muted">
-                        No image available
+                        {t("adminMenu.noImageAvailable")}
                       </div>
                     )}
 
@@ -445,12 +489,19 @@ const AdminMenu = () => {
                       type="button"
                       onClick={() => toggleAvailability(item)}
                       disabled={isActionLoading}
-                      aria-label={`Mark ${item.name} as ${isAvailable ? "unavailable" : "available"
-                        }`}
-                      className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[9px] font-bold backdrop-blur-sm shadow-sm transition-opacity ${isAvailable
+                      aria-label={t(
+                        isAvailable
+                          ? "adminMenu.markUnavailable"
+                          : "adminMenu.markAvailable",
+                        {
+                          name: item.name,
+                        }
+                      )}
+                      className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[9px] font-bold backdrop-blur-sm shadow-sm transition-opacity ${
+                        isAvailable
                           ? "bg-white/90 text-ethiopian-green hover:bg-white"
                           : "bg-red-50/95 text-red-600 hover:bg-red-100"
-                        } disabled:cursor-not-allowed disabled:opacity-60`}
+                      } disabled:cursor-not-allowed disabled:opacity-60`}
                     >
                       {isActionLoading ? (
                         <span className="h-3 w-3 animate-spin rounded-full border border-current/30 border-t-current" />
@@ -459,7 +510,12 @@ const AdminMenu = () => {
                       ) : (
                         <HiXCircle className="text-sm" />
                       )}
-                      <span>{isAvailable ? "Available" : "Unavailable"}</span>
+
+                      <span>
+                        {isAvailable
+                          ? t("adminMenu.available")
+                          : t("adminMenu.unavailable")}
+                      </span>
                     </button>
                   </div>
 
@@ -468,6 +524,7 @@ const AdminMenu = () => {
                       <h2 className="min-w-0 font-display text-xl leading-tight text-coffee-dark">
                         {item.name}
                       </h2>
+
                       <span className="shrink-0 text-sm font-bold text-ethiopian-green">
                         {item.price} ETB
                       </span>
@@ -488,6 +545,7 @@ const AdminMenu = () => {
                               {ingredient}
                             </span>
                           ))}
+
                           {item.ingredients.length > 4 && (
                             <span className="rounded-full bg-coffee-surface px-2.5 py-1 text-[9px] font-medium text-coffee-muted">
                               +{item.ingredients.length - 4}
@@ -503,18 +561,24 @@ const AdminMenu = () => {
                     <button
                       type="button"
                       onClick={() => handleEdit(item)}
-                      disabled={isSaving || isDeleting || Boolean(actionItemId)}
+                      disabled={
+                        isSaving || isDeleting || Boolean(actionItemId)
+                      }
                       className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-coffee-surface px-3 py-2.5 text-xs font-semibold text-coffee-dark transition-colors hover:bg-coffee-dark hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <HiPencilSquare className="text-sm" />
-                      <span>Edit</span>
+                      <span>{t("adminMenu.edit")}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setDeletingItem(item)}
-                      disabled={isSaving || isDeleting || Boolean(actionItemId)}
-                      aria-label={`Delete ${item.name}`}
+                      disabled={
+                        isSaving || isDeleting || Boolean(actionItemId)
+                      }
+                      aria-label={t("adminMenu.delete", {
+                        name: item.name,
+                      })}
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-red-500 transition-colors hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <HiTrash className="text-sm" />

@@ -1,0 +1,1112 @@
+{
+  "navbar": {
+    "home": "መነሻ",
+    "menu": "ምናሌ",
+    "ourStory": "ታሪካችን",
+    "experience": "የዉዴ ልምድ",
+    "visit": "ወደ ዉዴ ይምጡ",
+    "contact": "እንገናኝ",
+    "exploreMenu": "ምናሌውን ይመልከቱ",
+    "mobileCtaSubtext": "ቡናዎን ይዘው ትንሽ ከእኛ ጋር ይቆዩ።",
+    "logoAlt": "ዉዴ ኮፊ ሃውስ",
+    "mainNavigation": "ዋና ማውጫ",
+    "mobileNavigation": "የሞባይል ማውጫ",
+    "closeMenu": "ማውጫውን ዝጋ",
+    "openMenu": "ማውጫውን ክፈት",
+    "language": "ቋንቋ"
+  },
+
+  "hero": {
+    "slides": {
+      "ethiopianCoffee": {
+        "alt": "የቡና ፍሬዎችና የቡና ማፍያ ቁሳቁሶች ያሉበት ባህላዊ የኢትዮጵያ የቡና ዝግጅት",
+        "eyebrow": "የኢትዮጵያ ቡና",
+        "title": "ቡና ከሚጀምርበት ምድር።",
+        "description": "የኢትዮጵያ ቡና፤ የቆየ ባህል፣ የማይረሳ ጣዕም።",
+        "primaryCta": "ምናሌውን ይመልከቱ"
+      },
+
+      "craftedDaily": {
+        "alt": "በዉዴ ኮፊ ሃውስ በጥንቃቄ የተዘጋጀ ትኩስ ኤስፕሬሶ እና በእጅ የሚዘጋጁ መጠጦች",
+        "eyebrow": "በየቀኑ በጥንቃቄ",
+        "title": "እያንዳንዱ ኩባያ የራሱ ጊዜ አለው።",
+        "description": "ጥሩ ቡና፣ ጥሩ ምግብ እና ከሚወዷቸው ሰዎች ጋር የሚያሳልፉት ጥሩ ጊዜ።",
+        "primaryCta": "ምናሌውን ይመልከቱ"
+      },
+
+      "wudeExperience": {
+        "alt": "በዉዴ ኮፊ ሃውስ ሞቅ ባለ ድባብ ውስጥ ቡና እየጠጡ ጊዜያቸውን አብረው የሚያሳልፉ እንግዶች",
+        "eyebrow": "የዉዴ ልምድ",
+        "title": "ከአንድ ኩባያ ቡና በላይ።",
+        "description": "ለቡና ይምጡ። ለውይይት፣ ለመጋራት እና ትንሽ ለመቆየት ጊዜ ይስጡ።",
+        "primaryCta": "ወደ ዉዴ ይምጡ"
+      }
+    },
+
+    "slideSelection": "የስላይድ ምርጫ",
+    "goToSlide": "ወደ ስላይዱ ይለፉ",
+    "scroll": "ወደ ታች ይሸጋገሩ"
+  },
+
+  "brandIntro": {
+    "eyebrow": "የዉዴ መንገድ",
+    "title": "ከቡና በላይ።",
+    "titleSecondLine": "ለመቆየት የሚያስቆጭ ቦታ።",
+    "description": "የኢትዮጵያ ቡና፣ ጥሩ ምግብ እና ከሚወዷቸው ሰዎች ጋር ለመጋራት የሚያስቆጭ ጊዜ።",
+    "pillarsLabel": "የዉዴ ኮፊ ዋና መርሆዎች",
+    "pillars": {
+      "origin": "መነሻ",
+      "craft": "ጥበብ",
+      "connection": "ትስስር"
+    },
+    "discover": "ዉዴን ያግኙ",
+    "discoverAriaLabel": "ስለ ዉዴ የበለጠ ይወቁ"
+  },
+
+"coffeeOrigin": {
+  "imageAlt": "በኢትዮጵያ ደጋማ አካባቢ የሚገኙ ለምለም የቡና ዛፎች",
+  "imageLabel": "የኢትዮጵያ ደጋማ አካባቢ",
+  "eyebrow": "ቡና የሚጀምርበት",
+  "title": "በኢትዮጵያ የተወለደ።",
+  "description": "ቡና የምንሰበሰብበት፣ እንግዳ የምንቀበልበት እና ጊዜን አብረን የምናሳልፍበት የኑሮ አካል ነው። በዉዴ፣ ይህ ባህል እያንዳንዱን ኩባያ ያነሳሳል።",
+  "origin": "መነሻ",
+  "craft": "ጥበብ",
+  "storyAriaLabel": "የዉዴ ኮፊ ታሪክን ያንብቡ",
+  "storyButton": "ታሪካችን"
+},
+"experience": {
+  "eyebrow": "የዉዴ ተሞክሮ",
+  "title": "ለዉዴ ይምጡ።",
+  "titleSecondLine": "ለጥሩ ጊዜ ይቆዩ።",
+  "mainImageAlt": "በዉዴ ኮፊ ሃውስ ቡና እየጠጡና እየተወያዩ የሚዝናኑ እንግዶች",
+  "secondaryImageAlt": "የዉዴ ቡና ባለሙያ በጥንቃቄ በእጅ የተሰራ ቡና ሲያዘጋጅ",
+  "sectionEyebrow": "ለመረጋጋት የተፈጠረ ቦታ",
+  "subheading": "ዉዴ የተፈጠረው ለ",
+  "subheadingHighlight": "ጥሩ ጊዜዎች ነው።",
+  "description": "በዉዴ ኮፊ ሃውስ ቡና መጀመሪያው ብቻ ነው። ለተረጋጉ ጥዋቶች፣ ለጥሩ ውይይቶች እና ከሚወዷቸው ሰዎች ጋር ለሚያሳልፉት ጊዜ የተፈጠረ ቦታ።",
+  "highlights": {
+    "coffee": {
+      "value": "ቡና",
+      "label": "በጥንቃቄ የተዘጋጀ"
+    },
+    "food": {
+      "value": "ምግብ",
+      "label": "በጥንቃቄ የተመረጠ"
+    },
+    "moments": {
+      "value": "ጊዜዎች",
+      "label": "የሚጋሩ"
+    }
+  },
+  "visitAriaLabel": "ዉዴ ኮፊ ሃውስን ይጎብኙ",
+  "visitButton": "ዉዴን ይጎብኙ"
+},
+"footer": {
+  "ariaLabel": "የዉዴ ኮፊ ሃውስ የግርጌ ክፍል",
+  "homeAriaLabel": "የዉዴ ኮፊ ሃውስ መነሻ",
+  "brandName": "WUDE",
+  "brandSubtitle": "COFFEE HOUSE",
+  "tagline": "ቡና፣ ባህል፣",
+  "italicTagline": "እና ትስስር።",
+  "brandDescription": "በኢትዮጵያዊ ባህል ሥር የሰደደ፣ ለጥሩ ቡና እና ለሚያስቆጩ ጊዜያት የተዘጋጀ የቡና ቤት።",
+  "aboutLabel": "ዉዴ ኮፊ ሃውስ",
+  "aboutText": "ዉዴ ኮፊ ሃውስ የኢትዮጵያን የቡና ባህል ለመሰብሰብ፣ ለመረጋጋት እና ጊዜን አብሮ ለማሳለፍ በተዘጋጀ ሞቅ ያለና ዘመናዊ ቦታ ያመጣል።",
+  "socialAriaLabel": "ዉዴ ኮፊ ሃውስ በ{{name}}",
+  "navigationLinks": {
+    "explore": {
+      "title": "ያስሱ",
+      "home": "መነሻ",
+      "menu": "ምናሌ",
+      "ourStory": "ታሪካችን",
+      "experience": "ተሞክሮ"
+    },
+    "wude": {
+      "title": "ዉዴ",
+      "visit": "ይጎብኙን",
+      "gallery": "ጋለሪ",
+      "contact": "ያግኙን"
+    }
+  },
+  "visit": {
+    "title": "ዉዴን ይጎብኙ",
+    "location": "አድራሻ",
+    "hours": "የስራ ሰዓት",
+    "phone": "ስልክ",
+    "email": "ኢሜይል"
+  },
+  "location": "ባህር ዳር፣ ኢትዮጵያ",
+  "hours": "በየቀኑ · 8:00 — 21:00",
+  "privacy": "ግላዊነት",
+  "terms": "ውሎች",
+  "copyright": "© {{year}} ዉዴ ኮፊ ሃውስ። መብቱ በሕግ የተጠበቀ ነው።",
+  "footerLocation": "ባህር ዳር · ኢትዮጵያ"
+},
+"galleryPreview": {
+  "eyebrow": "ዉዴ ኮፊ ሃውስ",
+  "title": "ለጥሩ ጊዜዎች",
+  "titleSecondLine": "የተፈጠረ ቦታ።",
+  "description": "ቡና፣ ውይይት እና ለመቆየት የሚያስቆጭ ጊዜ።",
+  "galleryAriaLabel": "የዉዴ ኮፊ ሃውስ የፎቶ ጋለሪ",
+  "images": {
+    "coffee": "በዉዴ ኮፊ ሃውስ በእጅ የሚዘጋጅ ቡና",
+    "traditional": "በዉዴ ኮፊ ሃውስ የሚታይ ባህላዊ የኢትዮጵያ የቡና ተሞክሮ",
+    "friends": "በዉዴ ኮፊ ሃውስ ቡና እየጠጡ እና እየተወያዩ የሚጋሩ ጓደኞች",
+    "interior": "ሞቅ ያለው የዉዴ ኮፊ ሃውስ ውስጣዊ አቀማመጥ",
+    "barista": "በዉዴ ኮፊ ሃውስ በእጅ የተሰራ ቡና የሚያዘጋጅ ባሪስታ"
+  },
+  "exploreAriaLabel": "ሙሉውን የዉዴ ኮፊ ሃውስ ጋለሪ ያስሱ",
+  "exploreButton": "የበለጠ የዉዴ ይመልከቱ"
+},
+"ourStory": {
+  "imageAlt": "ሞቅ ያለው የዉዴ ኮፊ ሃውስ ውስጣዊ አቀማመጥ",
+  "brandSubtitle": "ኮፊ ሃውስ",
+  "eyebrow": "ታሪካችን",
+  "title": "በጥሩ ጊዜዎች",
+  "titleSecondLine": "ዙሪያ የተገነባ።",
+  "storyLines": [
+    "በዉዴ ኮፊ ሃውስ፣ ቡና ለመረጋጋትና አብረን ለመሰብሰብ ምክንያት ነው።",
+    "በኢትዮጵያ የቡና ባህል ተነሳሽነት፣ ዉዴ ጥሩ ቡና፣ ጥሩ ምግብ እና ጥሩ ኩባንያን በአንድ ሞቅ ያለ ቦታ ያመጣል።"
+  ],
+  "quoteFirstLine": "ለቡና ይምጡ።",
+  "quoteSecondLine": "ለትስስሩ ይቆዩ።",
+  "storyAriaLabel": "ከዉዴ ኮፊ ሃውስ ጀርባ ስላለው ታሪክ የበለጠ ይወቁ",
+  "storyButton": "ታሪካችን"
+},
+"signatureCoffee": {
+  "eyebrow": "From the Bar",
+  "title": "A few Wude favorites.",
+  "description": "Coffee we love. Made the way we like it.",
+  "favoritesAriaLabel": "Wude coffee favorites",
+  "drinks": {
+    "ethiopianCoffee": {
+      "name": "Ethiopian Coffee",
+      "category": "Traditional",
+      "description": "Traditional Ethiopian coffee, rich, aromatic, and made to share.",
+      "alt": "Ethiopian Coffee - Traditional at Wude Coffee"
+    },
+    "wudeLatte": {
+      "name": "Wude Latte",
+      "category": "Signature",
+      "description": "Smooth espresso and silky milk, balanced and comforting.",
+      "alt": "Wude Latte - Signature at Wude Coffee"
+    },
+    "signatureEspresso": {
+      "name": "Signature Espresso",
+      "category": "Espresso Bar",
+      "description": "A bold, concentrated shot with a clean finish.",
+      "alt": "Signature Espresso - Espresso Bar at Wude Coffee"
+    }
+  },
+  "viewMenu": "View Menu",
+  "viewDrinkAriaLabel": "View {{name}} in the full menu",
+  "exploreFullMenu": "Explore Full Menu"
+},
+"visitWude": {
+  "eyebrow": "ዉዴን ይጎብኙ",
+  "title": "ጠረጴዛዎ",
+  "titleSecondLine": "ዉዴ ላይ ይጠብቅዎታል።",
+  "description": "ለኢትዮጵያዊ ቡና ይምጡ። ለውይይቱ ይቆዩ።",
+  "imageAlt": "በባህር ዳር የሚገኘው የዉዴ ኮፊ ሃውስ ሞቅ ያለ የውስጥ አቀማመጥ",
+  "imageLabel": "ዉዴ ኮፊ ሃውስ",
+  "imageCaption": "ቡና። ሰዎች። ጊዜዎች።",
+  "findWude": "ዉዴን ያግኙ",
+  "location": "ባህር ዳር፣ ኢትዮጵያ",
+  "address": "አዲስ አበባ መንገድ፣ ከጣና ሐይቅ መራመጃ መንገድ አጠገብ",
+  "openingHours": "የመክፈቻ ሰዓት",
+  "weekdays": "ሰኞ — ዓርብ",
+  "weekdaysHours": "8:00 — 21:00",
+  "weekend": "ቅዳሜ — እሁድ",
+  "weekendHours": "8:00 — 22:00",
+  "callWude": "ዉዴን ይደውሉ",
+  "callAriaLabel": "ወደ ዉዴ ኮፊ ሃውስ ይደውሉ",
+  "getDirections": "አቅጣጫ ያግኙ",
+  "directionsAriaLabel": "ወደ ዉዴ ኮፊ ሃውስ አቅጣጫ ያግኙ",
+  "visitUs": "ይጎብኙን",
+  "visitAriaLabel": "ዉዴ ኮፊ ሃውስን ስለመጎብኘት ተጨማሪ ይወቁ"
+},
+"seo": {
+  "siteName": "ዉዴ ኮፊ",
+  "defaultTitle": "ዉዴ ኮፊ | የኢትዮጵያ ቡና እና ጥሩ ጊዜዎች",
+  "defaultDescription": "በባህር ዳር፣ ኢትዮጵያ የሚገኘውን ዉዴ ኮፊን ያግኙ። የኢትዮጵያ ቡና፣ በእጅ የተዘጋጁ መጠጦች፣ ቁርስ እና የቤት ልዩ ምግቦችን በሞቅ ባለ አካባቢ ያገኛሉ።",
+  "defaultKeywords": "ዉዴ ኮፊ, የኢትዮጵያ ቡና, ቡና ቤት ባህር ዳር, ካፌ ባህር ዳር, የቡና ቤት ኢትዮጵያ",
+  "ogImageAlt": "ዉዴ ኮፊ — የኢትዮጵያ ቡና እና ጥሩ ጊዜዎች",
+  "home": {
+    "title": "የኢትዮጵያ ቡና እና ጥሩ ጊዜዎች",
+    "description": "በባህር ዳር፣ ኢትዮጵያ የሚገኘውን ዉዴ ኮፊን ያግኙ። የኢትዮጵያ ቡና፣ በእጅ የተዘጋጁ መጠጦች፣ ቁርስ እና የቤት ልዩ ምግቦችን በሞቅ ባለ አካባቢ ያገኛሉ።",
+    "keywords": "ዉዴ ኮፊ, የኢትዮጵያ ቡና, ቡና ቤት ባህር ዳር, ካፌ ባህር ዳር, የኢትዮጵያ ካፌ, ልዩ ቡና ኢትዮጵያ"
+  }
+},
+"menuHero": {
+  "imageAlt": "በዉዴ ኮፊ ሃውስ የቀረበ የቡናና የምግብ አቀራረብ",
+  "titleFirst": "የእኛ",
+  "titleHighlight": "ጣፋጭ",
+  "titleLast": "ምናሌ",
+  "description": "በጥንቃቄ ከተዘጋጀ የኢትዮጵያ ቡና እስከ ምቹ ቁርስና የቤት ልዩ ምግቦች፣ ለእርስዎ ጊዜ የተዘጋጀውን ያግኙ።",
+  "exploreMenu": "ምናሌውን ያስሱ",
+  "exploreMenuAriaLabel": "የመጠጦች ምናሌ ክፍልን ያስሱ"
+},
+"menuCategories": {
+  "headerEyebrow": "ሁሉንም ያስሱ",
+  "titleFirst": "ለእያንዳንዱ",
+  "titleHighlight": "ጊዜ።",
+  "description": "ጊዜዎን ወስደው የዉዴን ምናሌ ያስሱ። በቡና ይጀምሩ፣ ለሌሎቹም ይቆዩ።",
+  "navigationAriaLabel": "የምናሌ ምድቦች አሰሳ",
+  "loading": "ምናሌው በመጫን ላይ...",
+  "errorTitle": "ምናሌው ለጊዜው አይገኝም",
+  "errorDefault": "ምናሌውን አሁን መጫን አልቻልንም።",
+  "tryAgain": "እንደገና ይሞክሩ",
+  "emptyTitle": "ምናሌያችን በቅርቡ ይመጣል።",
+  "emptyDescription": "ለእርስዎ ልዩ ነገር እያዘጋጀን ነው። እባክዎ በቅርቡ ይመለሱ።",
+  "nothingHere": "እዚህ ገና ምንም የለም።",
+  "categoryEmpty": "ለተጨማሪ {{category}} በቅርቡ ይመለሱ።",
+  "showLess": "{{category}} ያነሰ ይመልከቱ",
+  "viewMore": "{{category}} ተጨማሪ ይመልከቱ",
+  "viewDetails": "የ{{name}}ን ዝርዝር ይመልከቱ",
+  "noImage": "ምስል የለም",
+  "noImageAvailable": "ምስል አይገኝም",
+  "new": "አዲስ",
+  "categoryEyebrow": "የዉዴ ምናሌ",
+  "categoryDescription": "በዉዴ ኮፊ በጥንቃቄ የተዘጋጀውን የ{{category}} ምርጫችንን ያግኙ።",
+  "categories": {
+    "drinks": "መጠጦች",
+    "specials": "ልዩ ምርጫዎች",
+    "breakfast": "ቁርስ",
+    "sauce": "ሶስ",
+    "coffee": "ቡና",
+    "desserts": "ጣፋጮች",
+    "food": "ምግብ"
+  }
+},
+"menuClosingCTA": {
+  "eyebrow": "አንድ ተጨማሪ ነገር",
+  "titleFirst": "ለቡና ይምጡ።",
+  "titleHighlight": "ለጥሩ ጊዜ ይቆዩ።",
+  "description": "እያንዳንዱ ኩባያ ታሪክ አለው፣ እያንዳንዱ ጠረጴዛ ጊዜ አለው፣ እና ሁልጊዜም ለአንድ ተጨማሪ ሰው ቦታ አለ።",
+  "visitButton": "ዉዴን ይጎብኙ",
+  "backHomeButton": "ወደ መነሻ"
+},
+"menuHighlights": {
+  "eyebrow": "ሊያገኙት የሚገባ",
+  "titleFirst": "የዉዴን",
+  "titleHighlight": "ጣዕም።",
+  "description": "መጀመሪያ ሊሞክሯቸው የምንመክርዎት ጥቂት ምርጫዎች።",
+  "exploreMenu": "ምናሌውን ያስሱ",
+  "highlightSlides": "የልዩ ምርጫ ስላይዶች",
+  "goToHighlight": "ወደ ልዩ ምርጫ {{number}} ይሂዱ፦ {{category}}",
+  "highlights": {
+    "coffee": {
+      "category": "የዉዴ ተወዳጅ",
+      "title": "ለመረጋጋት የሚያስችል ቡና።",
+      "description": "በጥንቃቄ የተዘጋጀ፣ በቀስታ ለመጠጣትና ለመጋራት የተሰራ የኢትዮጵያ ቡናን ያግኙ።"
+    },
+    "breakfast": {
+      "category": "ከምግብ ቤቱ",
+      "title": "ጥዋትዎን በጥሩ ሁኔታ ይጀምሩ።",
+      "description": "በቀላል ግብዓቶችና ምቹ ጣዕሞች የተዘጋጁ ትኩስ የቁርስ ምግቦች።"
+    },
+    "special": {
+      "category": "የቤት ልዩ ምርጫ",
+      "title": "ትንሽ የተለየ ነገር።",
+      "description": "ለማይረሱ ጊዜያት የተዘጋጁ የዉዴ ተወዳጆችንና ልዩ ፈጠራዎችን ያስሱ።"
+    },
+    "fresh": {
+      "category": "ትኩስ የተዘጋጀ",
+      "title": "በየቀኑ ትኩስ ጊዜዎች።",
+      "description": "ከሚያድሱ መጠጦች እስከ በጥንቃቄ የተዘጋጁ ተወዳጅ ምርጫዎች፣ ሁልጊዜ የሚያገኙት አዲስ ነገር አለ።"
+    }
+  }
+},
+"menuItemModal": {
+  "closeDetails": "የእቃውን ዝርዝር ዝጋ",
+  "available": "ይገኛል",
+  "wudeCoffee": "ዉዴ ኮፊ",
+  "noRating": "ደረጃ የለም",
+  "review": "ግምገማ",
+  "reviews": "ግምገማዎች",
+  "ingredients": "ግብዓቶች",
+  "customerFeedback": "የደንበኞች አስተያየት",
+  "reviewsLabel": "ግምገማዎች",
+  "giveRating": "ደረጃ ይስጡ",
+  "noReviews": "እስካሁን ግምገማ የለም። የመጀመሪያው ግምገማ የእርስዎ ይሁን!",
+  "ratingAriaLabel": "ከ5 ኮከቦች {{rating}}",
+  "reviewCount": "{{count}} ግምገማ",
+  "reviewCount_plural": "{{count}} ግምገማዎች",
+  "loadError": "ግምገማዎችን አሁን መጫን አልቻልንም።"
+},
+"reviewModal": {
+  "closeForm": "የግምገማ ቅጹን ዝጋ",
+  "shareExperience": "ተሞክሮዎን ያጋሩ",
+  "rateItem": "{{name}}ን ደረጃ ይስጡ",
+  "description": "ስለዚህ የምናሌ እቃ ምን እንደሚያስቡ ይንገሩን።",
+  "yourName": "ስምዎ",
+  "namePlaceholder": "ስምዎን ያስገቡ",
+  "yourRating": "ደረጃዎ",
+  "selectRating": "ደረጃ ይምረጡ",
+  "star": "ኮከብ",
+  "stars": "ኮከቦች",
+  "yourReview": "ግምገማዎ",
+  "reviewPlaceholder": "ተሞክሮዎ እንዴት ነበር?",
+  "reviewCharacterCount": "{{count}}/500",
+  "menuItemMissing": "የምናሌው እቃ መለየት አልተቻለም።",
+  "nameRequired": "እባክዎ ስምዎን ያስገቡ።",
+  "ratingRequired": "እባክዎ ከ1 እስከ 5 ኮከቦች ደረጃ ይምረጡ።",
+  "reviewRequired": "እባክዎ አጭር ግምገማ ይጻፉ።",
+  "reviewTooShort": "ግምገማዎ ቢያንስ 3 ቁምፊዎችን መያዝ አለበት።",
+  "submitError": "አንድ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+  "reviewModeration": "ግምገማዎ በይፋ ከመታየቱ በፊት በቡድናችን ይመረመራል።",
+  "cancel": "ሰርዝ",
+  "submitting": "በመላክ ላይ...",
+  "submitReview": "ግምገማ ይላኩ",
+  "thankYou": "እናመሰግናለን",
+  "reviewSubmitted": "ግምገማው ተልኳል",
+  "successMessage": "ተሞክሮዎን ስላጋሩን እናመሰግናለን። ግምገማዎ ተልኳል እና ለማጽደቅ በመጠባበቅ ላይ ነው።",
+  "done": "ተጠናቋል"
+},
+"storyBeginning": {
+  "eyebrow": "መጀመሪያው",
+  "title": "የጀመረው በአንድ",
+  "italicTitle": "ቀላል ሀሳብ ነበር።",
+  "paragraphs": [
+    "ቡና ሁልጊዜ ከመጠጥ በላይ ነው። በኢትዮጵያ ሰዎች እንዲሰበሰቡ፣ እንዲወያዩ እና እርስ በርሳቸው ጊዜ እንዲሰጡ ምክንያት ነው።",
+    "ዉዴ የተፈጠረው ከዚህ ስሜት ነው። የኢትዮጵያ ቡና የበለፀገ ባህል ከዘመናዊ የቡና ቤት ተሞክሮ ጋር እንዲገናኝ፣ ልዩ የሚያደርገውን ሙቀትና ባህሪ ሳያጣ የተፈጠረ ቦታ ነው።",
+    "ከጠዋት የመጀመሪያው ኩባያ እስከ በጠረጴዛ ዙሪያ የሚደረጉ ረጅም ውይይቶች፣ ምርጦቹ ጊዜያት በፍጥነት መኖር የለባቸውም ብለን እናምናለን።"
+  ],
+  "quote": "ጥሩ ኩባያ ቡና ትንሽ ተጨማሪ እንዲቆዩ ምክንያት ይሰጥዎታል።",
+  "imageAlt": "በዉዴ የሚዘጋጅ ቡና",
+  "imageTag": "መነሻው",
+  "ctaText": "ቡናችንን ያግኙ",
+  "ctaAriaLabel": "የቡና ምናሌያችንን ያግኙ"
+},
+"storyClosing": {
+  "eyebrow": "የሚቀጥለው ጊዜዎ",
+  "title": "ለአንድ ኩባያ ይምጡ።",
+  "italicTitle": "ለታሪኩ ይቆዩ።",
+  "description": "የመጀመሪያ ጉብኝትዎ ይሁን ወይም ሌላ የተለመደ ጥዋት፣ በዉዴ ሁልጊዜ የሚጠብቅዎት መቀመጫ አለ።",
+  "primaryCtaText": "ምናሌውን ያስሱ",
+  "primaryCtaAriaLabel": "ምናሌውን ያስሱ - የምናሌ ምርጫዎችን ይመልከቱ",
+  "secondaryCtaText": "ዉዴን ይጎብኙ",
+  "secondaryCtaAriaLabel": "ዉዴን ይጎብኙ - አድራሻና የስራ ሰዓት ይመልከቱ",
+  "brandName": "ዉዴ ኮፊ",
+  "brandTagline": "ቡና · ባህል · ትስስር"
+},
+"storyExperience": {
+  "eyebrow": "የዉዴ ተሞክሮ",
+  "title": "ለቡና ይምጡ።",
+  "italicTitle": "ለጥሩ ጊዜ ይቆዩ።",
+  "quote": "ምርጥ ውይይቶች ሁልጊዜ ለመጀመር ምክንያት አያስፈልጋቸውም።",
+  "description": "ጥዋትዎን በጸጥታ ባለ ኩባያ ቡና እየጀመሩ፣ ከአንድ ሰው ጋር ለምሳ ተገናኝተው፣ ወይም እስከ ከሰዓት በኋላ ቆይተው፣ ዉዴ ጊዜዎን ለማሳለፍ፣ ለመረጋጋት እና በጊዜው ለመደሰት ቦታ እንዲኖርዎት ተዘጋጅቷል።",
+  "imageAlt": "በዉዴ ቡና እየጠጡ የሚዝናኑ ሰዎች",
+  "imageBadge": "የተረጋጉ ጊዜያት",
+  "experienceLabel": "የዉዴ ተሞክሮ",
+  "ctaText": "በምናሌው ላይ ያለውን ይመልከቱ",
+  "ctaAriaLabel": "በምናሌው ላይ ያለውን ይመልከቱ - ምርጫዎችን ይመልከቱ",
+  "pillars": {
+    "coffee": {
+      "label": "ቡና",
+      "subtitle": "በጥንቃቄ የተዘጋጀ"
+    },
+    "food": {
+      "label": "ምግብ",
+      "subtitle": "በጥንቃቄ የተሰራ"
+    },
+    "people": {
+      "label": "ሰዎች",
+      "subtitle": "ሁልጊዜ እንቀበላለን"
+    }
+  }
+},
+"storyHero": {
+  "eyebrow": "ታሪካችን",
+  "title": "በአንድ ጥልቅ",
+  "italicTitle": "ነገር ላይ የተመሰረተ።",
+  "description": "ዉዴ በቡና፣ በባህል፣ በትስስር እና አንዳንድ ጊዜያት በቀስታ ለመደሰት የሚያስችሉ እምነት ዙሪያ የተገነባ ቦታ ነው።",
+  "imageAlt": "የዉዴ ኮፊ ሃውስ ውስጣዊ ድባብ"
+},
+"storyOrigin": {
+  "eyebrow": "ከኢትዮጵያ",
+  "title": "ቡና ከጀመረበት",
+  "italicTitle": "ምድር።",
+  "description": "ኢትዮጵያ በዓለም ላይ ካሉ ልዩ የቡና ዓይነቶች መካከል ብዙዎቹ መነሻ ናት። ከደጋማ ደኖች እስከ በጥንቃቄ የሚንከባከቡ እርሻዎች፣ እያንዳንዱ አካባቢ የራሱን ባህሪ፣ መዓዛ እና ታሪክ ወደ ኩባያው ያመጣል።",
+  "imageAlt": "የኢትዮጵያ የቡና እርሻ",
+  "imageBadge": "ኢትዮጵያ",
+  "ctaText": "ቡናችንን ያስሱ",
+  "ctaAriaLabel": "የቡናችንን ምርጫዎች ያስሱ",
+  "pillars": {
+    "origin": "መነሻ",
+    "craft": "ጥበብ",
+    "character": "ባህሪ"
+  }
+},
+"storyPhilosophy": {
+  "eyebrow": "የምናምነው",
+  "title": "ምርጡ የሆነው",
+  "italicTitle": "የቡና ተሞክሮ",
+  "titleEnding": "ከቡና በላይ ነው።",
+  "introDescription": "ዉዴ እጅግ የምንሰጣቸውን ነገሮች አንድ ላይ ያመጣል፦ በጥንቃቄ የተሰራ ጥበብ፣ እውነተኛ ትስስር እና የኢትዮጵያ ቡና ነፍስ የሆነው ባህል።",
+  "bottomQuoteText": "ዉዴ እንዲህ ያለ ቦታ እንዲሆን እንፈልጋለን፦",
+  "bottomQuoteItalicText": "ሞቅ ያለ፣ አሳቢ እና ደግመው ለመመለስ የሚያስፈልግ።",
+  "principles": {
+    "craft": {
+      "title": "ጥበብ",
+      "description": "ጥሩ ኩባያ የሚጀምረው በጥንቃቄ ነው ብለን እናምናለን። ከምንመርጣቸው የቡና ፍሬዎች እስከ እያንዳንዱ መጠጥ አዘገጃጀት፣ እያንዳንዱ ዝርዝር ዓላማ አለው።",
+      "accent": "እያንዳንዱ ኩባያ በጥንቃቄ ሊዘጋጅ ይገባል።"
+    },
+    "connection": {
+      "title": "ትስስር",
+      "description": "ቡና ለሰዎች ቦታ ይፈጥራል። ፈጣን የጥዋት ቡና፣ ረጅም ውይይት ወይም ያልታሰበ ግንኙነት የማይረሳ የጊዜ ክፍል ሊሆን ይችላል።",
+      "accent": "ቡና ሰዎችን አንድ ላይ ያመጣል።"
+    },
+    "culture": {
+      "title": "ባህል",
+      "description": "የኢትዮጵያ የቡና ባህል የእኛ ማንነት አካል ነው። ታሪኩን እያከበርን ይህ ባህል እንዲቀጥል ዘመናዊ ቦታ እንፈጥራለን።",
+      "accent": "ቡና ከጀመረበት ምድር ሥር የሰደደ።"
+    }
+  }
+},
+"experienceAtmosphere": {
+  "eyebrow": "የቦታው ድባብ",
+  "titleFirst": "ለእያንዳንዱ",
+  "titleHighlight": "ጊዜ የሚሆን ጠረጴዛ።",
+  "description": "ከመጽሐፍዎ ጋር ብቻዎን ይምጡ። ለረጅም ጊዜ ያላዩትን ሰው ይዘው ይምጡ። ከስራ በኋላ ይገናኙ። ትንሽ ነገርን ያክብሩ። ትንሽ ተጨማሪ ለመቆየት ሁልጊዜ ምክንያት አለ።",
+  "imageAlt": "በዉዴ አብረው የሚያሳልፉ ጊዜ የሚደሰቱ ጓደኞች",
+  "visitAriaLabel": "የዉዴ ጉብኝትዎን ያቅዱ",
+  "visitButton": "ጉብኝትዎን ያቅዱ",
+  "quote": {
+    "coffee": "ጥሩ ቡና።",
+    "people": "ጥሩ ሰዎች።",
+    "time": "ጥሩ ጊዜ።"
+  }
+},
+"experienceCoffee": {
+  "eyebrow": "ቡና፣ በጥንቃቄ",
+  "titleFirst": "ከቡና ፍሬ",
+  "titleHighlight": "እስከ ጊዜዎ።",
+  "description": "በዉዴ ቡና ከአንድ ግብዓት በላይ ነው። ጥበብ፣ ባህል እና ለመረጋጋት ምክንያት ነው።",
+  "imageAlt": "ትኩስ የኢትዮጵያ የቡና ፍሬዎች ሲዘጋጁ",
+  "imageLabel": "የኢትዮጵያ ቡና",
+  "imageCaption": "በእያንዳንዱ ኩባያ ውስጥ ባህሪ።",
+  "steps": {
+    "bean": {
+      "title": "የቡና ፍሬ",
+      "description": "የምንጀምረው የመነሻውን ባህሪ በውስጡ ከያዘ ቡና ነው፤ ለመዓዛው፣ ለሚዛኑ ጣዕሙ እና ለጥልቀቱ በጥንቃቄ የተመረጠ።"
+    },
+    "craft": {
+      "title": "ጥበቡ",
+      "description": "እያንዳንዱ የቡና አዘገጃጀት በትዕግስት ይከናወናል። ሙቀት፣ ጊዜ እና ቴክኒክ በአንድ ላይ ተጣምረው በእያንዳንዱ ኩባያ ያለውን ባህሪ ያሳያሉ።"
+    },
+    "moment": {
+      "title": "ጊዜው",
+      "description": "የመጨረሻው እርምጃ የእርስዎ ነው። ይቀመጡ፣ አንድ ጠጣ ይውሰዱ እና በጊዜው ለመደሰት ለራስዎ ትንሽ ጊዜ ይስጡ።"
+    }
+  },
+  "menuAriaLabel": "የቡና ምናሌያችንን ያስሱ",
+  "menuButton": "ቡናችንን ያስሱ"
+},
+"experienceCta": {
+  "eyebrow": "አንድ ቀን ይምጡ",
+  "titleFirst": "የሚቀጥለው ጥሩ ጊዜዎ",
+  "titleHighlight": "እዚህ ይጀምራል።",
+  "description": "ከአንድ ሰው ጋር ለመገናኘት፣ እረፍት ለመውሰድ ወይም በቀላሉ ጥሩ የኢትዮጵያ ቡና ለማግኘት እየፈለጉ ከሆነ፣ እኛ ልንቀበልዎት ደስ ይለናል።",
+  "visitAriaLabel": "የዉዴ ኮፊ አድራሻን ይጎብኙ",
+  "visitButton": "ዉዴን ይጎብኙ",
+  "menuAriaLabel": "የዉዴ ኮፊ ምናሌን ያስሱ",
+  "menuButton": "ምናሌውን ያስሱ",
+  "tagline": "ቡና። ምግብ። ሰዎች። ጊዜዎች።"
+},
+"experienceFood": {
+  "eyebrow": "ከወጥ ቤታችን",
+  "titleFirst": "ጥሩ ቡና ጥሩ",
+  "titleHighlight": "አብሮ የሚሆን ነገር ይፈልጋል።",
+  "description": "ወጥ ቤታችን ምቹ ጣዕሞችን፣ የተለመዱ ተወዳጆችን እና ቡናውንና ጊዜውን ለማሟላት የተዘጋጁ ቀላል ምግቦችን አንድ ላይ ያመጣል።",
+  "features": {
+    "start": {
+      "title": "ለመጀመር አንድ ነገር",
+      "description": "ለተረጋጉ ጥዋቶችና ለጥሩ ውይይት የተዘጋጁ ሞቅ ያሉ ቁርሶችና የተለመዱ የኢትዮጵያ ተወዳጅ ምግቦች።"
+    },
+    "share": {
+      "title": "ለመጋራት አንድ ነገር",
+      "description": "ሰዎችን በጠረጴዛ ዙሪያ ለማሰባሰብ የተዘጋጁ ምቹ ምግቦችና የቤት ተወዳጅ ምርጫዎች።"
+    },
+    "sweet": {
+      "title": "ጣፋጭ ነገር",
+      "description": "ጊዜውን ለመጨረስ ትንሽ ጣፋጭነት፣ ከሚወዱት ኩባያ ቡና ጋር በተፈጥሮ የሚጣመር።"
+    }
+  },
+  "imageAlt": "{{title}} በዉዴ ኮፊ ሃውስ",
+  "bottomEyebrow": "ለጠረጴዛው የተዘጋጀ",
+  "bottomTitleFirst": "በረሃብ ይምጡ።",
+  "bottomTitleHighlight": "ጥሩ ትዝታ ይዘው ይሂዱ።",
+  "bottomDescription": "ለቁርስ ቢያልፉ፣ ከጓደኞችዎ ጋር ምግብ ቢጋሩ ወይም ከቡናዎ ጋር ጣፋጭ ነገር ቢያዙ፣ ለአንድ ተጨማሪ ጥሩ ጊዜ ሁልጊዜ ቦታ አለ።",
+  "menuAriaLabel": "ሙሉውን የምግብ ምናሌ ያስሱ",
+  "menuButton": "ምናሌውን ያስሱ"
+},
+"experienceGallery": {
+  "eyebrow": "ትንንሽ ጊዜያት",
+  "titleFirst": "ትንሽ የዉዴ ቁራጭ",
+  "titleHighlight": "ከእርስዎ ጋር ይውሰዱ።",
+  "imageLabel": "ዉዴ",
+  "images": {
+    "firstPour": "የመጀመሪያው ፍሰት",
+    "madeWithCare": "በጥንቃቄ የተሰራ",
+    "aroundTheTable": "በጠረጴዛ ዙሪያ",
+    "ethiopianRoots": "የኢትዮጵያ ሥር",
+    "quietMoment": "የተረጋጋ ጊዜ"
+  },
+  "bottomEyebrow": "ጊዜዎ ይጠብቅዎታል",
+  "bottomTitleFirst": "ዉዴን ለመለማመድ",
+  "bottomTitleHighlight": "ለራስዎ ይምጡ።",
+  "visitAriaLabel": "የዉዴ ጉብኝትዎን ያቅዱ",
+  "visitButton": "ጉብኝትዎን ያቅዱ"
+},
+"experienceHero": {
+  "eyebrow": "የዉዴ ተሞክሮ",
+  "title": "በቀስታ ይዝናኑ።",
+  "subtitle": "ትንሽ ይቆዩ።",
+  "description": "በዉዴ ቡና መጀመሪያው ብቻ ነው። ጊዜዎን ይውሰዱ፣ በጥሩ ነገር ይደሰቱ እና በመካከሉ ለሚፈጠሩ ጊዜያት ቦታ ይስጡ።",
+  "imageAlt": "በዉዴ የቡና ጊዜያቸውን የሚያሳልፉ ሰዎች",
+  "discover": "ተሞክሮውን ያግኙ"
+},
+"experienceMoment": {
+  "eyebrow": "የዉዴ ጊዜ",
+  "titleFirst": "ጥሩ ነገርን",
+  "titleHighlight": "ለማፍጠን አያስፈልግም።",
+  "description": "ዉዴ ከቀን ወደ ቀን ይለያያል። ከጸጥ ካለው የጥዋት መጀመሪያ እስከ እስከ ማታ የሚቀጥሉ ውይይቶች፣ እያንዳንዱ ጉብኝት የራሱ ምት ሊኖረው ይችላል።",
+  "wudeLabel": "ዉዴ",
+  "imageAlt": "{{title}} በዉዴ",
+  "moments": {
+    "morning": {
+      "title": "ጥዋት",
+      "subtitle": "በቀስታ ይጀምሩ።",
+      "description": "የቀኑ የመጀመሪያ ቡና ትንሽ ጊዜ ይገባዋል። ይቀመጡ፣ ይተንፍሱ እና ጥዋቱ በተፈጥሮ እንዲጀምር ይፍቀዱ።"
+    },
+    "afternoon": {
+      "title": "ከሰዓት በኋላ",
+      "subtitle": "ትንሽ ተጨማሪ ይቆዩ።",
+      "description": "ከጓደኛዎ ጋር ይገናኙ፣ ከወጥ ቤቱ አንድ ነገር ይጋሩ ወይም በጥንቃቄ በተዘጋጀ ቡና ጸጥ ባለው ከሰዓት በኋላ ይደሰቱ።"
+    },
+    "evening": {
+      "title": "ማታ",
+      "subtitle": "ጊዜውን ልዩ ያድርጉት።",
+      "description": "ቀኑ ሲረጋጋ፣ ዉዴ ለውይይት፣ ለትስስር እና አብሮ በመሆን ለሚገኝ ቀላል ደስታ ቦታ ይሆናል።"
+    }
+  },
+  "quote": "አንዳንድ ጊዜ የቀኑ ምርጥ ክፍል በቀላሉ ጥሩ ቦታ ማግኘት ብቻ ነው።"
+},
+"contactCta": {
+  "eyebrow": "በአካል ይሻላል",
+  "title": "አንዳንድ ጊዜ ምርጡ",
+  "italicTitle": "ውይይት",
+  "titleEnding": "በቡና ላይ ይከሰታል።",
+  "description": "በአቅራቢያ ካሉ፣ መልዕክት ከመላክ ይልቅ ይምጡና ይጎብኙን። ጸጥ ያለ ጠረጴዛ ያግኙ፣ የሚወዱትን ይዘዙ እና ትንሽ ይቆዩ።",
+  "primaryCtaText": "ዉዴን ያግኙ",
+  "primaryCtaAriaLabel": "ዉዴን ያግኙ - ወደ አድራሻ ገጽ ይሂዱ",
+  "secondaryCtaText": "ምናሌውን ያስሱ",
+  "secondaryCtaAriaLabel": "ምናሌውን ያስሱ - ወደ ምናሌ ገጽ ይሂዱ"
+},
+"contactFaq": {
+  "eyebrow": "ማወቅ የሚገባዎት",
+  "title": "ጥቂት ነገሮች",
+  "italicTitle": "ሊያስቡባቸው ይችላሉ።",
+  "description": "ስልኩን ከማንሳትዎ በፊት፣ ብዙ ጊዜ ለምንሰማቸው ጥያቄዎች አጭር መልስ እነሆ።",
+  "faqs": [
+    {
+      "question": "ዉዴን ለመጎብኘት ቦታ ማስያዝ ያስፈልገኛል?",
+      "answer": "በፍጹም አያስፈልግም። ቦታ ሳያስይዙ የሚመጡ እንግዶች ሁልጊዜ በደህና ይቀበላሉ። ልዩ ነገር እያቀዱ ከሆነ ወይም ከብዙ ሰዎች ጋር እየመጡ ከሆነ፣ አስቀድመው እኛን ማነጋገር ይችላሉ።"
+    },
+    {
+      "question": "ዉዴ ስንት ሰዓት ይከፈታል?",
+      "answer": "በየቀኑ ከጠዋቱ 7:00 እስከ ማታ 9:00 ክፍት ነን። በበዓላት ወይም በልዩ ዝግጅቶች የስራ ሰዓታችን ሊለያይ ስለሚችል፣ ከመምጣትዎ በፊት ያረጋግጡ።"
+    },
+    {
+      "question": "የኢትዮጵያ ቡና ታቀርባላችሁ?",
+      "answer": "አዎ። የኢትዮጵያ ቡና የዉዴ ልብ ነው። በኢትዮጵያ የበለፀገ የቡና ባህልና ወጎች ተነሳሽነት በጥንቃቄ የተዘጋጀ ቡና እናቀርባለን።"
+    },
+    {
+      "question": "በዉዴ የግል ዝግጅት ማዘጋጀት እችላለሁ?",
+      "answer": "ስለዚህ ማወቅ ደስ ይለናል። ቀኑን፣ የሰዎችን ብዛት እና የዝግጅቱን አይነት በመግለጽ መልዕክት ይላኩልን፤ ቡድናችንም አማራጮቹን ከእርስዎ ጋር ይወያያል።"
+    },
+    {
+      "question": "ቡናና ምግብ ለመውሰድ ታዘጋጃላችሁ?",
+      "answer": "አዎ። አብዛኛው ቡናና ምግባችን ለመውሰድ ሊዘጋጅ ይችላል። ሲጎበኙን ምን እንደሚገኝ ቡድናችንን ይጠይቁ።"
+    },
+    {
+      "question": "ዉዴን እንዴት ማነጋገር እችላለሁ?",
+      "answer": "በስልክ ሊደውሉልን፣ ኢሜይል ሊልኩልን፣ በአካል ሊጎበኙን ወይም በዚህ ገጽ ያለውን የመገናኛ ቅጽ መጠቀም ይችላሉ። ከእርስዎ መስማት ደስ ይለናል።"
+    }
+  ]
+},
+"contactForm": {
+  "eyebrow": "ሰላም ይበሉን",
+  "title": "ከእርስዎ",
+  "italicTitle": "መስማት ደስ ይለናል።",
+  "description": "ጉብኝት እያቀዱ፣ ስለ ቡናችን እየጠየቁ ወይም በቀላሉ ሰላም ማለት ከፈለጉ፣ መልዕክት ይላኩልን። በተቻለን ፍጥነት ምላሽ እንሰጥዎታለን።",
+  "contactDetails": {
+    "phone": {
+      "label": "ይደውሉልን",
+      "value": "+251 00 000 0000"
+    },
+    "email": {
+      "label": "ኢሜይል ይላኩልን",
+      "value": "wudecoffee@gmail.com"
+    },
+    "location": {
+      "label": "ይጎብኙን",
+      "value": "ባህር ዳር፣ ኢትዮጵያ"
+    },
+    "hours": {
+      "label": "የስራ ሰዓት",
+      "value": "ሰኞ – እሁድ · 7:00 – 21:00"
+    }
+  },
+  "followWude": "ዉዴን ይከተሉ",
+  "form": {
+    "eyebrow": "መልዕክት ይላኩ",
+    "title": "በልብዎ ያለው ምንድነው?",
+    "fullName": "ሙሉ ስም",
+    "fullNamePlaceholder": "ስምዎ",
+    "email": "ኢሜይል አድራሻ",
+    "emailPlaceholder": "you@example.com",
+    "phone": "ስልክ ቁጥር",
+    "phonePlaceholder": "+251 ...",
+    "subject": "ርዕስ",
+    "subjectPlaceholder": "እንዴት ልንረዳዎት እንችላለን?",
+    "message": "መልዕክት",
+    "messagePlaceholder": "በልብዎ ያለውን ይንገሩን...",
+    "optional": "አማራጭ",
+    "characterCount": "{{count}}/3000",
+    "responseTime": "ብዙውን ጊዜ በአንድ የስራ ቀን ውስጥ ምላሽ እንሰጣለን።",
+    "sendMessage": "መልዕክት ይላኩ",
+    "sending": "መልዕክቱን በመላክ ላይ...",
+    "delivered": "ተልኳል"
+  },
+  "success": {
+    "title": "በተሳካ ሁኔታ ተልኳል!",
+    "description": "ስላነጋገሩን እናመሰግናለን። መልዕክትዎ በተሳካ ሁኔታ ተልኳል፣ ቡድናችንም በቅርቡ ምላሽ ይሰጥዎታል።"
+  },
+  "error": {
+    "title": "መላኩ አልተሳካም",
+    "fallback": "ይቅርታ! መልዕክትዎን አሁን መላክ አልቻልንም። እባክዎ የኢንተርኔት ግንኙነትዎን ያረጋግጠውና እንደገና ይሞክሩ።"
+  }
+},
+"contactHero": {
+  "eyebrow": "ያግኙን",
+  "title": "ውይይት",
+  "italicTitle": "እንጀምር።",
+  "description": "ጥያቄ አለዎት? ሰላም ማለት ይፈልጋሉ? ወይም በቀላሉ ስለሚወዱት ቡና ሊነግሩን ይፈልጋሉ? ከእርስዎ መስማት ደስ ይለናል።"
+},
+"adminDashboard": {
+  "overview": "አጠቃላይ እይታ",
+  "greeting": "እንደምን ዋሉ፣ ዉዴ።",
+  "description": "በኮፊ ሃውስዎ ላይ የሚከናወነው ይህ ነው።",
+  "stats": {
+    "totalVisitors": "ጠቅላላ ጎብኚዎች",
+    "visitorsToday": "ዛሬ +{{count}}",
+    "messages": "መልዕክቶች",
+    "unread": "{{count}} ያልተነበቡ",
+    "menuItems": "የምናሌ እቃዎች",
+    "currentlyListed": "አሁን በምናሌ ላይ ያሉ",
+    "popularItem": "ተወዳጅ እቃ",
+    "mostViewed": "በብዛት የታየ"
+  },
+  "messages": {
+    "title": "የቅርብ ጊዜ መልዕክቶች",
+    "description": "ከደንበኞችዎ የተላኩ የቅርብ ጊዜ መልዕክቶች።",
+    "viewAll": "ሁሉንም ይመልከቱ"
+  },
+  "quickActions": {
+    "title": "ፈጣን እርምጃዎች",
+    "heading": "ዉዴን ያስተዳድሩ",
+    "description": "ምናሌዎን በፍጥነት ያዘምኑ ወይም ከደንበኞች የመጡ መልዕክቶችን ይመልከቱ።",
+    "manageMenu": "ምናሌን ያስተዳድሩ",
+    "viewMessages": "መልዕክቶችን ይመልከቱ"
+  }
+},
+"adminAnalytics": {
+  "periods": {
+    "last7Days": "ያለፉት 7 ቀናት",
+    "last30Days": "ያለፉት 30 ቀናት",
+    "last90Days": "ያለፉት 90 ቀናት"
+  },
+  "header": {
+    "eyebrow": "የድረ-ገጽ ትንታኔ",
+    "title": "ጎብኚዎችዎን ይረዱ።",
+    "description": "ሰዎች ዉዴን እንዴት እንደሚያገኙ፣ የትኞቹን ገጾች እንደሚጎበኙ እና ድረ-ገጽዎ እንዴት እየሰራ እንደሆነ ይመልከቱ።",
+    "refresh": "እንደገና ያድሱ"
+  },
+  "error": {
+    "fallback": "የትንታኔ መረጃን መጫን አልተሳካም።",
+    "tryAgain": "እንደገና ይሞክሩ"
+  },
+  "stats": {
+    "totalVisitors": "ጠቅላላ ጎብኚዎች",
+    "totalVisitorsSubtitle": "በዚህ ጊዜ ውስጥ የመጡ ልዩ ጎብኚዎች",
+    "pageViews": "የገጽ እይታዎች",
+    "pageViewsSubtitle": "ጠቅላላ የታዩ ገጾች",
+    "averageSession": "አማካይ የጉብኝት ጊዜ",
+    "averageSessionSubtitle": "በአማካይ የተከታተለ የጉብኝት ጊዜ",
+    "returningVisitors": "ተመላሽ ጎብኚዎች",
+    "returningVisitorsSubtitle": "ከአንድ ጊዜ በላይ ገጾችን የተመለከቱ ጎብኚዎች",
+    "previousPeriod": "ከቀድሞው ጊዜ ጋር"
+  },
+  "summary": {
+    "todayVisitors": "የዛሬ ጎብኚዎች",
+    "uniqueVisitorsToday": "ዛሬ የመጡ ልዩ ጎብኚዎች",
+    "highestViewDay": "ከፍተኛ እይታ የነበረበት ቀን",
+    "uniqueVisitors": "ልዩ ጎብኚዎች"
+  },
+  "visitors": {
+    "title": "ጎብኚዎች",
+    "description": "በየቀኑ የመጡ ልዩ ጎብኚዎች",
+    "noDataTitle": "እስካሁን የጎብኚ መረጃ የለም",
+    "noDataDescription": "ሰዎች ድረ-ገጽዎን መጎብኘት ሲጀምሩ የጎብኚ እንቅስቃሴ እዚህ ይታያል።",
+    "visitor": "ጎብኚ",
+    "visitors": "ጎብኚዎች"
+  },
+  "popularPages": {
+    "title": "ተወዳጅ ገጾች",
+    "description": "ጎብኚዎች በብዛት የሚመለከቷቸው ገጾች።",
+    "noData": "እስካሁን የገጽ መረጃ የለም"
+  },
+  "trafficSources": {
+    "title": "የትራፊክ ምንጮች",
+    "description": "ጎብኚዎችዎ ከየት እንደመጡ።",
+    "noData": "እስካሁን የትራፊክ መረጃ የለም"
+  },
+  "footer": {
+    "privacy": "የትንታኔ መረጃው በዉዴ ኮፊ የሚሰበሰብ ማንነትን የማይገልጽ የጎብኚዎች እንቅስቃሴ ላይ የተመሰረተ ነው።",
+    "lastDays": "ያለፉት {{count}} ቀናት"
+  },
+  "path": {
+    "home": "መነሻ"
+  },
+  "time": {
+    "seconds": "{{count}}ሰ",
+    "minutes": "{{count}}ደ",
+    "minutesSeconds": "{{minutes}}ደ {{seconds}}ሰ",
+    "noData": "መረጃ የለም"
+  }
+},
+"adminLogin": {
+  "adminPanel": "የአስተዳደር ፓነል",
+  "welcomeBack": "እንኳን ደህና መጡ",
+  "privateAccess": "የግል መግቢያ",
+  "title": "እንኳን",
+  "italicTitle": "ተመለሱ።",
+  "description": "የዉዴ ኮፊ ዳሽቦርድን ለማስተዳደር ይግቡ።",
+  "username": "የተጠቃሚ ስም",
+  "usernamePlaceholder": "የተጠቃሚ ስምዎን ያስገቡ",
+  "password": "የይለፍ ቃል",
+  "passwordPlaceholder": "የይለፍ ቃልዎን ያስገቡ",
+  "showPassword": "የይለፍ ቃሉን አሳይ",
+  "hidePassword": "የይለፍ ቃሉን ደብቅ",
+  "privateNotice": "ይህ ክፍል ለዉዴ ኮፊ አስተዳደር ብቻ የተዘጋጀ ነው።",
+  "signIn": "ወደ ዳሽቦርድ ይግቡ",
+  "verifying": "የመግቢያ መረጃዎ በመረጋገጥ ላይ...",
+  "authenticationFailed": "ማረጋገጫ አልተሳካም",
+  "invalidCredentials": "የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም። እባክዎ የመግቢያ መረጃዎን ያረጋግጠውና እንደገና ይሞክሩ።",
+  "welcomeHeading": "ዉዴን ያስተዳድሩ",
+  "welcomeItalic": "በጥንቃቄ።",
+  "welcomeDescription": "ምናሌዎን ወቅታዊ ያድርጉ፣ ከደንበኞችዎ ጋር ተገናኝተው ይቆዩ፣ እና ሰዎች ዉዴ ኮፊን እንዴት እንደሚያገኙ ይረዱ።",
+  "location": "ዉዴ ኮፊ · ባህር ዳር፣ ኢትዮጵያ",
+  "administration": "የዉዴ ኮፊ አስተዳደር · የግል ክፍል",
+  "logoAlt": "የዉዴ ኮፊ ሎጎ"
+},
+"adminMenu": {
+  "eyebrow": "የምናሌ አስተዳደር",
+  "title": "ምናሌዎ",
+  "description": "በዉዴ ኮፊ የሚቀርቡ መጠጦችን፣ ቁርሶችን፣ ልዩ ምርጫዎችን እና ሶሶችን ያስተዳድሩ።",
+  "refresh": "የምናሌ እቃዎችን ያድሱ",
+  "addMenuItem": "የምናሌ እቃ ያክሉ",
+  "fetching": "የምናሌ እቃዎች በመጫን ላይ...",
+  "totalItems": "ጠቅላላ እቃዎች",
+  "acrossCategories": "በሁሉም ምድቦች",
+  "available": "ይገኛል",
+  "currentlyActive": "አሁን በምናሌው ላይ ይገኛል",
+  "unavailable": "አይገኝም",
+  "temporarilyUnlisted": "ለጊዜው ከምናሌው ውጭ ነው",
+  "searchPlaceholder": "የምናሌ እቃዎችን ይፈልጉ...",
+  "categories": {
+    "all": "ሁሉም",
+    "drinks": "መጠጦች",
+    "specials": "ልዩ ምርጫዎች",
+    "breakfast": "ቁርስ",
+    "sauce": "ሶስ"
+  },
+  "showing": "እየታዩ ያሉት",
+  "item": "እቃ",
+  "items": "እቃዎች",
+  "clearFilters": "ማጣሪያዎችን አጽዳ",
+  "noItemsFound": "ምንም የምናሌ እቃ አልተገኘም",
+  "adjustSearch": "የፍለጋ ቃላትዎን ወይም የምድብ ምርጫዎን ለመቀየር ይሞክሩ።",
+  "noImageAvailable": "ምስል አይገኝም",
+  "markAvailable": "{{name}}ን እንደሚገኝ ምልክት ያድርጉ",
+  "markUnavailable": "{{name}}ን እንደማይገኝ ምልክት ያድርጉ",
+  "edit": "አርትዕ",
+  "delete": "{{name}}ን ሰርዝ",
+  "addedSuccess": "{{name}} በተሳካ ሁኔታ ታክሏል።",
+  "updatedSuccess": "{{name}} በተሳካ ሁኔታ ተዘምኗል።",
+  "deletedSuccess": "{{name}} በተሳካ ሁኔታ ተሰርዟል።",
+  "nowAvailable": "{{name}} አሁን ይገኛል።",
+  "nowUnavailable": "{{name}} አሁን እንደማይገኝ ተመዝግቧል።",
+  "loadError": "የምናሌ እቃዎችን መጫን አልተቻለም።",
+  "saveError": "የምናሌ እቃውን ማስቀመጥ አልተቻለም።",
+  "deleteError": "የምናሌ እቃውን መሰረዝ አልተቻለም።",
+  "availabilityError": "የእቃውን የመገኘት ሁኔታ ማዘመን አልተቻለም።"
+},
+"adminMessages": {
+  "eyebrow": "የደንበኞች ግንኙነት",
+  "title": "መልዕክቶች",
+  "description": "በመገናኛ ቅጽዎ በኩል የተላኩ መልዕክቶች።",
+  "unread": "{{count}} ያልተነበበ",
+  "refresh": "መልዕክቶችን ያድሱ",
+  "loading": "መልዕክቶች በመጫን ላይ...",
+  "noMessages": "እስካሁን መልዕክት የለም",
+  "noMessagesDescription": "በመገናኛ ቅጽዎ በኩል የሚላኩ የደንበኞች መልዕክቶች እዚህ ይታያሉ።",
+  "new": "አዲስ",
+  "readMessage": "መልዕክቱን ያንብቡ",
+  "markUnread": "ያልተነበበ ምልክት ያድርጉ",
+  "markRead": "እንደተነበበ ምልክት ያድርጉ",
+  "delete": "ሰርዝ",
+  "deleteConfirmation": "ከ{{name}} የመጣውን መልዕክት ሰርዘው?",
+  "customerMessage": "የደንበኛ መልዕክት",
+  "message": "መልዕክት",
+  "closeMessage": "መልዕክቱን ዝጋ",
+  "phone": "ስልክ",
+  "notProvided": "አልተሰጠም",
+  "received": "የተቀበሉት",
+  "email": "ኢሜይል",
+  "loadError": "መልዕክቶችን መጫን አልተቻለም።",
+  "deleteError": "መልዕክቱን መሰረዝ አልተቻለም።"
+},
+"adminHeader": {
+  "dashboard": "ዳሽቦርድ",
+  "menu": "ምናሌ",
+  "reviews": "ግምገማዎች",
+  "messages": "መልዕክቶች",
+  "analytics": "ትንታኔ",
+  "toggleSidebar": "የአስተዳዳሪ የጎን አሰሳ ምናሌን ይክፈቱ",
+  "wudeCoffee": "ዉዴ ኮፊ",
+  "adminDashboard": "የአስተዳዳሪ ዳሽቦርድ",
+  "adminPrimaryNavigation": "ዋና የአስተዳዳሪ አሰሳ",
+  "mobileNavigation": "የሞባይል አስተዳዳሪ አሰሳ",
+  "unreadMessages": "{{count}} ያልተነበቡ መልዕክቶች",
+  "administrator": "አስተዳዳሪ",
+  "wudeAdministrator": "የዉዴ ኮፊ አስተዳዳሪ",
+  "logout": "ውጣ",
+  "loggingOut": "በመውጣት ላይ...",
+  "logoutSession": "ከአስተዳዳሪ መለያ ይውጡ",
+  "closeMobileNavigation": "የሞባይል አሰሳን ዝጋ",
+  "openMobileNavigation": "የሞባይል አሰሳን ክፈት"
+},
+"adminSidebar": {
+  "dashboard": "ዳሽቦርድ",
+  "menu": "ምናሌ",
+  "reviews": "ግምገማዎች",
+  "messages": "መልዕክቶች",
+  "analytics": "ትንታኔ",
+  "closeSidebar": "የአስተዳዳሪ የጎን ምናሌን ዝጋ",
+  "wudeCoffeeAdminDashboard": "የዉዴ ኮፊ አስተዳዳሪ ዳሽቦርድ",
+  "wudeCoffeeLogo": "የዉዴ ኮፊ ሎጎ",
+  "adminPanel": "የአስተዳዳሪ ፓነል",
+  "management": "አስተዳደር",
+  "sidebarNavigation": "የአስተዳዳሪ የጎን አሰሳ",
+  "unreadMessages": "{{count}} ያልተነበቡ መልዕክቶች",
+  "viewWebsite": "ድረ-ገጹን ይመልከቱ",
+  "openWudeCoffee": "ዉዴ ኮፊን ይክፈቱ",
+  "version": "ዉዴ አስተዳዳሪ · v1.0"
+},
+"deleteConfirmModal": {
+  "close": "የመሰረዝ ማረጋገጫን ዝጋ",
+  "permanentAction": "ቋሚ እርምጃ",
+  "title": "ይህን የምናሌ እቃ ይሰርዙ?",
+  "description": "{{name}}ን በቋሚነት ሊሰርዙ ነው። ይህ እርምጃ ሊመለስ አይችልም።",
+  "menuThumbnail": "የምናሌ እቃ ጥቃቅን ምስል",
+  "noImage": "ምስል የለም",
+  "cancel": "ይቅር",
+  "deleting": "በመሰረዝ ላይ...",
+  "deleteItem": "እቃውን ሰርዝ"
+},
+"menuFormModal": {
+  "menuManagement": "የምናሌ አስተዳደር",
+  "editMenuItem": "የምናሌ እቃን ያርትዑ",
+  "addMenuItem": "የምናሌ እቃ ይጨምሩ",
+  "closeForm": "የምናሌ ቅጹን ዝጋ",
+  "itemName": "የእቃው ስም",
+  "itemNamePlaceholder": "የኢትዮጵያ ማኪያቶ",
+  "category": "ምድብ",
+  "categoryPlaceholder": "መጠጦች",
+  "categoryHelp": "እንደ መጠጦች፣ ቁርስ፣ ጣፋጮች፣ ምሳ ወይም ልዩ ምርጫዎች ያሉ ማንኛውንም ምድብ ያስገቡ።",
+  "price": "ዋጋ · ብር",
+  "pricePlaceholder": "120",
+  "foodImage": "የምግብ ምስል",
+  "menuPreview": "የምናሌ ቅድመ እይታ",
+  "noImage": "ምስል የለም",
+  "imageHelp": "JPG፣ PNG፣ WEBP ወይም AVIF · ከፍተኛው 5MB።",
+  "replaceImageHelp": "አሁን ያለውን ምስል መቀየር ሲፈልጉ ብቻ አዲስ ምስል ይምረጡ።",
+  "description": "መግለጫ",
+  "descriptionPlaceholder": "ምግቡን ወይም መጠጡን ይግለጹ...",
+  "ingredients": "ግብዓቶች",
+  "ingredientsPlaceholder": "የኢትዮጵያ ቡና፣ የተሞቀ ወተት፣ የወተት አረፋ",
+  "ingredientsHelp": "ግብዓቶችን በኮማ ይለያዩ።",
+  "availableOnMenu": "በምናሌ ላይ ይገኛል",
+  "availabilityHelp": "እቃው ለጊዜው የማይገኝ ከሆነ ይህን ያጥፉት።",
+  "cancel": "ይቅር",
+  "saving": "በማስቀመጥ ላይ...",
+  "adding": "በመጨመር ላይ...",
+  "saveChanges": "ለውጦችን ያስቀምጡ",
+  "addItem": "የምናሌ እቃ ይጨምሩ",
+  "errors": {
+    "invalidImageType": "እባክዎ JPG፣ PNG፣ WEBP ወይም AVIF ምስል ይምረጡ።",
+    "imageTooLarge": "የምስሉ መጠን ከ5MB መብለጥ የለበትም።",
+    "nameRequired": "የምናሌ እቃው ስም ያስፈልጋል።",
+    "categoryRequired": "ምድብ ያስፈልጋል።",
+    "validPrice": "እባክዎ ትክክለኛ ዋጋ ያስገቡ።",
+    "descriptionRequired": "መግለጫ ያስፈልጋል።"
+  }
+},
+"adminReviews": {
+  "eyebrow": "የደንበኞች አስተያየት",
+  "title": "ግምገማዎች",
+  "description": "የደንበኞችን አስተያየት በዉዴ ኮፊ በይፋ ከመታየቱ በፊት ይመልከቱ።",
+  "refresh": "እንደገና ይጫኑ",
+  "somethingWentWrong": "የሆነ ችግር ተፈጥሯል",
+  "dismissError": "ስህተቱን ዝጋ",
+  "stats": {
+    "total": "ጠቅላላ ግምገማዎች",
+    "pending": "በመጠባበቅ ላይ",
+    "approved": "የተፈቀደ"
+  },
+  "tabs": {
+    "pending": "በመጠባበቅ ላይ",
+    "approved": "የተፈቀዱ"
+  },
+  "status": {
+    "approved": "የተፈቀደ",
+    "pending": "በመጠባበቅ ላይ"
+  },
+  "anonymous": "ስም የለሽ",
+  "menuItem": "የምናሌ እቃ",
+  "unknownDate": "ያልታወቀ ቀን",
+  "ratingAriaLabel": "ከ5 ኮከቦች {{rating}}",
+  "noReviewText": "የግምገማ ጽሑፍ የለም።",
+  "actions": {
+    "approve": "ይፍቀዱ",
+    "unapprove": "ፈቃዱን ያንሱ",
+    "delete": "ሰርዝ"
+  },
+  "empty": {
+    "pendingTitle": "በመጠባበቅ ላይ ያሉ ግምገማዎች የሉም",
+    "pendingDescription": "ፈቃድ የሚጠብቁ አዲስ የደንበኞች ግምገማዎች እዚህ ይታያሉ።",
+    "approvedTitle": "የተፈቀዱ ግምገማዎች የሉም",
+    "approvedDescription": "የሚፈቅዷቸው ግምገማዎች እዚህ ይታያሉ።"
+  },
+  "deleteModal": {
+    "title": "ይህን ግምገማ ሰርዘው?",
+    "description": "ይህ ግምገማ ከዳታቤዝዎ በቋሚነት ይሰረዛል። ይህ እርምጃ መቀልበስ አይቻልም።",
+    "cancel": "ይቅር",
+    "deleting": "በመሰረዝ ላይ...",
+    "deleteReview": "ግምገማውን ሰርዝ"
+  },
+  "errors": {
+    "load": "ግምገማዎችን መጫን አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "approve": "ግምገማውን መፍቀድ አልተቻለም።",
+    "unapprove": "የግምገማውን ፈቃድ ማንሳት አልተቻለም።",
+    "delete": "ግምገማውን መሰረዝ አልተቻለም።"
+  }
+},
+"visitCta": {
+  "eyebrow": "እስክንገናኝ",
+  "title": "እንገናኝ",
+  "italicTitle": "በዉዴ።",
+  "description": "ለቡና ይምጡ። ለውይይቱ ይቆዩ። ለማይረሳ ጊዜ ይሂዱ።",
+  "primaryAction": "ምናሌውን ያስሱ",
+  "secondaryAction": "አቅጣጫ ያግኙ",
+  "footerPhrase": "ኩባያዎ ይጠብቅዎታል።",
+  "headingAriaLabel": "ዉዴን ይጎብኙ"
+},
+"visitDetails": {
+  "eyebrow": "ጉብኝትዎን ያቅዱ",
+  "title": "ከመምጣትዎ በፊት",
+  "italicTitle": "የሚያስፈልግዎት ሁሉ።",
+  "findUs": "እኛን ያግኙ",
+  "getDirections": "አቅጣጫ ያግኙ",
+  "openingHours": "የስራ ሰዓት",
+  "openToday": "ዛሬ ክፍት ነን",
+  "sayHello": "ሰላም ይበሉ",
+  "contactUs": "ያግኙን"
+},
+"visitGallery": {
+  "eyebrow": "ከመምጣትዎ በፊት",
+  "title": "የቦታውን",
+  "italicTitle": "ድባብ ይለማመዱ።",
+  "description": "ለጠዋት ቡናዎ ሞቅ ያለ ጥግ፣ ለውይይት ጠረጴዛ እና ትንሽ ተጨማሪ መቆየትን ቀላል የሚያደርግ ቦታ።",
+  "footerPhrase": "መቀመጫ አስቀምጠንልዎታል።",
+  "images": {
+    "space": {
+      "label": "ቦታው",
+      "title": "ለመረጋጋት የተፈጠረ ቦታ።"
+    },
+    "coffeeBar": {
+      "label": "የቡና ቤቱ",
+      "title": "እያንዳንዱ ኩባያ የሚጀምርበት።"
+    },
+    "table": {
+      "label": "ጠረጴዛዎ",
+      "title": "ትንሽ ይቆዩ።"
+    },
+    "outside": {
+      "label": "ውጭ",
+      "title": "እንደሆኑ ይምጡ።"
+    },
+    "details": {
+      "label": "ትንንሽ ዝርዝሮች",
+      "title": "በዓላማ የተሰራ።"
+    }
+  }
+},
+"visitHero": {
+  "imageAlt": "የዉዴ ኮፊ ቦታ",
+  "eyebrow": "ዉዴን ይጎብኙ",
+  "title": "ጠረጴዛዎ",
+  "italicTitle": "ይጠብቅዎታል።",
+  "description": "ለቡና ይምጡ፣ ለቦታው ድባብ ይቆዩ። እኛን ያግኙ፣ ይቀመጡ እና በቤትዎ እንዳሉ ይሰማዎት።",
+  "primaryAction": "እኛን ያግኙ",
+  "secondaryAction": "ምናሌውን ያስሱ",
+  "locationBadgeText": "ወደ ዉዴ መንገድዎን ያግኙ",
+  "scroll": "ወደ ታች ይሸብልሉ"
+},
+"visitIntro": {
+  "imageAlt": "በዉዴ ኮፊ የተዘጋጀ ሞቅ ያለ ጠረጴዛ",
+  "badgeTitle": "ትንሽ ይቆዩ።",
+  "badgeSubtitle": "እዚህ በደህና መጥተዋል",
+  "eyebrow": "እንደሆኑ ይምጡ",
+  "title": "ሁልጊዜ",
+  "italicTitle": "ለእርስዎ ቦታ አለ።",
+  "paragraphs": [
+    "ዉዴ ለመረጋጋት የተፈጠረ ቦታ ነው። የጠዋት ቡና ወደ ከሰዓት ውይይት ሊቀየርበት እና ተራ ቀን ሊታወስ ወደሚችል ጊዜ ሊለወጥ ይችላል።",
+    "ብቻዎን ይምጡ፣ ጓደኛ ይዘው ይምጡ፣ አዲስ ሰው ያግኙ ወይም በቀላሉ ለራስዎ ጸጥ ያለ ጥግ ያግኙ። እንዴትም ቢመጡ፣ ራስዎን በምቾት ያስቀምጡ።"
+  ],
+  "details": {
+    "coffee": {
+      "value": "ቡና",
+      "label": "የኢትዮጵያ ሥር"
+    },
+    "people": {
+      "value": "ሰዎች",
+      "label": "የሚጋሩ ጊዜያት"
+    }
+  },
+  "scrollCue": "እኛን ያግኙ"
+},
+"visitMap": {
+  "eyebrow": "ዉዴን ያግኙ",
+  "title": "ይምጡና",
+  "italicTitle": "ያግኙን።",
+  "description": "የሚቀጥለው ኩባያዎ ከሚያስቡት በላይ ቅርብ ነው። ወደ ዉዴ መንገድዎን ለማግኘት ካርታውን ይጠቀሙ።",
+  "cardTag": "ዉዴ ኮፊ",
+  "cardTitle": "የቡና ቦታዎ።",
+  "getDirections": "አቅጣጫ ያግኙ",
+  "locationMapTitle": "የ{{name}} አድራሻ ካርታ",
+  "locationBadgeText": "ባህር ዳር · ኢትዮጵያ"
+}
+}

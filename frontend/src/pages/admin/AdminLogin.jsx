@@ -7,11 +7,13 @@ import {
   HiLockClosed,
   HiExclamationTriangle,
 } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 import { loginAdmin } from "../../api/admin";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [form, setForm] = useState({
     username: "",
@@ -41,12 +43,12 @@ const AdminLogin = () => {
     setError("");
 
     if (!form.username.trim()) {
-      setError("Please enter your username.");
+      setError(t("adminLogin.usernamePlaceholder"));
       return;
     }
 
     if (!form.password) {
-      setError("Please enter your password.");
+      setError(t("adminLogin.passwordPlaceholder"));
       return;
     }
 
@@ -68,8 +70,7 @@ const AdminLogin = () => {
       console.error("Admin login error:", err);
 
       setError(
-        err.message ||
-        "Invalid username or password. Please check your credentials and try again."
+        err.message || t("adminLogin.invalidCredentials")
       );
     } finally {
       setIsLoading(false);
@@ -78,7 +79,6 @@ const AdminLogin = () => {
 
   return (
     <main className="flex min-h-screen bg-coffee-bg">
-
       <section className="relative hidden overflow-hidden bg-coffee-dark lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div
           aria-hidden="true"
@@ -94,7 +94,7 @@ const AdminLogin = () => {
           <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-white shadow-lg ring-1 ring-white/10">
             <img
               src="/ss.svg"
-              alt="Wude Coffee Logo"
+              alt={t("adminLogin.logoAlt")}
               width="56"
               height="56"
               decoding="async"
@@ -107,28 +107,29 @@ const AdminLogin = () => {
           </p>
 
           <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.3em] text-copper">
-            Admin Panel
+            {t("adminLogin.adminPanel")}
           </p>
         </div>
 
         <div className="relative z-10 max-w-lg">
           <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper">
-            Welcome back
+            {t("adminLogin.welcomeBack")}
           </p>
 
           <h1 className="mt-5 font-display text-5xl leading-[1.02] tracking-tight text-white xl:text-6xl">
-            Manage Wude
-            <span className="block italic text-warm-gold">with care.</span>
+            {t("adminLogin.welcomeHeading")}
+            <span className="block italic text-warm-gold">
+              {t("adminLogin.welcomeItalic")}
+            </span>
           </h1>
 
           <p className="mt-6 max-w-md text-sm leading-7 text-white/80">
-            Keep your menu fresh, stay connected with your customers, and understand
-            how people discover Wude Coffee.
+            {t("adminLogin.welcomeDescription")}
           </p>
         </div>
 
-        x        <p className="relative z-10 text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
-          Wude Coffee · Bahir Dar, Ethiopia
+        <p className="relative z-10 text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
+          {t("adminLogin.location")}
         </p>
       </section>
 
@@ -139,7 +140,7 @@ const AdminLogin = () => {
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm ring-1 ring-coffee-dark/10">
                 <img
                   src="/wuda.webp"
-                  alt="Wude Coffee Logo"
+                  alt={t("adminLogin.logoAlt")}
                   width="48"
                   height="48"
                   decoding="async"
@@ -152,7 +153,7 @@ const AdminLogin = () => {
                   WUDE
                 </p>
                 <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.25em] text-copper">
-                  Admin Panel
+                  {t("adminLogin.adminPanel")}
                 </p>
               </div>
             </div>
@@ -162,17 +163,19 @@ const AdminLogin = () => {
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-7 bg-copper" />
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-copper">
-                Private Access
+                {t("adminLogin.privateAccess")}
               </span>
             </div>
 
             <h2 className="mt-5 font-display text-4xl leading-tight tracking-tight text-coffee-dark sm:text-5xl">
-              Welcome
-              <span className="block italic text-copper">back.</span>
+              {t("adminLogin.title")}
+              <span className="block italic text-copper">
+                {t("adminLogin.italicTitle")}
+              </span>
             </h2>
 
             <p className="mt-4 text-sm leading-6 text-coffee-muted">
-              Sign in to manage your Wude Coffee dashboard.
+              {t("adminLogin.description")}
             </p>
           </div>
 
@@ -186,10 +189,12 @@ const AdminLogin = () => {
                 className="mt-0.5 shrink-0 text-xl text-red-600"
                 aria-hidden="true"
               />
+
               <div>
                 <p className="text-sm font-semibold text-red-700">
-                  Authentication Failed
+                  {t("adminLogin.authenticationFailed")}
                 </p>
+
                 <p className="mt-1 text-xs leading-5 font-medium text-red-600">
                   {error}
                 </p>
@@ -203,7 +208,10 @@ const AdminLogin = () => {
                 htmlFor="username"
                 className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-coffee-muted"
               >
-                Username <span className="text-red-500" aria-hidden="true">*</span>
+                {t("adminLogin.username")}{" "}
+                <span className="text-red-500" aria-hidden="true">
+                  *
+                </span>
               </label>
 
               <input
@@ -215,7 +223,7 @@ const AdminLogin = () => {
                 disabled={isLoading}
                 value={form.username}
                 onChange={handleChange}
-                placeholder="Enter your username"
+                placeholder={t("adminLogin.usernamePlaceholder")}
                 className="w-full rounded-xl border border-coffee-dark/15 bg-white px-4 py-3.5 text-sm text-coffee-dark outline-none transition-all duration-200 placeholder:text-coffee-muted focus:border-ethiopian-green focus:ring-4 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
               />
             </div>
@@ -225,7 +233,10 @@ const AdminLogin = () => {
                 htmlFor="password"
                 className="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-coffee-muted"
               >
-                Password <span className="text-red-500" aria-hidden="true">*</span>
+                {t("adminLogin.password")}{" "}
+                <span className="text-red-500" aria-hidden="true">
+                  *
+                </span>
               </label>
 
               <div className="relative">
@@ -238,7 +249,7 @@ const AdminLogin = () => {
                   disabled={isLoading}
                   value={form.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
+                  placeholder={t("adminLogin.passwordPlaceholder")}
                   className="w-full rounded-xl border border-coffee-dark/15 bg-white px-4 py-3.5 pr-12 text-sm text-coffee-dark outline-none transition-all duration-200 placeholder:text-coffee-muted focus:border-ethiopian-green focus:ring-4 focus:ring-ethiopian-green/10 disabled:cursor-not-allowed disabled:opacity-60"
                 />
 
@@ -246,7 +257,11 @@ const AdminLogin = () => {
                   type="button"
                   onClick={() => setShowPassword((current) => !current)}
                   disabled={isLoading}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword
+                      ? t("adminLogin.hidePassword")
+                      : t("adminLogin.showPassword")
+                  }
                   aria-pressed={showPassword}
                   className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-coffee-muted transition-colors hover:bg-coffee-surface hover:text-coffee-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper disabled:cursor-not-allowed disabled:opacity-50"
                 >
@@ -264,8 +279,9 @@ const AdminLogin = () => {
                 aria-hidden="true"
                 className="shrink-0 text-sm text-ethiopian-green"
               />
+
               <p className="text-[11px] font-medium leading-5 text-coffee-muted">
-                This area is private to Wude Coffee administration.
+                {t("adminLogin.privateNotice")}
               </p>
             </div>
 
@@ -280,11 +296,13 @@ const AdminLogin = () => {
                     aria-hidden="true"
                     className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
                   />
-                  <span>Verifying credentials...</span>
+
+                  <span>{t("adminLogin.verifying")}</span>
                 </>
               ) : (
                 <>
-                  <span>Sign in to Dashboard</span>
+                  <span>{t("adminLogin.signIn")}</span>
+
                   <HiArrowRight
                     aria-hidden="true"
                     className="text-base transition-transform duration-300 group-hover:translate-x-1"
@@ -295,7 +313,7 @@ const AdminLogin = () => {
           </form>
 
           <p className="mt-8 text-center text-[10px] font-medium uppercase tracking-[0.15em] text-coffee-muted">
-            Wude Coffee Administration · Private Area
+            {t("adminLogin.administration")}
           </p>
         </div>
       </section>

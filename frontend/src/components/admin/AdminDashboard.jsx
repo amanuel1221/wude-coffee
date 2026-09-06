@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   HiChatBubbleLeftRight,
   HiEye,
@@ -7,52 +8,56 @@ import {
 
 import { dashboardStats, messages } from "../../data/adminData";
 
-const statCards = [
-  {
-    title: "Total Visitors",
-    value: dashboardStats.totalVisitors.toLocaleString(),
-    subtitle: `+${dashboardStats.visitorsToday} today`,
-    icon: HiEye,
-  },
-  {
-    title: "Messages",
-    value: dashboardStats.totalMessages,
-    subtitle: `${dashboardStats.unreadMessages} unread`,
-    icon: HiChatBubbleLeftRight,
-  },
-  {
-    title: "Menu Items",
-    value: dashboardStats.totalMenuItems,
-    subtitle: "Currently listed",
-    icon: HiCake,
-  },
-  {
-    title: "Popular Item",
-    value: dashboardStats.popularItem,
-    subtitle: "Most viewed",
-    icon: HiArrowTrendingUp,
-  },
-];
-
 const AdminDashboard = () => {
+  const { t } = useTranslation();
+
+  const statCards = [
+    {
+      title: t("adminDashboard.stats.totalVisitors"),
+      value: dashboardStats.totalVisitors.toLocaleString(),
+      subtitle: t("adminDashboard.stats.visitorsToday", {
+        count: dashboardStats.visitorsToday,
+      }),
+      icon: HiEye,
+    },
+    {
+      title: t("adminDashboard.stats.messages"),
+      value: dashboardStats.totalMessages,
+      subtitle: t("adminDashboard.stats.unread", {
+        count: dashboardStats.unreadMessages,
+      }),
+      icon: HiChatBubbleLeftRight,
+    },
+    {
+      title: t("adminDashboard.stats.menuItems"),
+      value: dashboardStats.totalMenuItems,
+      subtitle: t("adminDashboard.stats.currentlyListed"),
+      icon: HiCake,
+    },
+    {
+      title: t("adminDashboard.stats.popularItem"),
+      value: dashboardStats.popularItem,
+      subtitle: t("adminDashboard.stats.mostViewed"),
+      icon: HiArrowTrendingUp,
+    },
+  ];
+
   return (
     <div>
-      {/* Header */}
       <div className="mb-8">
         <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-          Overview
+          {t("adminDashboard.overview")}
         </p>
 
         <h2 className="mt-2 font-display text-3xl text-coffee-dark sm:text-4xl">
-          Good afternoon, Wude.
+          {t("adminDashboard.greeting")}
         </h2>
 
         <p className="mt-2 text-sm text-coffee-muted">
-          Here&apos;s what&apos;s happening with your coffee house.
+          {t("adminDashboard.description")}
         </p>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statCards.map((stat) => {
           const Icon = stat.icon;
@@ -86,18 +91,16 @@ const AdminDashboard = () => {
         })}
       </div>
 
-      {/* Content */}
       <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
-        {/* Messages */}
         <div className="rounded-2xl border border-coffee-dark/10 bg-white">
           <div className="flex items-center justify-between border-b border-coffee-dark/10 p-5">
             <div>
               <h3 className="font-display text-xl text-coffee-dark">
-                Recent Messages
+                {t("adminDashboard.messages.title")}
               </h3>
 
               <p className="mt-1 text-xs text-coffee-muted">
-                Latest messages from your customers.
+                {t("adminDashboard.messages.description")}
               </p>
             </div>
 
@@ -105,7 +108,7 @@ const AdminDashboard = () => {
               href="/admin/messages"
               className="text-xs font-semibold text-ethiopian-green transition-colors hover:text-coffee-dark"
             >
-              View all
+              {t("adminDashboard.messages.viewAll")}
             </a>
           </div>
 
@@ -143,18 +146,17 @@ const AdminDashboard = () => {
           </div>
         </div>
 
-        {/* Quick actions */}
         <div className="rounded-2xl border border-coffee-dark/10 bg-coffee-dark p-6 text-white">
           <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-            Quick Actions
+            {t("adminDashboard.quickActions.title")}
           </p>
 
           <h3 className="mt-3 font-display text-2xl">
-            Manage Wude
+            {t("adminDashboard.quickActions.heading")}
           </h3>
 
           <p className="mt-2 text-sm leading-6 text-white/60">
-            Quickly update your menu or check messages from customers.
+            {t("adminDashboard.quickActions.description")}
           </p>
 
           <div className="mt-6 grid gap-3">
@@ -162,14 +164,14 @@ const AdminDashboard = () => {
               href="/admin/menu"
               className="rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-coffee-dark transition-transform hover:-translate-y-0.5"
             >
-              Manage Menu
+              {t("adminDashboard.quickActions.manageMenu")}
             </a>
 
             <a
               href="/admin/messages"
               className="rounded-xl border border-white/20 px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
-              View Messages
+              {t("adminDashboard.quickActions.viewMessages")}
             </a>
           </div>
         </div>

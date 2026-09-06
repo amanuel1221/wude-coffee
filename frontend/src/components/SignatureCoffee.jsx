@@ -2,34 +2,29 @@ import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import SectionEdge from "./SectionEdge";
 
 const signatureDrinks = [
   {
     id: "ethiopian-coffee",
-    name: "Ethiopian Coffee",
-    category: "Traditional",
-    description: "Traditional Ethiopian coffee, rich, aromatic, and made to share.",
-    price: "120 ETB",
+    translationKey: "ethiopianCoffee",
     numericPrice: "120",
+    price: "120 ETB",
     image: "/Hero-sign/image1.webp",
   },
   {
     id: "wude-latte",
-    name: "Wude Latte",
-    category: "Signature",
-    description: "Smooth espresso and silky milk, balanced and comforting.",
-    price: "180 ETB",
+    translationKey: "wudeLatte",
     numericPrice: "180",
+    price: "180 ETB",
     image: "/Hero-sign/image2.webp",
   },
   {
     id: "signature-espresso",
-    name: "Signature Espresso",
-    category: "Espresso Bar",
-    description: "A bold, concentrated shot with a clean finish.",
-    price: "140 ETB",
+    translationKey: "signatureEspresso",
     numericPrice: "140",
+    price: "140 ETB",
     image: "/Hero-sign/image3.webp",
   },
 ];
@@ -59,20 +54,13 @@ const itemVariants = {
 };
 
 const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
-  return (
-    <section
-      aria-labelledby="signature-coffee-heading"
-      className="relative overflow-hidden bg-coffee-surface px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-20 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl"
-      />
+  const { t } = useTranslation();
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 bottom-20 h-96 w-96 rounded-full bg-copper/5 blur-3xl"
-      />
+  return (
+    <section aria-labelledby="signature-coffee-heading" className="relative overflow-hidden bg-coffee-surface px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl" />
+
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-20 h-96 w-96 rounded-full bg-copper/5 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.header
@@ -82,14 +70,11 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
           variants={containerVariants}
           className="mb-14 text-center md:mb-18"
         >
-          <motion.div
-            variants={itemVariants}
-            className="mb-5 flex items-center justify-center gap-3"
-          >
+          <motion.div variants={itemVariants} className="mb-5 flex items-center justify-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-copper/70" />
 
             <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-coffee-muted sm:text-[11px]">
-              From the Bar
+              {t("signatureCoffee.eyebrow")}
             </span>
 
             <span aria-hidden="true" className="h-px w-8 bg-copper/70" />
@@ -100,14 +85,11 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
             variants={itemVariants}
             className="mx-auto max-w-4xl font-display text-[2.8rem] font-medium leading-[1] tracking-[-0.03em] text-coffee-dark sm:text-5xl md:text-6xl lg:text-7xl lg:text-center"
           >
-            A few Wude favorites.
+            {t("signatureCoffee.title")}
           </motion.h2>
 
-          <motion.p
-            variants={itemVariants}
-            className="mx-auto mt-6 max-w-md text-sm leading-6 text-coffee-muted sm:text-base sm:leading-7"
-          >
-            Coffee we love. Made the way we like it.
+          <motion.p variants={itemVariants} className="mx-auto mt-6 max-w-md text-sm leading-6 text-coffee-muted sm:text-base sm:leading-7">
+            {t("signatureCoffee.description")}
           </motion.p>
         </motion.header>
 
@@ -118,10 +100,11 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
           variants={containerVariants}
           className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-5 lg:gap-7"
           role="region"
-          aria-label="Wude coffee favorites"
+          aria-label={t("signatureCoffee.favoritesAriaLabel")}
         >
           {signatureDrinks.map((drink, index) => {
             const drinkTitleId = `drink-title-${drink.id}`;
+            const drinkKey = `signatureCoffee.drinks.${drink.translationKey}`;
 
             return (
               <motion.article
@@ -140,7 +123,7 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <motion.img
                       src={drink.image}
-                      alt={`${drink.name} - ${drink.category} at Wude Coffee`}
+                      alt={t(`${drinkKey}.alt`)}
                       itemProp="image"
                       loading="lazy"
                       decoding="async"
@@ -152,40 +135,26 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
                       }}
                     />
 
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80"
-                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
 
                     <div className="absolute left-4 top-4">
                       <span className="rounded-full bg-white/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-dark backdrop-blur-sm">
-                        {drink.category}
+                        {t(`${drinkKey}.category`)}
                       </span>
                     </div>
 
-                    <div
-                      aria-hidden="true"
-                      className="absolute bottom-4 right-4 select-none font-display text-4xl text-white/40"
-                    >
+                    <div aria-hidden="true" className="absolute bottom-4 right-4 select-none font-display text-4xl text-white/40">
                       0{index + 1}
                     </div>
                   </div>
 
                   <div className="p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-4">
-                      <h3
-                        id={drinkTitleId}
-                        itemProp="name"
-                        className="font-display text-2xl font-medium leading-tight text-coffee-dark"
-                      >
-                        {drink.name}
+                      <h3 id={drinkTitleId} itemProp="name" className="font-display text-2xl font-medium leading-tight text-coffee-dark">
+                        {t(`${drinkKey}.name`)}
                       </h3>
 
-                      <div
-                        itemProp="offers"
-                        itemScope
-                        itemType="https://schema.org/Offer"
-                      >
+                      <div itemProp="offers" itemScope itemType="https://schema.org/Offer">
                         <meta itemProp="priceCurrency" content="ETB" />
                         <meta itemProp="price" content={drink.numericPrice} />
 
@@ -195,11 +164,8 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
                       </div>
                     </div>
 
-                    <p
-                      itemProp="description"
-                      className="mt-3 text-sm leading-6 text-coffee-muted"
-                    >
-                      {drink.description}
+                    <p itemProp="description" className="mt-3 text-sm leading-6 text-coffee-muted">
+                      {t(`${drinkKey}.description`)}
                     </p>
                   </div>
                 </div>
@@ -211,18 +177,15 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
                       aria-describedby={drinkTitleId}
                       className="text-[10px] font-semibold uppercase tracking-[0.2em] text-coffee-muted transition-colors duration-300 hover:text-copper focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
                     >
-                      View Menu
+                      {t("signatureCoffee.viewMenu")}
                     </NavLink>
 
                     <NavLink
                       to="/menu"
-                      aria-label={`View ${drink.name} in the full menu`}
+                      aria-label={t("signatureCoffee.viewDrinkAriaLabel", { name: t(`${drinkKey}.name`) })}
                       className="flex h-9 w-9 items-center justify-center rounded-full border border-coffee-dark/10 text-coffee-dark transition-all duration-300 hover:border-copper hover:bg-copper hover:text-white focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
                     >
-                      <HiArrowRight
-                        aria-hidden="true"
-                        className="text-sm transition-transform duration-300 group-hover:translate-x-0.5"
-                      />
+                      <HiArrowRight aria-hidden="true" className="text-sm transition-transform duration-300 group-hover:translate-x-0.5" />
                     </NavLink>
                   </div>
                 </div>
@@ -245,22 +208,15 @@ const SignatureCoffee = ({ edgeVariant = "soft", showEdge = true }) => {
             to="/menu"
             className="group inline-flex items-center gap-3 rounded-coffee-md bg-coffee px-6 py-3.5 text-sm font-semibold text-coffee-white shadow-coffee-soft transition-all duration-300 hover:bg-coffee-dark hover:shadow-coffee-medium focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
           >
-            <span>Explore Full Menu</span>
+            <span>{t("signatureCoffee.exploreFullMenu")}</span>
 
-            <HiArrowRight
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            />
+            <HiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
           </NavLink>
         </motion.div>
       </div>
 
       {showEdge && (
-        <SectionEdge
-          variant={edgeVariant}
-          color="fill-coffee-bg"
-          position="bottom"
-        />
+        <SectionEdge variant={edgeVariant} color="fill-coffee-bg" position="bottom" />
       )}
     </section>
   );

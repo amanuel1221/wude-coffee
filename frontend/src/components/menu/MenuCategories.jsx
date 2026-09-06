@@ -9,15 +9,10 @@ import {
   HiStar,
   HiOutlineStar,
 } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 import { getMenuItems } from "../../api/menu";
 import { getMenuItemRating } from "../../api/reviews";
 import MenuItemModal from "./MenuItemModal";
-
-/*
-|--------------------------------------------------------------------------
-| Category Helpers
-|--------------------------------------------------------------------------
-*/
 
 const formatCategoryName = (category) => {
   return category
@@ -27,24 +22,8 @@ const formatCategoryName = (category) => {
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 };
 
-const getCategoryInfo = (category) => {
-  const formattedName = formatCategoryName(category);
-
-  return {
-    id: category,
-    name: formattedName,
-    eyebrow: "Wude Menu",
-    description: `Discover our ${formattedName.toLowerCase()} selection, prepared with care at Wude Coffee.`,
-  };
-};
-
-/*
-|--------------------------------------------------------------------------
-| Main Component
-|--------------------------------------------------------------------------
-*/
-
 const MenuCategories = () => {
+  const { t } = useTranslation();
   const [menuItems, setMenuItems] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -68,8 +47,7 @@ const MenuCategories = () => {
 
         if (isMounted) {
           setError(
-            requestError?.message ||
-              "We couldn't load the menu right now."
+            requestError?.message || t("menuCategories.errorDefault")
           );
         }
       } finally {
@@ -84,7 +62,7 @@ const MenuCategories = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [t]);
 
   const handleRetry = async () => {
     try {
@@ -98,8 +76,7 @@ const MenuCategories = () => {
       console.error("Failed to reload menu:", requestError);
 
       setError(
-        requestError?.message ||
-          "We couldn't load the menu right now."
+        requestError?.message || t("menuCategories.errorDefault")
       );
     } finally {
       setIsLoading(false);
@@ -117,12 +94,28 @@ const MenuCategories = () => {
         if (!category) return;
 
         if (!categoryMap.has(category)) {
-          categoryMap.set(category, getCategoryInfo(category));
+          const translationKey = `menuCategories.categories.${category}`;
+          const translatedName = t(translationKey);
+
+          categoryMap.set(category, {
+            id: category,
+            name:
+              translatedName === translationKey
+                ? formatCategoryName(category)
+                : translatedName,
+            eyebrow: t("menuCategories.categoryEyebrow"),
+            description: t("menuCategories.categoryDescription", {
+              category:
+                translatedName === translationKey
+                  ? formatCategoryName(category).toLowerCase()
+                  : translatedName.toLowerCase(),
+            }),
+          });
         }
       });
 
     return Array.from(categoryMap.values());
-  }, [menuItems]);
+  }, [menuItems, t]);
 
   return (
     <section
@@ -130,32 +123,32 @@ const MenuCategories = () => {
       className="bg-[#F8F6F0] px-4 py-10 sm:px-6 sm:py-20 md:px-8 md:py-24"
     >
       <div className="mx-auto max-w-7xl">
-        {/* HEADER */}
         <header className="mx-auto max-w-2xl text-center">
           <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#8C5E3C]">
-            Explore Everything
+            {t("menuCategories.headerEyebrow")}
           </span>
 
           <h2
             id="menu-categories-heading"
             className="mt-2 font-display text-3xl font-bold tracking-tight text-[#2D211A] sm:text-5xl"
           >
-            Made for every <span className="italic text-[#006B3F]">moment.</span>
+            {t("menuCategories.titleFirst")}{" "}
+            <span className="italic text-[#006B3F]">
+              {t("menuCategories.titleHighlight")}
+            </span>
           </h2>
 
           <p className="mx-auto mt-3 max-w-md text-sm text-[#665A52] sm:text-base">
-            Take your time and explore the Wude menu. Start with coffee, stay
-            for everything else.
+            {t("menuCategories.description")}
           </p>
         </header>
 
-        {/* CATEGORY NAV */}
         {!isLoading && !error && categories.length > 0 && (
           <nav
-            aria-label="Menu categories navigation"
+            aria-label={t("menuCategories.navigationAriaLabel")}
             className="mx-auto mt-6 w-full max-w-full sm:mt-10 sm:w-fit"
           >
-            <div className="flex max-w-full gap-2 overflow-x-auto rounded-full bg-white/80 p-1.5 shadow-sm backdrop-blur-md scrollbar-none border border-stone-200/80">
+            <div className="flex max-w-full gap-2 overflow-x-auto rounded-full border border-stone-200/80 bg-white/80 p-1.5 shadow-sm backdrop-blur-md scrollbar-none">
               {categories.map((category) => (
                 <a
                   key={category.id}
@@ -169,53 +162,53 @@ const MenuCategories = () => {
           </nav>
         )}
 
-        {/* LOADING STATE */}
         {isLoading && (
           <div className="flex min-h-[300px] items-center justify-center">
             <div className="flex flex-col items-center">
               <div className="h-9 w-9 animate-spin rounded-full border-3 border-stone-300 border-t-[#006B3F]" />
               <p className="mt-4 text-xs font-medium text-[#665A52]">
-                Loading menu...
+                {t("menuCategories.loading")}
               </p>
             </div>
           </div>
         )}
 
-        {/* ERROR STATE */}
         {!isLoading && error && (
           <div
             role="alert"
             className="mx-auto mt-10 max-w-lg rounded-2xl border border-red-200 bg-white p-6 text-center shadow-sm"
           >
             <HiExclamationTriangle className="mx-auto text-4xl text-red-500" />
+
             <h3 className="mt-3 font-display text-xl font-bold text-[#2D211A]">
-              Menu temporarily unavailable
+              {t("menuCategories.errorTitle")}
             </h3>
+
             <p className="mt-2 text-xs text-[#665A52]">{error}</p>
+
             <button
               type="button"
               onClick={handleRetry}
               className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#006B3F] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#005230]"
             >
               <HiArrowPath />
-              Try Again
+              {t("menuCategories.tryAgain")}
             </button>
           </div>
         )}
 
-        {/* EMPTY STATE */}
         {!isLoading && !error && categories.length === 0 && (
           <div className="mx-auto mt-10 max-w-lg rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
             <h3 className="font-display text-xl font-bold text-[#2D211A]">
-              Our menu is coming soon.
+              {t("menuCategories.emptyTitle")}
             </h3>
+
             <p className="mt-2 text-xs text-[#665A52]">
-              We're preparing something special for you. Please check back soon.
+              {t("menuCategories.emptyDescription")}
             </p>
           </div>
         )}
 
-        {/* CATEGORY SECTIONS */}
         {!isLoading && !error && categories.length > 0 && (
           <div className="mt-10 space-y-12 sm:mt-16 sm:space-y-20">
             {categories.map((category, index) => (
@@ -239,18 +232,13 @@ const MenuCategories = () => {
   );
 };
 
-/*
-|--------------------------------------------------------------------------
-| Menu Category Section
-|--------------------------------------------------------------------------
-*/
-
 const MenuCategorySection = ({
   category,
   index,
   menuItems,
   onItemClick,
 }) => {
+  const { t } = useTranslation();
   const [showAll, setShowAll] = useState(false);
 
   const items = menuItems.filter(
@@ -279,10 +267,13 @@ const MenuCategorySection = ({
       {items.length === 0 ? (
         <div className="rounded-2xl border border-stone-200 bg-white px-5 py-8 text-center">
           <p className="font-display text-lg font-medium text-[#2D211A]">
-            Nothing here yet.
+            {t("menuCategories.nothingHere")}
           </p>
+
           <p className="mt-1 text-xs text-[#665A52]">
-            Check back soon for more {category.name.toLowerCase()}.
+            {t("menuCategories.categoryEmpty", {
+              category: category.name.toLowerCase(),
+            })}
           </p>
         </div>
       ) : (
@@ -321,9 +312,14 @@ const MenuCategorySection = ({
           >
             <span>
               {showAll
-                ? `Show Less ${category.name}`
-                : `View More ${category.name}`}
+                ? t("menuCategories.showLess", {
+                    category: category.name,
+                  })
+                : t("menuCategories.viewMore", {
+                    category: category.name,
+                  })}
             </span>
+
             {showAll ? (
               <HiArrowUp className="text-sm" />
             ) : (
@@ -336,13 +332,9 @@ const MenuCategorySection = ({
   );
 };
 
-/*
-|--------------------------------------------------------------------------
-| Menu Item (with Dynamic Rating Fetch)
-|--------------------------------------------------------------------------
-*/
-
 const MenuItem = ({ item, index, onClick }) => {
+  const { t } = useTranslation();
+
   const [ratingData, setRatingData] = useState({
     averageRating: 0,
     reviewCount: 0,
@@ -359,6 +351,7 @@ const MenuItem = ({ item, index, onClick }) => {
     const fetchRating = async () => {
       try {
         const ratingResponse = await getMenuItemRating(itemId);
+
         if (!isMounted) return;
 
         setRatingData({
@@ -368,7 +361,11 @@ const MenuItem = ({ item, index, onClick }) => {
         });
       } catch {
         if (isMounted) {
-          setRatingData({ averageRating: 0, reviewCount: 0, loading: false });
+          setRatingData({
+            averageRating: 0,
+            reviewCount: 0,
+            loading: false,
+          });
         }
       }
     };
@@ -410,14 +407,12 @@ const MenuItem = ({ item, index, onClick }) => {
       }}
       tabIndex={0}
       role="button"
-      aria-label={`View details for ${item.name}`}
+      aria-label={t("menuCategories.viewDetails", {
+        name: item.name,
+      })}
       className="group cursor-pointer focus:outline-none"
     >
-      {/* ================================================================= */}
-      {/* MOBILE CARD */}
-      {/* ================================================================= */}
       <div className="flex items-center gap-4 rounded-2xl border border-stone-100 bg-white p-3.5 shadow-sm transition-all duration-300 hover:shadow-md sm:hidden">
-        {/* Circle Image */}
         <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-stone-100">
           {item.image ? (
             <img
@@ -429,27 +424,28 @@ const MenuItem = ({ item, index, onClick }) => {
             />
           ) : (
             <div className="flex h-full items-center justify-center px-2 text-center text-[10px] text-stone-400">
-              No image
+              {t("menuCategories.noImage")}
             </div>
           )}
         </div>
 
-        {/* Text Details */}
         <div className="flex min-w-0 flex-1 flex-col justify-center">
           <h4 className="font-display text-lg font-bold leading-snug text-[#006B3F]">
             {item.name}
           </h4>
 
-          {/* RATING DISPLAY */}
-       {ratingData.reviewCount > 0 && (
-  <div className="mt-1 flex items-center gap-1.5">
-    {renderStars(ratingData.averageRating)}
-    <span className="text-[11px] font-semibold text-stone-700">
-      {ratingData.averageRating.toFixed(1)}{" "}
-      <span className="text-stone-400">({ratingData.reviewCount})</span>
-    </span>
-  </div>
-)}
+          {ratingData.reviewCount > 0 && (
+            <div className="mt-1 flex items-center gap-1.5">
+              {renderStars(ratingData.averageRating)}
+
+              <span className="text-[11px] font-semibold text-stone-700">
+                {ratingData.averageRating.toFixed(1)}{" "}
+                <span className="text-stone-400">
+                  ({ratingData.reviewCount})
+                </span>
+              </span>
+            </div>
+          )}
 
           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#665A52]">
             {item.description}
@@ -463,9 +459,6 @@ const MenuItem = ({ item, index, onClick }) => {
         </div>
       </div>
 
-      {/* ================================================================= */}
-      {/* DESKTOP / TABLET CARD */}
-      {/* ================================================================= */}
       <div className="hidden rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition-all duration-300 hover:shadow-md sm:block">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-100">
           {item.image ? (
@@ -478,7 +471,7 @@ const MenuItem = ({ item, index, onClick }) => {
             />
           ) : (
             <div className="flex h-full items-center justify-center text-xs text-stone-400">
-              No image available
+              {t("menuCategories.noImageAvailable")}
             </div>
           )}
 
@@ -493,16 +486,21 @@ const MenuItem = ({ item, index, onClick }) => {
               {item.name}
             </h4>
 
-            <div className="flex shrink-0 items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200/60">
-              <HiStar className="text-amber-400 text-xs" />
+            <div className="flex shrink-0 items-center gap-1 rounded-md border border-amber-200/60 bg-amber-50 px-2 py-0.5">
+              <HiStar className="text-xs text-amber-400" />
+
               <span className="text-xs font-bold text-stone-800">
                 {ratingData.reviewCount > 0 ? (
                   <>
                     {ratingData.averageRating.toFixed(1)}{" "}
-                    <span className="text-stone-400 font-normal">({ratingData.reviewCount})</span>
+                    <span className="font-normal text-stone-400">
+                      ({ratingData.reviewCount})
+                    </span>
                   </>
                 ) : (
-                  <span className="text-[10px] text-stone-400 font-medium">New</span>
+                  <span className="text-[10px] font-medium text-stone-400">
+                    {t("menuCategories.new")}
+                  </span>
                 )}
               </span>
             </div>

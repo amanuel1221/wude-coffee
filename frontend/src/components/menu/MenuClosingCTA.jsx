@@ -2,22 +2,16 @@ import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
-  return (
-    <section
-  aria-labelledby="closing-cta-heading"
-  className="relative overflow-hidden bg-[#17251A] px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
->
-     <div
-  aria-hidden="true"
-  className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl"
-/>
+  const { t } = useTranslation();
 
-<div
-  aria-hidden="true"
-  className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-ethiopian-green/20 blur-3xl"
-/>
+  return (
+    <section aria-labelledby="closing-cta-heading" className="relative overflow-hidden bg-[#17251A] px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-warm-gold/10 blur-3xl" />
+
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-ethiopian-green/20 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-4xl text-center">
         <motion.div
@@ -29,7 +23,7 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
         >
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold/60" />
           <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-warm-gold">
-            One More Thing
+            {t("menuClosingCTA.eyebrow")}
           </span>
           <span aria-hidden="true" className="h-px w-8 bg-warm-gold/60" />
         </motion.div>
@@ -42,9 +36,11 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mt-6 font-display text-4xl leading-tight text-coffee-white sm:text-5xl md:text-6xl lg:text-7xl"
         >
-          Come for the coffee.
+          {t("menuClosingCTA.titleFirst")}
           <br />
-          <span className="italic text-warm-gold">Stay for the moment.</span>
+          <span className="italic text-warm-gold">
+            {t("menuClosingCTA.titleHighlight")}
+          </span>
         </motion.h2>
 
         <motion.p
@@ -54,8 +50,7 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mx-auto mt-6 max-w-xl text-sm leading-7 text-coffee-white/60 sm:text-base sm:leading-8"
         >
-          Every cup has a story, every table has a moment, and there is always
-          room for one more.
+          {t("menuClosingCTA.description")}
         </motion.p>
 
         <motion.div
@@ -69,11 +64,8 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
             to={primaryCtaPath}
             className="group inline-flex items-center gap-3 rounded-coffee-md bg-coffee-white px-6 py-3.5 text-sm font-semibold text-coffee-dark transition-all duration-300 hover:bg-warm-gold hover:text-white focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark sm:px-7 sm:py-4"
           >
-            Visit Wude
-            <HiArrowRight
-              aria-hidden="true"
-              className="text-base transition-transform duration-300 group-hover:translate-x-1"
-            />
+            {t("menuClosingCTA.visitButton")}
+            <HiArrowRight aria-hidden="true" className="text-base transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
 
           {showHomeLink && (
@@ -81,7 +73,7 @@ const MenuClosingCTA = ({ primaryCtaPath = "/visit", showHomeLink = true }) => {
               to="/"
               className="inline-flex items-center rounded-coffee-md border border-coffee-white/20 px-6 py-3.5 text-sm font-medium text-coffee-white/80 transition-all duration-300 hover:border-warm-gold hover:text-warm-gold focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark sm:px-7 sm:py-4"
             >
-              Back Home
+              {t("menuClosingCTA.backHomeButton")}
             </Link>
           )}
         </motion.div>

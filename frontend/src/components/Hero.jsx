@@ -2,41 +2,31 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiArrowRight, HiChevronDown } from "react-icons/hi2";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const heroSlides = [
   {
     desktopImage: "/6.webp",
     mobileImage: "/9.webp",
-    alt: "Authentic Ethiopian coffee ritual featuring coffee beans and brewing equipment",
-    eyebrow: "Ethiopian Coffee",
-    title: "Rooted in tradition.",
-    description: "Ethiopian coffee. Made slowly. Shared freely.",
-    primaryCta: "Explore Menu",
+    translationKey: "ethiopianCoffee",
     primaryLink: "/menu",
   },
   {
     desktopImage: "/Hero/image2.webp",
     mobileImage: "/Hero/image2.webp",
-    alt: "Freshly brewed espresso and handcrafted coffee drinks at Wude Coffee House",
-    eyebrow: "Crafted Daily",
-    title: "Made for slow moments.",
-    description: "Good coffee. Good food. Good company.",
-    primaryCta: "Explore Menu",
+    translationKey: "craftedDaily",
     primaryLink: "/menu",
   },
   {
     desktopImage: "/Hero/image3.webp",
     mobileImage: "/Hero/image3.webp",
-    alt: "Guests enjoying the warm atmosphere at Wude Coffee House",
-    eyebrow: "The Wude Experience",
-    title: "More than a cup.",
-    description: "Come in. Slow down. Stay awhile.",
-    primaryCta: "Visit Us",
+    translationKey: "wudeExperience",
     primaryLink: "/visit",
   },
 ];
 
 const Hero = () => {
+  const { t } = useTranslation();
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
@@ -48,6 +38,7 @@ const Hero = () => {
   }, []);
 
   const slide = heroSlides[activeSlide];
+  const slideText = `hero.slides.${slide.translationKey}`;
 
   return (
     <section aria-labelledby="hero-heading" className="relative min-h-screen overflow-hidden bg-coffee-dark">
@@ -74,7 +65,7 @@ const Hero = () => {
 
             <img
               src={slide.desktopImage}
-              alt={slide.alt}
+              alt={t(`${slideText}.alt`)}
               decoding="async"
               fetchPriority={activeSlide === 0 ? "high" : "low"}
               className="h-full w-full object-cover"
@@ -108,16 +99,16 @@ const Hero = () => {
                 <span aria-hidden="true" className="h-px w-8 bg-warm-gold/80" />
 
                 <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-white/80 sm:text-[11px]">
-                  {slide.eyebrow}
+                  {t(`${slideText}.eyebrow`)}
                 </span>
               </div>
 
               <h1 id="hero-heading" className="mx-auto w-full max-w-none whitespace-nowrap font-display text-[2.8rem] font-medium leading-none tracking-[-0.035em] text-white sm:text-5xl md:text-6xl lg:mx-0 lg:text-[4.5rem] xl:text-[5.5rem]">
-                {slide.title}
+                {t(`${slideText}.title`)}
               </h1>
 
               <p className="mx-auto mt-6 max-w-sm text-sm font-normal leading-6 text-white/75 sm:text-base sm:leading-7 lg:mx-0">
-                {slide.description}
+                {t(`${slideText}.description`)}
               </p>
 
               <div className="mt-8 flex justify-center lg:justify-start">
@@ -125,7 +116,7 @@ const Hero = () => {
                   to={slide.primaryLink}
                   className="group inline-flex items-center justify-center gap-3 rounded-coffee-md bg-ethiopian-green px-7 py-3.5 text-sm font-semibold text-coffee-white shadow-coffee-soft transition-all duration-300 hover:bg-coffee-dark hover:shadow-coffee-medium focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark"
                 >
-                  <span>{slide.primaryCta}</span>
+                  <span>{t(`${slideText}.primaryCta`)}</span>
 
                   <HiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
                 </NavLink>
@@ -147,14 +138,14 @@ const Hero = () => {
             </span>
           </div>
 
-          <div role="tablist" aria-label="Hero slide selection" className="flex items-center gap-2">
+          <div role="tablist" aria-label={t("hero.slideSelection")} className="flex items-center gap-2">
             {heroSlides.map((item, index) => (
               <button
                 key={item.desktopImage}
                 type="button"
                 role="tab"
                 aria-selected={activeSlide === index}
-                aria-label={`Go to slide ${index + 1}: ${item.eyebrow}`}
+                aria-label={`${t("hero.goToSlide")} ${index + 1}: ${t(`hero.slides.${item.translationKey}.eyebrow`)}`}
                 onClick={() => setActiveSlide(index)}
                 className="group py-2 focus:outline-none focus:ring-2 focus:ring-warm-gold"
               >
@@ -176,7 +167,7 @@ const Hero = () => {
         className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-white/60 lg:flex"
       >
         <span className="text-[9px] uppercase tracking-[0.3em]">
-          Scroll
+          {t("hero.scroll")}
         </span>
 
         <HiChevronDown className="animate-bounce" />

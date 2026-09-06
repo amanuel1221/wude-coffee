@@ -1,43 +1,49 @@
 import PropTypes from "prop-types";
 import { motion } from "framer-motion";
-import {
-  HiMapPin,
-  HiClock,
-  HiPhone,
-  HiEnvelope,
-  HiArrowRight,
-} from "react-icons/hi2";
-import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
-const defaultHours = [
-  { days: "Monday – Friday", time: "7:00 – 21:00" },
-  { days: "Saturday", time: "8:00 – 22:00" },
-  { days: "Sunday", time: "8:00 – 20:00" },
+const defaultGalleryImages = [
+  {
+    id: 1,
+    image: "/Visit/image3.webp",
+    translationKey: "space",
+    className: "md:col-span-7 md:row-span-2",
+  },
+  {
+    id: 2,
+    image: "/Visit/4.webp",
+    translationKey: "coffeeBar",
+    className: "md:col-span-5",
+  },
+  {
+    id: 3,
+    image: "/Visit/111.webp",
+    translationKey: "table",
+    className: "md:col-span-5",
+  },
+  {
+    id: 4,
+    image: "/Visit/image5.webp",
+    translationKey: "outside",
+    className: "md:col-span-4",
+  },
+  {
+    id: 5,
+    image: "/Visit/coffee-house.webp",
+    translationKey: "details",
+    className: "md:col-span-8",
+  },
 ];
 
-const VisitDetails = ({
-  eyebrow = "Plan Your Visit",
-  title = "Everything you need",
-  italicTitle = "before you arrive.",
-  address = {
-    line1: "Wude Coffee",
-    line2: "Your Street Name",
-    line3: "Addis Ababa, Ethiopia",
-  },
-  openingHours = defaultHours,
-  isOpenToday = true,
-  contactInfo = {
-    phone: "+251 00 000 0000",
-    phoneHref: "tel:+251000000000",
-    email: "hello@wudecoffee.com",
-    emailHref: "mailto:hello@wudecoffee.com",
-  },
-  notice = "Hours and availability may change during holidays and special occasions. Follow us for the latest updates before making your trip.",
+const VisitGallery = ({
+  images = defaultGalleryImages,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <section
-      aria-labelledby="visit-details-heading"
-      className="overflow-hidden bg-coffee-surface px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-36"
+      aria-labelledby="visit-gallery-heading"
+      className="overflow-hidden bg-coffee-dark px-5 py-20 sm:px-6 sm:py-24 md:px-8 md:py-32 lg:px-10 lg:py-40"
     >
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -45,204 +51,144 @@ const VisitDetails = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
-          className="max-w-2xl"
+          className="mb-12 max-w-3xl md:mb-16"
         >
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-8 bg-copper" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-              {eyebrow}
+            <span
+              aria-hidden="true"
+              className="h-px w-8 bg-warm-gold"
+            />
+
+            <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-warm-gold">
+              {t("visitGallery.eyebrow")}
             </span>
           </div>
 
           <h2
-            id="visit-details-heading"
-            className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-coffee-dark sm:text-5xl md:text-6xl"
+            id="visit-gallery-heading"
+            className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            {title}
+            {t("visitGallery.title")}
             <br />
-            <span className="italic text-copper">{italicTitle}</span>
+            <span className="italic text-warm-gold">
+              {t("visitGallery.italicTitle")}
+            </span>
           </h2>
+
+          <p className="mt-6 max-w-xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+            {t("visitGallery.description")}
+          </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-coffee-xl bg-coffee-dark/10 md:grid-cols-3">
-          <DetailBlock
-            icon={<HiMapPin />}
-            number="01"
-            title="Find Us"
-            delay={0}
-          >
-            <address className="not-italic leading-7">
-              {address.line1}
-              <br />
-              {address.line2}
-              <br />
-              {address.line3}
-            </address>
-
-            <a
-              href="#location"
-              className="group mt-6 inline-flex items-center gap-2 text-xs font-semibold text-ethiopian-green focus:outline-none focus:ring-2 focus:ring-copper"
-            >
-              <span>Get directions</span>
-              <HiArrowRight
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </a>
-          </DetailBlock>
-
-          <DetailBlock
-            icon={<HiClock />}
-            number="02"
-            title="Opening Hours"
-            delay={0.1}
-          >
-            <div className="space-y-3">
-              {openingHours.map((schedule, idx) => (
-                <div key={idx} className="flex justify-between gap-5">
-                  <span>{schedule.days}</span>
-                  <span className="font-medium text-coffee-dark">
-                    {schedule.time}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {isOpenToday && (
-              <div className="mt-7 inline-flex items-center gap-2 rounded-full bg-ethiopian-green/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-ethiopian-green">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-ethiopian-green"
-                />
-                <span>Open today</span>
-              </div>
-            )}
-          </DetailBlock>
-
-          <DetailBlock
-            icon={<HiPhone />}
-            number="03"
-            title="Say Hello"
-            delay={0.2}
-          >
-            <div className="space-y-4">
-              <a
-                href={contactInfo.phoneHref}
-                className="flex items-center gap-3 transition-colors hover:text-ethiopian-green focus:outline-none focus:ring-2 focus:ring-copper"
-              >
-                <HiPhone aria-hidden="true" className="text-base" />
-                <span>{contactInfo.phone}</span>
-              </a>
-
-              <a
-                href={contactInfo.emailHref}
-                className="flex items-center gap-3 transition-colors hover:text-ethiopian-green focus:outline-none focus:ring-2 focus:ring-copper"
-              >
-                <HiEnvelope aria-hidden="true" className="text-base" />
-                <span>{contactInfo.email}</span>
-              </a>
-            </div>
-
-            <Link
-              to="/contact"
-              className="group mt-6 inline-flex items-center gap-2 text-xs font-semibold text-ethiopian-green focus:outline-none focus:ring-2 focus:ring-copper"
-            >
-              <span>Contact us</span>
-              <HiArrowRight
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-          </DetailBlock>
+        <div className="grid gap-4 md:grid-cols-12 md:grid-rows-[300px_300px_260px] lg:grid-rows-[360px_360px_300px]">
+          {images.map((item, index) => (
+            <GalleryItem
+              key={item.id}
+              item={item}
+              index={index}
+            />
+          ))}
         </div>
 
-        {notice && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-8 flex items-start gap-3 text-xs leading-6 text-coffee-muted"
-          >
-            <span
-              aria-hidden="true"
-              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-warm-gold"
-            />
-            <p>{notice}</p>
-          </motion.div>
-        )}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:flex-row"
+        >
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-white/20"
+          />
+
+          <span className="font-display text-base italic text-white/50">
+            {t("visitGallery.footerPhrase")}
+          </span>
+
+          <span
+            aria-hidden="true"
+            className="h-px w-8 bg-white/20"
+          />
+        </motion.div>
       </div>
     </section>
   );
 };
 
-VisitDetails.propTypes = {
-  eyebrow: PropTypes.string,
-  title: PropTypes.string,
-  italicTitle: PropTypes.string,
-  address: PropTypes.shape({
-    line1: PropTypes.string.isRequired,
-    line2: PropTypes.string.isRequired,
-    line3: PropTypes.string.isRequired,
-  }),
-  openingHours: PropTypes.arrayOf(
+VisitGallery.propTypes = {
+  images: PropTypes.arrayOf(
     PropTypes.shape({
-      days: PropTypes.string.isRequired,
-      time: PropTypes.string.isRequired,
+      id: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.number,
+      ]).isRequired,
+      image: PropTypes.string.isRequired,
+      translationKey: PropTypes.string.isRequired,
+      className: PropTypes.string,
     })
   ),
-  isOpenToday: PropTypes.bool,
-  contactInfo: PropTypes.shape({
-    phone: PropTypes.string.isRequired,
-    phoneHref: PropTypes.string.isRequired,
-    email: PropTypes.string.isRequired,
-    emailHref: PropTypes.string.isRequired,
-  }),
-  notice: PropTypes.string,
 };
 
-const DetailBlock = ({ icon, number, title, children, delay }) => {
+const GalleryItem = ({ item, index }) => {
+  const { t } = useTranslation();
+
+  const label = t(
+    `visitGallery.images.${item.translationKey}.label`
+  );
+
+  const title = t(
+    `visitGallery.images.${item.translationKey}.title`
+  );
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.7,
-        delay,
+        duration: 0.8,
+        delay: index * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group bg-coffee-bg p-7 transition-colors duration-500 hover:bg-coffee-white sm:p-8 md:min-h-[360px] md:p-10 lg:p-12"
+      className={`group relative min-h-[320px] overflow-hidden rounded-coffee-xl md:min-h-0 ${item.className || ""}`}
     >
-      <div className="flex items-center justify-between">
-        <span className="font-display text-sm italic text-coffee-muted/60">
-          {number}
+      <img
+        src={item.image}
+        alt={`${label} - ${title}`}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+      />
+
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-8">
+        <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-warm-gold">
+          {label}
         </span>
-        <div
-          aria-hidden="true"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-ethiopian-green/10 text-lg text-ethiopian-green transition-all duration-500 group-hover:bg-ethiopian-green group-hover:text-white"
-        >
-          {icon}
-        </div>
-      </div>
 
-      <h3 className="mt-10 font-display text-3xl text-coffee-dark">
-        {title}
-      </h3>
-
-      <div className="mt-5 text-sm leading-6 text-coffee-muted">
-        {children}
+        <h3 className="mt-1 font-display text-2xl leading-tight text-white sm:text-3xl">
+          {title}
+        </h3>
       </div>
     </motion.div>
   );
 };
 
-DetailBlock.propTypes = {
-  icon: PropTypes.node.isRequired,
-  number: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
-  delay: PropTypes.number,
+GalleryItem.propTypes = {
+  item: PropTypes.shape({
+    id: PropTypes.oneOfType([
+      PropTypes.string,
+      PropTypes.number,
+    ]).isRequired,
+    image: PropTypes.string.isRequired,
+    translationKey: PropTypes.string.isRequired,
+    className: PropTypes.string,
+  }).isRequired,
+  index: PropTypes.number.isRequired,
 };
 
-export default VisitDetails;
+export default VisitGallery;

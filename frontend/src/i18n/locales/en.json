@@ -1,0 +1,1106 @@
+{
+  "navbar": {
+    "home": "Home",
+    "menu": "Menu",
+    "ourStory": "Our Story",
+    "experience": "Experience",
+    "visit": "Visit",
+    "contact": "Contact",
+    "exploreMenu": "Explore Menu",
+    "mobileCtaSubtext": "Come slow down. Stay awhile.",
+    "logoAlt": "Wude Coffee House",
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation",
+    "closeMenu": "Close navigation menu",
+    "openMenu": "Open navigation menu",
+    "language": "Language"
+  },
+  "hero": {
+    "slides": {
+      "ethiopianCoffee": {
+        "alt": "Authentic Ethiopian coffee ritual featuring coffee beans and brewing equipment",
+        "eyebrow": "Ethiopian Coffee",
+        "title": "Rooted in tradition.",
+        "description": "Ethiopian coffee. Made slowly. Shared freely.",
+        "primaryCta": "Explore Menu"
+      },
+      "craftedDaily": {
+        "alt": "Freshly brewed espresso and handcrafted coffee drinks at Wude Coffee House",
+        "eyebrow": "Crafted Daily",
+        "title": "Made for slow moments.",
+        "description": "Good coffee. Good food. Good company.",
+        "primaryCta": "Explore Menu"
+      },
+      "wudeExperience": {
+        "alt": "Guests enjoying the warm atmosphere at Wude Coffee House",
+        "eyebrow": "The Wude Experience",
+        "title": "More than a cup.",
+        "description": "Come in. Slow down. Stay awhile.",
+        "primaryCta": "Visit Us"
+      }
+    },
+    "slideSelection": "Hero slide selection",
+    "goToSlide": "Go to slide",
+    "scroll": "Scroll"
+  },
+  "brandIntro": {
+  "eyebrow": "The Wude Way",
+  "title": "More than coffee.",
+  "titleSecondLine": "A place to slow down.",
+  "description": "Ethiopian coffee, good food, and time worth sharing.",
+  "pillarsLabel": "Core pillars of Wude Coffee",
+  "pillars": {
+    "origin": "Origin",
+    "craft": "Craft",
+    "connection": "Connection"
+  },
+  "discover": "Discover Wude",
+  "discoverAriaLabel": "Discover Wude signature coffee"
+},
+"coffeeOrigin": {
+  "imageAlt": "Lush green coffee trees on an Ethiopian highland farm",
+  "imageLabel": "Ethiopian Highlands",
+  "eyebrow": "Where Coffee Begins",
+  "title": "Born in Ethiopia.",
+  "description": "Coffee is part of how we gather, welcome, and share time. At Wude, that tradition inspires every cup.",
+  "origin": "Origin",
+  "craft": "Craft",
+  "storyAriaLabel": "Read the Wude Coffee story",
+  "storyButton": "Our Story"
+},
+"experience": {
+  "eyebrow": "The Wude Experience",
+  "title": "Come for Wude.",
+  "titleSecondLine": "Stay for the moment.",
+  "mainImageAlt": "Guests enjoying coffee and conversation at Wude Coffee House",
+  "secondaryImageAlt": "Wude Coffee barista carefully preparing handcrafted coffee",
+  "sectionEyebrow": "A Place to Slow Down",
+  "subheading": "Wude is made for",
+  "subheadingHighlight": "good moments.",
+  "description": "At Wude Coffee House, coffee is only the beginning. A place for slow mornings, good conversations, and time spent with people who matter.",
+  "highlights": {
+    "coffee": {
+      "value": "Coffee",
+      "label": "Crafted"
+    },
+    "food": {
+      "value": "Food",
+      "label": "Thoughtful"
+    },
+    "moments": {
+      "value": "Moments",
+      "label": "Shared"
+    }
+  },
+  "visitAriaLabel": "Visit Wude Coffee House",
+  "visitButton": "Visit Wude"
+},
+"footer": {
+  "ariaLabel": "Wude Coffee House footer",
+  "homeAriaLabel": "Wude Coffee House home",
+  "brandName": "WUDE",
+  "brandSubtitle": "COFFEE HOUSE",
+  "tagline": "Coffee, culture,",
+  "italicTagline": "and connection.",
+  "brandDescription": "A coffee house rooted in Ethiopian tradition, crafted for good coffee and meaningful moments.",
+  "aboutLabel": "Wude Coffee House",
+  "aboutText": "Wude Coffee House brings Ethiopian coffee culture into a warm, modern space made for gathering, slowing down, and sharing time.",
+  "socialAriaLabel": "Wude Coffee House on {{name}}",
+  "navigationLinks": {
+    "explore": {
+      "title": "Explore",
+      "home": "Home",
+      "menu": "Menu",
+      "ourStory": "Our Story",
+      "experience": "Experience"
+    },
+    "wude": {
+      "title": "Wude",
+      "visit": "Visit Us",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    }
+  },
+  "visit": {
+    "title": "Visit Wude",
+    "location": "Location",
+    "hours": "Hours",
+    "phone": "Phone",
+    "email": "Email"
+  },
+  "location": "Bahir Dar, Ethiopia",
+  "hours": "Everyday · 8:00 — 21:00",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "copyright": "© {{year}} Wude Coffee House. All rights reserved.",
+  "footerLocation": "Bahir Dar · Ethiopia"
+},
+"galleryPreview": {
+  "eyebrow": "Wude Coffee House",
+  "title": "A place made",
+  "titleSecondLine": "for good moments.",
+  "description": "Coffee, conversation, and moments worth staying for.",
+  "galleryAriaLabel": "Wude Coffee House photo gallery",
+  "images": {
+    "coffee": "Handcrafted coffee being prepared at Wude Coffee House",
+    "traditional": "Traditional Ethiopian coffee experience at Wude Coffee House",
+    "friends": "Friends sharing coffee and conversation at Wude Coffee House",
+    "interior": "Warm interior of Wude Coffee House",
+    "barista": "Barista preparing a handcrafted coffee at Wude Coffee House"
+  },
+  "exploreAriaLabel": "Explore the full Wude Coffee House gallery",
+  "exploreButton": "See More of Wude"
+},
+"ourStory": {
+  "imageAlt": "Warm interior of Wude Coffee House",
+  "brandSubtitle": "Coffee House",
+  "eyebrow": "Our Story",
+  "title": "Built around",
+  "titleSecondLine": "good moments.",
+  "storyLines": [
+    "At Wude Coffee House, coffee is a reason to slow down and come together.",
+    "Inspired by Ethiopia's coffee culture, Wude brings good coffee, good food, and good company into one welcoming place."
+  ],
+  "quoteFirstLine": "Come for the coffee.",
+  "quoteSecondLine": "Stay for the connection.",
+  "storyAriaLabel": "Learn more about the story behind Wude Coffee House",
+  "storyButton": "Our Story"
+},
+"signatureCoffee": {
+  "eyebrow": "From the Bar",
+  "title": "A few Wude favorites.",
+  "description": "Coffee we love. Made the way we like it.",
+  "favoritesAriaLabel": "Wude coffee favorites",
+  "drinks": {
+    "ethiopianCoffee": {
+      "name": "Ethiopian Coffee",
+      "category": "Traditional",
+      "description": "Traditional Ethiopian coffee, rich, aromatic, and made to share.",
+      "alt": "Ethiopian Coffee - Traditional at Wude Coffee"
+    },
+    "wudeLatte": {
+      "name": "Wude Latte",
+      "category": "Signature",
+      "description": "Smooth espresso and silky milk, balanced and comforting.",
+      "alt": "Wude Latte - Signature at Wude Coffee"
+    },
+    "signatureEspresso": {
+      "name": "Signature Espresso",
+      "category": "Espresso Bar",
+      "description": "A bold, concentrated shot with a clean finish.",
+      "alt": "Signature Espresso - Espresso Bar at Wude Coffee"
+    }
+  },
+  "viewMenu": "View Menu",
+  "viewDrinkAriaLabel": "View {{name}} in the full menu",
+  "exploreFullMenu": "Explore Full Menu"
+},
+"visitWude": {
+  "eyebrow": "Visit Wude",
+  "title": "Your table is",
+  "titleSecondLine": "waiting at Wude.",
+  "description": "Come for Ethiopian coffee. Stay for the conversation.",
+  "imageAlt": "Warm interior of Wude Coffee House in Bahir Dar",
+  "imageLabel": "WUDE COFFEE HOUSE",
+  "imageCaption": "Coffee. People. Moments.",
+  "findWude": "Find Wude",
+  "location": "Bahir Dar, Ethiopia",
+  "address": "Addis Ababa Street, Near Lake Tana Promenade",
+  "openingHours": "Opening Hours",
+  "weekdays": "Mon — Fri",
+  "weekdaysHours": "8:00 — 21:00",
+  "weekend": "Sat — Sun",
+  "weekendHours": "8:00 — 22:00",
+  "callWude": "Call Wude",
+  "callAriaLabel": "Call Wude Coffee House",
+  "getDirections": "Get Directions",
+  "directionsAriaLabel": "Get directions to Wude Coffee House",
+  "visitUs": "Visit Us",
+  "visitAriaLabel": "Learn more about visiting Wude Coffee House"
+},
+"seo": {
+  "siteName": "Wude Coffee",
+  "defaultTitle": "Wude Coffee | Ethiopian Coffee & Good Moments",
+  "defaultDescription": "Discover Wude Coffee in Bahir Dar, Ethiopia — a welcoming coffee house serving Ethiopian coffee, handcrafted drinks, breakfast, and house favorites.",
+  "defaultKeywords": "Wude Coffee, Ethiopian coffee, coffee shop Bahir Dar, cafe Bahir Dar, Ethiopian cafe, specialty coffee Ethiopia, coffee house Bahir Dar",
+  "ogImageAlt": "Wude Coffee — Ethiopian coffee and good moments",
+  "home": {
+    "title": "Ethiopian Coffee & Good Moments",
+    "description": "Discover Wude Coffee in Bahir Dar, Ethiopia — a welcoming coffee house serving Ethiopian coffee, handcrafted drinks, breakfast, and house favorites.",
+    "keywords": "Wude Coffee, Ethiopian coffee, coffee shop Bahir Dar, cafe Bahir Dar, Ethiopian cafe, specialty coffee Ethiopia, coffee house Bahir Dar"
+  }
+},
+"menuHero": {
+  "imageAlt": "Coffee and food presentation at Wude Coffee House",
+  "titleFirst": "Our",
+  "titleHighlight": "Yummy",
+  "titleLast": "Menu",
+  "description": "From carefully prepared Ethiopian coffee to comforting breakfast and house favorites, discover something made for your moment.",
+  "exploreMenu": "Explore Menu",
+  "exploreMenuAriaLabel": "Explore the drinks menu section"
+},
+"menuCategories": {
+  "headerEyebrow": "Explore Everything",
+  "titleFirst": "Made for every",
+  "titleHighlight": "moment.",
+  "description": "Take your time and explore the Wude menu. Start with coffee, stay for everything else.",
+  "navigationAriaLabel": "Menu categories navigation",
+  "loading": "Loading menu...",
+  "errorTitle": "Menu temporarily unavailable",
+  "errorDefault": "We couldn't load the menu right now.",
+  "tryAgain": "Try Again",
+  "emptyTitle": "Our menu is coming soon.",
+  "emptyDescription": "We're preparing something special for you. Please check back soon.",
+  "nothingHere": "Nothing here yet.",
+  "categoryEmpty": "Check back soon for more {{category}}.",
+  "showLess": "Show Less {{category}}",
+  "viewMore": "View More {{category}}",
+  "viewDetails": "View details for {{name}}",
+  "noImage": "No image",
+  "noImageAvailable": "No image available",
+  "new": "New",
+  "categoryEyebrow": "Wude Menu",
+  "categoryDescription": "Discover our {{category}} selection, prepared with care at Wude Coffee.",
+  "categories": {
+    "drinks": "Drinks",
+    "specials": "Specials",
+    "breakfast": "Breakfast",
+    "sauce": "Sauce",
+    "coffee": "Coffee",
+    "desserts": "Desserts",
+    "food": "Food"
+  }
+},
+"menuClosingCTA": {
+  "eyebrow": "One More Thing",
+  "titleFirst": "Come for the coffee.",
+  "titleHighlight": "Stay for the moment.",
+  "description": "Every cup has a story, every table has a moment, and there is always room for one more.",
+  "visitButton": "Visit Wude",
+  "backHomeButton": "Back Home"
+},
+"menuHighlights": {
+  "eyebrow": "Worth Discovering",
+  "titleFirst": "A taste of",
+  "titleHighlight": "Wude.",
+  "description": "A few things we think you should try first.",
+  "exploreMenu": "Explore the menu",
+  "highlightSlides": "Highlight slides",
+  "goToHighlight": "Go to highlight {{number}}: {{category}}",
+  "highlights": {
+    "coffee": {
+      "category": "Wude Favorite",
+      "title": "Coffee worth slowing down for.",
+      "description": "Discover carefully prepared Ethiopian coffee, made to be enjoyed slowly and shared."
+    },
+    "breakfast": {
+      "category": "From the Kitchen",
+      "title": "Start your morning well.",
+      "description": "Fresh breakfast plates made with simple ingredients and comforting flavors."
+    },
+    "special": {
+      "category": "House Special",
+      "title": "Something a little different.",
+      "description": "Explore Wude favorites and signature creations made for memorable moments."
+    },
+    "fresh": {
+      "category": "Made Fresh",
+      "title": "Fresh moments, every day.",
+      "description": "From refreshing drinks to carefully prepared favorites, there is always something to discover."
+    }
+  }
+},
+"menuItemModal": {
+  "closeDetails": "Close item details",
+  "available": "Available",
+  "wudeCoffee": "Wude Coffee",
+  "noRating": "No rating",
+  "review": "review",
+  "reviews": "reviews",
+  "ingredients": "Ingredients",
+  "customerFeedback": "Customer Feedback",
+  "reviewsLabel": "Reviews",
+  "giveRating": "Give Rating",
+  "noReviews": "No reviews yet. Be the first to review!",
+  "ratingAriaLabel": "{{rating}} out of 5 stars",
+  "reviewCount": "{{count}} review",
+  "reviewCount_plural": "{{count}} reviews",
+  "loadError": "Unable to load reviews right now."
+},
+"reviewModal": {
+  "closeForm": "Close review form",
+  "shareExperience": "Share Your Experience",
+  "rateItem": "Rate {{name}}",
+  "description": "Tell us what you think about this menu item.",
+  "yourName": "Your Name",
+  "namePlaceholder": "Enter your name",
+  "yourRating": "Your Rating",
+  "selectRating": "Select a rating",
+  "star": "star",
+  "stars": "stars",
+  "yourReview": "Your Review",
+  "reviewPlaceholder": "How was your experience?",
+  "reviewCharacterCount": "{{count}}/500",
+  "menuItemMissing": "Menu item could not be identified.",
+  "nameRequired": "Please enter your name.",
+  "ratingRequired": "Please select a rating from 1 to 5 stars.",
+  "reviewRequired": "Please write a short review.",
+  "reviewTooShort": "Your review should contain at least 3 characters.",
+  "submitError": "Something went wrong. Please try again.",
+  "reviewModeration": "Your review will be checked by our team before it appears publicly.",
+  "cancel": "Cancel",
+  "submitting": "Submitting...",
+  "submitReview": "Submit Review",
+  "thankYou": "Thank You",
+  "reviewSubmitted": "Review Submitted",
+  "successMessage": "Thanks for sharing your experience. Your review has been submitted and is waiting for approval.",
+  "done": "Done"
+},
+"storyBeginning": {
+  "eyebrow": "The Beginning",
+  "title": "It started with a",
+  "italicTitle": "simple idea.",
+  "paragraphs": [
+    "Coffee has always been more than a drink. In Ethiopia, it is a reason to gather, a reason to talk, and a reason to make time for one another.",
+    "Wude was created from that feeling. A place where the richness of Ethiopian coffee could meet a modern coffee-house experience without losing the warmth and character that make it special.",
+    "From the first cup in the morning to long conversations around a table, we believe the best moments are rarely rushed."
+  ],
+  "quote": "A good cup gives you a reason to stay a little longer.",
+  "imageAlt": "Coffee being prepared at Wude",
+  "imageTag": "Where it began",
+  "ctaText": "Discover our coffee",
+  "ctaAriaLabel": "Discover our coffee menu"
+},
+"storyClosing": {
+  "eyebrow": "Your next moment",
+  "title": "Come for a cup.",
+  "italicTitle": "Stay for the story.",
+  "description": "Whether it's your first visit or another familiar morning, there's always a seat waiting at Wude.",
+  "primaryCtaText": "Explore the Menu",
+  "primaryCtaAriaLabel": "Explore the Menu - Browse menu offerings",
+  "secondaryCtaText": "Visit Wude",
+  "secondaryCtaAriaLabel": "Visit Wude - Find location and opening hours",
+  "brandName": "Wude Coffee",
+  "brandTagline": "Coffee · Culture · Connection"
+},
+"storyExperience": {
+  "eyebrow": "The Experience",
+  "title": "Come for the coffee.",
+  "italicTitle": "Stay for the moment.",
+  "quote": "The best conversations don't always need a reason to begin.",
+  "description": "Whether you're starting your morning with a quiet cup, meeting someone for lunch, or staying late into the afternoon, Wude is designed to give you space to slow down and enjoy the moment.",
+  "imageAlt": "People enjoying coffee at Wude",
+  "imageBadge": "Slow moments",
+  "experienceLabel": "The Wude Experience",
+  "ctaText": "See what's on the menu",
+  "ctaAriaLabel": "See what's on the menu - View offerings",
+  "pillars": {
+    "coffee": {
+      "label": "Coffee",
+      "subtitle": "Carefully prepared"
+    },
+    "food": {
+      "label": "Food",
+      "subtitle": "Made with care"
+    },
+    "people": {
+      "label": "People",
+      "subtitle": "Always welcome"
+    }
+  }
+},
+"storyHero": {
+  "eyebrow": "Our Story",
+  "title": "Rooted in",
+  "italicTitle": "something deeper.",
+  "description": "Wude is a place built around coffee, culture, connection, and the simple belief that some moments are worth slowing down for.",
+  "imageAlt": "Wude Coffee House interior atmosphere"
+},
+"storyOrigin": {
+  "eyebrow": "From Ethiopia",
+  "title": "From the land",
+  "italicTitle": "where coffee began.",
+  "description": "Ethiopia is home to some of the world's most distinctive coffee. From highland forests to carefully tended farms, every region brings its own character, aroma, and story to the cup.",
+  "imageAlt": "Ethiopian coffee farm",
+  "imageBadge": "Ethiopia",
+  "ctaText": "Explore our coffee",
+  "ctaAriaLabel": "Explore our coffee options",
+  "pillars": {
+    "origin": "Origin",
+    "craft": "Craft",
+    "character": "Character"
+  }
+},
+"storyPhilosophy": {
+  "eyebrow": "What We Believe",
+  "title": "We believe the best",
+  "italicTitle": "coffee experiences",
+  "titleEnding": "are about more than coffee.",
+  "introDescription": "Wude brings together the things we value most: thoughtful craft, genuine connection, and the culture that gives Ethiopian coffee its soul.",
+  "bottomQuoteText": "This is the kind of place we want Wude to be:",
+  "bottomQuoteItalicText": "warm, thoughtful, and worth returning to.",
+  "principles": {
+    "craft": {
+      "title": "Craft",
+      "description": "We believe a great cup begins with attention. From the beans we choose to the way each drink is prepared, every detail has a purpose.",
+      "accent": "Every cup deserves care."
+    },
+    "connection": {
+      "title": "Connection",
+      "description": "Coffee creates space for people. A quick morning cup, a long conversation, or an unexpected meeting can become part of something memorable.",
+      "accent": "Coffee brings people together."
+    },
+    "culture": {
+      "title": "Culture",
+      "description": "Ethiopia's coffee tradition is part of who we are. We celebrate its history while creating a modern place for that tradition to continue.",
+      "accent": "Rooted in where coffee began."
+    }
+  }
+},
+"experienceAtmosphere": {
+  "eyebrow": "The Atmosphere",
+  "titleFirst": "A table for",
+  "titleHighlight": "every kind of moment.",
+  "description": "Come alone with a book. Bring someone you haven't seen in a while. Meet after work. Celebrate something small. There is always a reason to stay a little longer.",
+  "imageAlt": "Friends enjoying a moment together at Wude",
+  "visitAriaLabel": "Plan your visit to Wude",
+  "visitButton": "Plan your visit",
+  "quote": {
+    "coffee": "Good coffee.",
+    "people": "Good people.",
+    "time": "Good time."
+  }
+},
+"experienceCoffee": {
+  "eyebrow": "Coffee, Carefully",
+  "titleFirst": "From the bean",
+  "titleHighlight": "to your moment.",
+  "description": "Coffee is more than an ingredient at Wude. It is a craft, a tradition, and a reason to slow down.",
+  "imageAlt": "Fresh Ethiopian coffee beans being prepared",
+  "imageLabel": "Ethiopian coffee",
+  "imageCaption": "Character in every cup.",
+  "steps": {
+    "bean": {
+      "title": "The Bean",
+      "description": "We begin with coffee that carries the character of its origin, selected for its aroma, balance, and depth."
+    },
+    "craft": {
+      "title": "The Craft",
+      "description": "Every preparation is treated with patience. Temperature, timing, and technique come together to reveal the character in every cup."
+    },
+    "moment": {
+      "title": "The Moment",
+      "description": "The final step is yours. Take a seat, take a sip, and give yourself a moment to enjoy it."
+    }
+  },
+  "menuAriaLabel": "Explore our coffee menu",
+  "menuButton": "Explore our coffee"
+},
+"experienceCta": {
+  "eyebrow": "Come by sometime",
+  "titleFirst": "Your next good moment",
+  "titleHighlight": "starts here.",
+  "description": "Whether you're meeting someone, taking a break, or simply looking for a great cup of Ethiopian coffee, we'd love to have you.",
+  "visitAriaLabel": "Visit Wude Coffee location",
+  "visitButton": "Visit Wude",
+  "menuAriaLabel": "Explore Wude Coffee menu",
+  "menuButton": "Explore Menu",
+  "tagline": "Coffee. Food. People. Moments."
+},
+"experienceFood": {
+  "eyebrow": "From Our Kitchen",
+  "titleFirst": "Good coffee deserves",
+  "titleHighlight": "something good beside it.",
+  "description": "Our kitchen brings together comforting flavors, familiar favorites, and simple food made to complement the coffee and the moment.",
+  "features": {
+    "start": {
+      "title": "Something to start",
+      "description": "Warm breakfasts and familiar Ethiopian favorites made for slow mornings and good conversation."
+    },
+    "share": {
+      "title": "Something to share",
+      "description": "Comforting plates and house favorites designed to bring people around the table."
+    },
+    "sweet": {
+      "title": "Something sweet",
+      "description": "A little sweetness to finish the moment, paired naturally with your favorite cup."
+    }
+  },
+  "imageAlt": "{{title}} at Wude Coffee House",
+  "bottomEyebrow": "Made for the table",
+  "bottomTitleFirst": "Come hungry.",
+  "bottomTitleHighlight": "Leave with a good memory.",
+  "bottomDescription": "Whether you're stopping by for breakfast, sharing a plate with friends, or pairing something sweet with your coffee, there is always room for one more moment.",
+  "menuAriaLabel": "Explore the full food menu",
+  "menuButton": "Explore the menu"
+},
+"experienceGallery": {
+  "eyebrow": "Little Moments",
+  "titleFirst": "Take a little piece",
+  "titleHighlight": "of Wude with you.",
+  "imageLabel": "Wude",
+  "images": {
+    "firstPour": "The first pour",
+    "madeWithCare": "Made with care",
+    "aroundTheTable": "Around the table",
+    "ethiopianRoots": "Ethiopian roots",
+    "quietMoment": "A quiet moment"
+  },
+  "bottomEyebrow": "Your moment is waiting",
+  "bottomTitleFirst": "Come experience Wude",
+  "bottomTitleHighlight": "for yourself.",
+  "visitAriaLabel": "Plan your visit to Wude",
+  "visitButton": "Plan your visit"
+},
+"experienceHero": {
+  "eyebrow": "The Wude Experience",
+  "title": "Slow down.",
+  "subtitle": "Stay a while.",
+  "description": "At Wude, coffee is only the beginning. Take your time, enjoy something good, and make room for the moments that happen between.",
+  "imageAlt": "People enjoying a coffee moment at Wude",
+  "discover": "Discover the experience"
+},
+"experienceMoment": {
+  "eyebrow": "The Wude Moment",
+  "titleFirst": "There is no need",
+  "titleHighlight": "to rush a good thing.",
+  "description": "Wude changes with the day. From the quiet beginning of the morning to conversations that carry into the evening, every visit can have its own rhythm.",
+  "wudeLabel": "Wude",
+  "imageAlt": "{{title}} at Wude",
+  "moments": {
+    "morning": {
+      "title": "Morning",
+      "subtitle": "Start slowly.",
+      "description": "The first coffee of the day deserves a little time. Settle in, breathe, and let the morning begin naturally."
+    },
+    "afternoon": {
+      "title": "Afternoon",
+      "subtitle": "Stay a little longer.",
+      "description": "Meet a friend, share something from the kitchen, or simply enjoy a quiet afternoon with a carefully prepared cup."
+    },
+    "evening": {
+      "title": "Evening",
+      "subtitle": "Make it a moment.",
+      "description": "As the day slows down, Wude becomes a place for conversation, connection, and the simple pleasure of being together."
+    }
+  },
+  "quote": "Sometimes the best part of the day is simply having somewhere good to be."
+},
+"contactCta": {
+  "eyebrow": "Better In Person",
+  "title": "Sometimes the best",
+  "italicTitle": "conversation",
+  "titleEnding": "happens over coffee.",
+  "description": "If you're nearby, skip the message and come see us. Find a quiet table, order something you love, and stay for a while.",
+  "primaryCtaText": "Find Wude",
+  "primaryCtaAriaLabel": "Find Wude - Navigate to location page",
+  "secondaryCtaText": "Explore Menu",
+  "secondaryCtaAriaLabel": "Explore Menu - Navigate to menu page"
+},
+"contactFaq": {
+  "eyebrow": "Good To Know",
+  "title": "A few things",
+  "italicTitle": "you might wonder.",
+  "description": "Before you pick up the phone, here's a quick answer to some of the questions we hear most.",
+  "faqs": [
+    {
+      "question": "Do I need a reservation to visit Wude?",
+      "answer": "Not at all. Walk-ins are always welcome. If you're planning something special or visiting with a larger group, feel free to contact us beforehand."
+    },
+    {
+      "question": "What time does Wude open?",
+      "answer": "We're open every day from 7:00 AM to 9:00 PM. Opening hours may change during holidays or special events, so check with us before visiting."
+    },
+    {
+      "question": "Do you serve Ethiopian coffee?",
+      "answer": "Yes. Ethiopian coffee is at the heart of Wude. We offer carefully prepared coffee inspired by Ethiopia's rich coffee culture and traditions."
+    },
+    {
+      "question": "Can I host a private event at Wude?",
+      "answer": "We'd love to hear about it. Send us a message with the date, group size, and type of event, and our team can discuss the possibilities with you."
+    },
+    {
+      "question": "Do you offer takeaway coffee and food?",
+      "answer": "Yes. Most of our coffee and food can be prepared for takeaway. Ask our team about what's available when you visit."
+    },
+    {
+      "question": "How can I contact Wude?",
+      "answer": "You can call us, send an email, visit us in person, or use the contact form on this page. We'll be happy to hear from you."
+    }
+  ]
+},
+"contactForm": {
+  "eyebrow": "Say Hello",
+  "title": "We'd love to",
+  "italicTitle": "hear from you.",
+  "description": "Whether you're planning a visit, asking about our coffee, or simply want to say hello, send us a message. We'll get back to you as soon as we can.",
+  "contactDetails": {
+    "phone": {
+      "label": "Call us",
+      "value": "+251 00 000 0000"
+    },
+    "email": {
+      "label": "Email us",
+      "value": "wudecoffee@gmail.com"
+    },
+    "location": {
+      "label": "Visit us",
+      "value": "Bahir Dar, Ethiopia"
+    },
+    "hours": {
+      "label": "Opening hours",
+      "value": "Mon – Sun · 7:00 – 21:00"
+    }
+  },
+  "followWude": "Follow Wude",
+  "form": {
+    "eyebrow": "Send a message",
+    "title": "What's on your mind?",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "Your name",
+    "email": "Email Address",
+    "emailPlaceholder": "you@example.com",
+    "phone": "Phone Number",
+    "phonePlaceholder": "+251 ...",
+    "subject": "Subject",
+    "subjectPlaceholder": "How can we help?",
+    "message": "Message",
+    "messagePlaceholder": "Tell us what's on your mind...",
+    "optional": "optional",
+    "characterCount": "{{count}}/3000",
+    "responseTime": "We usually respond within one business day.",
+    "sendMessage": "Send Message",
+    "sending": "Sending message...",
+    "delivered": "Delivered"
+  },
+  "success": {
+    "title": "Successfully Delivered!",
+    "description": "Thank you for reaching out. Your message has been sent successfully, and our team will get back to you shortly."
+  },
+  "error": {
+    "title": "Submission Failed",
+    "fallback": "Oops! We couldn't send your message right now. Please check your network and try again."
+  }
+},
+"contactHero": {
+  "eyebrow": "Get In Touch",
+  "title": "Let's start a",
+  "italicTitle": "conversation.",
+  "description": "Have a question, want to say hello, or simply want to tell us about your favorite coffee? We'd love to hear from you."
+},
+"adminDashboard": {
+  "overview": "Overview",
+  "greeting": "Good afternoon, Wude.",
+  "description": "Here's what's happening with your coffee house.",
+  "stats": {
+    "totalVisitors": "Total Visitors",
+    "visitorsToday": "+{{count}} today",
+    "messages": "Messages",
+    "unread": "{{count}} unread",
+    "menuItems": "Menu Items",
+    "currentlyListed": "Currently listed",
+    "popularItem": "Popular Item",
+    "mostViewed": "Most viewed"
+  },
+  "messages": {
+    "title": "Recent Messages",
+    "description": "Latest messages from your customers.",
+    "viewAll": "View all"
+  },
+  "quickActions": {
+    "title": "Quick Actions",
+    "heading": "Manage Wude",
+    "description": "Quickly update your menu or check messages from customers.",
+    "manageMenu": "Manage Menu",
+    "viewMessages": "View Messages"
+  }
+},
+"adminAnalytics": {
+  "periods": {
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last90Days": "Last 90 days"
+  },
+  "header": {
+    "eyebrow": "Website analytics",
+    "title": "Understand your visitors.",
+    "description": "See how people discover Wude, which pages they visit, and how your website is performing.",
+    "refresh": "Refresh"
+  },
+  "error": {
+    "fallback": "Failed to load analytics.",
+    "tryAgain": "Try again"
+  },
+  "stats": {
+    "totalVisitors": "Total Visitors",
+    "totalVisitorsSubtitle": "Unique visitors in this period",
+    "pageViews": "Page Views",
+    "pageViewsSubtitle": "Total pages viewed",
+    "averageSession": "Avg. Session",
+    "averageSessionSubtitle": "Average tracked session duration",
+    "returningVisitors": "Returning Visitors",
+    "returningVisitorsSubtitle": "Visitors with multiple page views",
+    "previousPeriod": "vs. previous period"
+  },
+  "summary": {
+    "todayVisitors": "Today's Visitors",
+    "uniqueVisitorsToday": "Unique visitors today",
+    "highestViewDay": "Highest View Day",
+    "uniqueVisitors": "unique visitors"
+  },
+  "visitors": {
+    "title": "Visitors",
+    "description": "Unique visitors by day",
+    "noDataTitle": "No visitor data yet",
+    "noDataDescription": "Visitor activity will appear here once people visit your website.",
+    "visitor": "visitor",
+    "visitors": "visitors"
+  },
+  "popularPages": {
+    "title": "Popular Pages",
+    "description": "Pages visitors view most often.",
+    "noData": "No page data yet"
+  },
+  "trafficSources": {
+    "title": "Traffic Sources",
+    "description": "Where your visitors are coming from.",
+    "noData": "No traffic data yet"
+  },
+  "footer": {
+    "privacy": "Analytics are based on anonymous visitor activity collected by Wude Coffee.",
+    "lastDays": "Last {{count}} days"
+  },
+  "path": {
+    "home": "Home"
+  },
+  "time": {
+    "seconds": "{{count}}s",
+    "minutes": "{{count}}m",
+    "minutesSeconds": "{{minutes}}m {{seconds}}s",
+    "noData": "No data"
+  }
+},
+"adminLogin": {
+  "adminPanel": "Admin Panel",
+  "welcomeBack": "Welcome back",
+  "privateAccess": "Private Access",
+  "title": "Welcome",
+  "italicTitle": "back.",
+  "description": "Sign in to manage your Wude Coffee dashboard.",
+  "username": "Username",
+  "usernamePlaceholder": "Enter your username",
+  "password": "Password",
+  "passwordPlaceholder": "Enter your password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "privateNotice": "This area is private to Wude Coffee administration.",
+  "signIn": "Sign in to Dashboard",
+  "verifying": "Verifying credentials...",
+  "authenticationFailed": "Authentication Failed",
+  "invalidCredentials": "Invalid username or password. Please check your credentials and try again.",
+  "welcomeHeading": "Manage Wude",
+  "welcomeItalic": "with care.",
+  "welcomeDescription": "Keep your menu fresh, stay connected with your customers, and understand how people discover Wude Coffee.",
+  "location": "Wude Coffee · Bahir Dar, Ethiopia",
+  "administration": "Wude Coffee Administration · Private Area",
+  "logoAlt": "Wude Coffee Logo"
+},
+"adminMenu": {
+  "eyebrow": "Menu Management",
+  "title": "Your Menu",
+  "description": "Manage drinks, breakfast items, specials, and sauces served at Wude Coffee.",
+  "refresh": "Refresh menu items",
+  "addMenuItem": "Add Menu Item",
+  "fetching": "Fetching menu items...",
+  "totalItems": "Total Items",
+  "acrossCategories": "Across all categories",
+  "available": "Available",
+  "currentlyActive": "Currently active on menu",
+  "unavailable": "Unavailable",
+  "temporarilyUnlisted": "Temporarily unlisted",
+  "searchPlaceholder": "Search menu items...",
+  "categories": {
+    "all": "All",
+    "drinks": "Drinks",
+    "specials": "Specials",
+    "breakfast": "Breakfast",
+    "sauce": "Sauce"
+  },
+  "showing": "Showing",
+  "item": "item",
+  "items": "items",
+  "clearFilters": "Clear filters",
+  "noItemsFound": "No menu items found",
+  "adjustSearch": "Try adjusting your search terms or category selection.",
+  "noImageAvailable": "No image available",
+  "markAvailable": "Mark {{name}} as available",
+  "markUnavailable": "Mark {{name}} as unavailable",
+  "edit": "Edit",
+  "delete": "Delete {{name}}",
+  "addedSuccess": "{{name}} added successfully.",
+  "updatedSuccess": "{{name}} updated successfully.",
+  "deletedSuccess": "{{name}} was deleted successfully.",
+  "nowAvailable": "{{name}} is now available.",
+  "nowUnavailable": "{{name}} is now marked unavailable.",
+  "loadError": "Failed to load menu items.",
+  "saveError": "Failed to save menu item.",
+  "deleteError": "Failed to delete menu item.",
+  "availabilityError": "Failed to update item availability."
+},
+"adminMessages": {
+  "eyebrow": "Customer communication",
+  "title": "Messages",
+  "description": "Messages sent through your contact form.",
+  "unread": "{{count}} unread",
+  "refresh": "Refresh messages",
+  "loading": "Loading messages...",
+  "noMessages": "No messages yet",
+  "noMessagesDescription": "Customer messages submitted through your contact form will appear here.",
+  "new": "New",
+  "readMessage": "Read message",
+  "markUnread": "Mark unread",
+  "markRead": "Mark read",
+  "delete": "Delete",
+  "deleteConfirmation": "Delete the message from {{name}}?",
+  "customerMessage": "Customer message",
+  "message": "Message",
+  "closeMessage": "Close message",
+  "phone": "Phone",
+  "notProvided": "Not provided",
+  "received": "Received",
+  "email": "Email",
+  "loadError": "Failed to load messages.",
+  "deleteError": "Failed to delete message."
+},
+"adminHeader": {
+  "dashboard": "Dashboard",
+  "menu": "Menu",
+  "reviews": "Reviews",
+  "messages": "Messages",
+  "analytics": "Analytics",
+  "toggleSidebar": "Toggle admin sidebar navigation",
+  "wudeCoffee": "Wude Coffee",
+  "adminDashboard": "Admin Dashboard",
+  "adminPrimaryNavigation": "Admin primary navigation",
+  "mobileNavigation": "Mobile admin navigation",
+  "unreadMessages": "{{count}} unread messages",
+  "administrator": "Administrator",
+  "wudeAdministrator": "Wude Coffee Administrator",
+  "logout": "Logout",
+  "loggingOut": "Logging out...",
+  "logoutSession": "Logout of admin session",
+  "closeMobileNavigation": "Close mobile navigation",
+  "openMobileNavigation": "Open mobile navigation"
+},
+"adminSidebar": {
+  "dashboard": "Dashboard",
+  "menu": "Menu",
+  "reviews": "Reviews",
+  "messages": "Messages",
+  "analytics": "Analytics",
+  "closeSidebar": "Close admin sidebar",
+  "wudeCoffeeAdminDashboard": "Wude Coffee Admin Dashboard",
+  "wudeCoffeeLogo": "Wude Coffee Logo",
+  "adminPanel": "Admin Panel",
+  "management": "Management",
+  "sidebarNavigation": "Admin sidebar navigation",
+  "unreadMessages": "{{count}} unread messages",
+  "viewWebsite": "View Website",
+  "openWudeCoffee": "Open Wude Coffee",
+  "version": "Wude Admin · v1.0"
+},
+"deleteConfirmModal": {
+  "close": "Close delete confirmation",
+  "permanentAction": "Permanent action",
+  "title": "Delete this menu item?",
+  "description": "You are about to permanently delete {{name}}. This action cannot be undone.",
+  "menuThumbnail": "Menu thumbnail",
+  "noImage": "No image",
+  "cancel": "Cancel",
+  "deleting": "Deleting...",
+  "deleteItem": "Delete Item"
+},
+"menuFormModal": {
+  "menuManagement": "Menu Management",
+  "editMenuItem": "Edit Menu Item",
+  "addMenuItem": "Add Menu Item",
+  "closeForm": "Close menu form",
+  "itemName": "Item Name",
+  "itemNamePlaceholder": "Ethiopian Macchiato",
+  "category": "Category",
+  "categoryPlaceholder": "Drinks",
+  "categoryHelp": "Enter any category, such as Drinks, Breakfast, Desserts, Lunch, or Specials.",
+  "price": "Price · ETB",
+  "pricePlaceholder": "120",
+  "foodImage": "Food Image",
+  "menuPreview": "Menu preview",
+  "noImage": "No image",
+  "imageHelp": "JPG, PNG, WEBP, or AVIF · Maximum 5MB.",
+  "replaceImageHelp": "Select a new image only when you want to replace the current image.",
+  "description": "Description",
+  "descriptionPlaceholder": "Describe the food or drink...",
+  "ingredients": "Ingredients",
+  "ingredientsPlaceholder": "Ethiopian coffee, steamed milk, milk foam",
+  "ingredientsHelp": "Separate ingredients with commas.",
+  "availableOnMenu": "Available on menu",
+  "availabilityHelp": "Turn this off when the item is temporarily unavailable.",
+  "cancel": "Cancel",
+  "saving": "Saving...",
+  "adding": "Adding...",
+  "saveChanges": "Save Changes",
+  "addItem": "Add Menu Item",
+  "errors": {
+    "invalidImageType": "Please select a JPG, PNG, WEBP, or AVIF image.",
+    "imageTooLarge": "Image must be smaller than 5MB.",
+    "nameRequired": "Menu item name is required.",
+    "categoryRequired": "Category is required.",
+    "validPrice": "Please enter a valid price.",
+    "descriptionRequired": "Description is required."
+  }
+},
+"adminReviews": {
+  "eyebrow": "Customer Feedback",
+  "title": "Reviews",
+  "description": "Review customer feedback before it appears publicly on Wude Coffee.",
+  "refresh": "Refresh",
+  "somethingWentWrong": "Something went wrong",
+  "dismissError": "Dismiss error",
+  "stats": {
+    "total": "Total Reviews",
+    "pending": "Pending",
+    "approved": "Approved"
+  },
+  "tabs": {
+    "pending": "Pending",
+    "approved": "Approved"
+  },
+  "status": {
+    "approved": "Approved",
+    "pending": "Pending"
+  },
+  "anonymous": "Anonymous",
+  "menuItem": "Menu Item",
+  "unknownDate": "Unknown date",
+  "ratingAriaLabel": "{{rating}} out of 5 stars",
+  "noReviewText": "No review text.",
+  "actions": {
+    "approve": "Approve",
+    "unapprove": "Unapprove",
+    "delete": "Delete"
+  },
+  "empty": {
+    "pendingTitle": "No pending reviews",
+    "pendingDescription": "New customer reviews waiting for approval will appear here.",
+    "approvedTitle": "No approved reviews",
+    "approvedDescription": "Reviews you approve will appear here."
+  },
+  "deleteModal": {
+    "title": "Delete this review?",
+    "description": "This will permanently remove the review from your database. This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleting": "Deleting...",
+    "deleteReview": "Delete Review"
+  },
+  "errors": {
+    "load": "Failed to load reviews. Please try again.",
+    "approve": "Failed to approve review.",
+    "unapprove": "Failed to unapprove review.",
+    "delete": "Failed to delete review."
+  }
+},
+"visitCta": {
+  "eyebrow": "Until We Meet",
+  "title": "See you",
+  "italicTitle": "at Wude.",
+  "description": "Come for the coffee. Stay for the conversation. Leave with a moment worth remembering.",
+  "primaryAction": "Explore Menu",
+  "secondaryAction": "Get Directions",
+  "footerPhrase": "Your cup is waiting.",
+  "headingAriaLabel": "Visit Wude"
+},
+"visitDetails": {
+  "eyebrow": "Plan Your Visit",
+  "title": "Everything you need",
+  "italicTitle": "before you arrive.",
+  "findUs": "Find Us",
+  "getDirections": "Get directions",
+  "openingHours": "Opening Hours",
+  "openToday": "Open today",
+  "sayHello": "Say Hello",
+  "contactUs": "Contact us"
+},
+"visitGallery": {
+  "eyebrow": "Before You Arrive",
+  "title": "Get a feel for",
+  "italicTitle": "the place.",
+  "description": "A warm corner for your morning coffee, a table for conversations, and a space that makes staying a little longer feel easy.",
+  "footerPhrase": "We saved you a seat.",
+  "images": {
+    "space": {
+      "label": "The Space",
+      "title": "A place to slow down."
+    },
+    "coffeeBar": {
+      "label": "The Coffee Bar",
+      "title": "Where every cup begins."
+    },
+    "table": {
+      "label": "Your Table",
+      "title": "Stay for a while."
+    },
+    "outside": {
+      "label": "Outside",
+      "title": "Come as you are."
+    },
+    "details": {
+      "label": "Little Details",
+      "title": "Made with intention."
+    }
+  }
+},
+"visitHero": {
+  "imageAlt": "The Wude Coffee space",
+  "eyebrow": "Visit Wude",
+  "title": "Your table",
+  "italicTitle": "is waiting.",
+  "description": "Come for the coffee, stay for the atmosphere. Find us, take a seat, and make yourself at home.",
+  "primaryAction": "Find Us",
+  "secondaryAction": "Explore Menu",
+  "locationBadgeText": "Find your way to Wude",
+  "scroll": "Scroll"
+},
+"visitIntro": {
+  "imageAlt": "A welcoming table at Wude Coffee",
+  "badgeTitle": "Stay awhile.",
+  "badgeSubtitle": "You are welcome here",
+  "eyebrow": "Come As You Are",
+  "title": "There's always",
+  "italicTitle": "room for you.",
+  "paragraphs": [
+    "Wude is a place to slow down. A place where a morning coffee can become an afternoon conversation and an ordinary day can become something worth remembering.",
+    "Come alone, bring a friend, meet someone new, or simply find a quiet corner for yourself. However you arrive, make yourself comfortable."
+  ],
+  "details": {
+    "coffee": {
+      "value": "Coffee",
+      "label": "Ethiopian roots"
+    },
+    "people": {
+      "value": "People",
+      "label": "Shared moments"
+    }
+  },
+  "scrollCue": "Find us"
+},
+"visitMap": {
+  "eyebrow": "Find Wude",
+  "title": "Come find",
+  "italicTitle": "us.",
+  "description": "Your next cup is closer than you think. Use the map to find your way to Wude.",
+  "cardTag": "Wude Coffee",
+  "cardTitle": "Your place for coffee.",
+  "getDirections": "Get Directions",
+  "locationMapTitle": "{{name}} location map",
+  "locationBadgeText": "Bahir Dar · Ethiopia"
+}
+}

@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiXMark, HiStar, HiOutlineStar } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 import { getMenuItemReviews, getMenuItemRating } from "../../api/reviews";
 import ReviewModal from "./ReviewModal";
 
 const MenuItemModal = ({ item, onClose }) => {
+  const { t } = useTranslation();
+
   const [reviews, setReviews] = useState([]);
   const [averageRating, setAverageRating] = useState(0);
   const [reviewCount, setReviewCount] = useState(0);
@@ -54,7 +57,7 @@ const MenuItemModal = ({ item, onClose }) => {
     } catch (error) {
       console.error("Failed to load menu reviews:", error);
       setReviewsError(
-        error.message || "Unable to load reviews right now."
+        error.message || t("menuItemModal.loadError")
       );
     } finally {
       setIsReviewsLoading(false);
@@ -70,17 +73,13 @@ const MenuItemModal = ({ item, onClose }) => {
     return (
       <div
         className={`flex items-center gap-0.5 ${size}`}
-        aria-label={`${rating} out of 5 stars`}
+        aria-label={t("menuItemModal.ratingAriaLabel", { rating })}
       >
         {[1, 2, 3, 4, 5].map((star) =>
           star <= Math.round(rating) ? (
             <HiStar key={star} aria-hidden="true" className="text-amber-400" />
           ) : (
-            <HiOutlineStar
-              key={star}
-              aria-hidden="true"
-              className="text-stone-300"
-            />
+            <HiOutlineStar key={star} aria-hidden="true" className="text-stone-300" />
           )
         )}
       </div>
@@ -117,10 +116,9 @@ const MenuItemModal = ({ item, onClose }) => {
               transition={{ duration: 0.35, ease: "easeOut" }}
               className="relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-[#F8F6F0] shadow-xl sm:max-w-2xl sm:rounded-3xl"
             >
-              {/* CLOSE BUTTON */}
               <button
                 type="button"
-                aria-label="Close item details"
+                aria-label={t("menuItemModal.closeDetails")}
                 onClick={onClose}
                 className="absolute right-4 top-4 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-stone-700 shadow-md transition-all hover:bg-stone-100 focus:outline-none"
               >
@@ -128,7 +126,6 @@ const MenuItemModal = ({ item, onClose }) => {
               </button>
 
               <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                {/* IMAGE HERO */}
                 <div className="p-4 sm:p-6">
                   <div className="relative h-52 overflow-hidden rounded-2xl bg-stone-100 sm:h-64">
                     <img
@@ -136,6 +133,7 @@ const MenuItemModal = ({ item, onClose }) => {
                       alt={item.name}
                       className="h-full w-full object-cover"
                     />
+
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
 
                     <div className="absolute bottom-3 left-3">
@@ -147,21 +145,21 @@ const MenuItemModal = ({ item, onClose }) => {
                     {item.isAvailable !== false && (
                       <div className="absolute right-3 top-3">
                         <span className="rounded-full bg-[#006B3F] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                          Available
+                          {t("menuItemModal.available")}
                         </span>
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* ITEM DETAILS */}
                 <div className="px-4 pb-6 sm:px-6">
                   <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-widest text-[#8C5E3C]">
-                          Wude Coffee
+                          {t("menuItemModal.wudeCoffee")}
                         </span>
+
                         <h2
                           id="modal-item-title"
                           className="mt-1 font-display text-2xl font-bold text-[#006B3F]"
@@ -177,13 +175,19 @@ const MenuItemModal = ({ item, onClose }) => {
 
                     <div className="mt-3 flex items-center gap-2">
                       {renderStars(averageRating, "text-sm")}
+
                       <span className="text-xs font-bold text-stone-800">
                         {averageRating > 0
                           ? averageRating.toFixed(1)
-                          : "No rating"}
+                          : t("menuItemModal.noRating")}
                       </span>
+
                       <span className="text-xs text-stone-400">
-                        ({reviewCount} {reviewCount === 1 ? "review" : "reviews"})
+                        {reviewCount === 1
+                          ? t("menuItemModal.reviewCount", { count: reviewCount })
+                          : t("menuItemModal.reviewCount_plural", {
+                              count: reviewCount,
+                            })}
                       </span>
                     </div>
 
@@ -196,8 +200,9 @@ const MenuItemModal = ({ item, onClose }) => {
                     {item.ingredients && item.ingredients.length > 0 && (
                       <div className="mt-5">
                         <h3 className="font-display text-sm font-bold text-[#2D211A]">
-                          Ingredients
+                          {t("menuItemModal.ingredients")}
                         </h3>
+
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {item.ingredients.map((ingredient) => (
                             <span
@@ -212,15 +217,15 @@ const MenuItemModal = ({ item, onClose }) => {
                     )}
                   </div>
 
-                  {/* REVIEWS */}
                   <div className="mt-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
                     <div className="flex items-center justify-between">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-widest text-[#8C5E3C]">
-                          Reviews
+                          {t("menuItemModal.reviewsLabel")}
                         </span>
+
                         <h3 className="font-display text-lg font-bold text-[#2D211A]">
-                          Customer Feedback
+                          {t("menuItemModal.customerFeedback")}
                         </h3>
                       </div>
 
@@ -230,7 +235,7 @@ const MenuItemModal = ({ item, onClose }) => {
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#006B3F] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#005230]"
                       >
                         <HiStar className="text-amber-300" />
-                        Give Rating
+                        {t("menuItemModal.giveRating")}
                       </button>
                     </div>
 
@@ -242,8 +247,8 @@ const MenuItemModal = ({ item, onClose }) => {
                       ) : reviewsError ? (
                         <p className="text-xs text-red-600">{reviewsError}</p>
                       ) : reviews.length === 0 ? (
-                        <p className="text-center text-xs text-stone-500 py-4">
-                          No reviews yet. Be the first to review!
+                        <p className="py-4 text-center text-xs text-stone-500">
+                          {t("menuItemModal.noReviews")}
                         </p>
                       ) : (
                         <div className="space-y-2.5">
@@ -256,8 +261,10 @@ const MenuItemModal = ({ item, onClose }) => {
                                 <span className="text-xs font-bold text-stone-800">
                                   {review.name}
                                 </span>
+
                                 {renderStars(review.rating, "text-xs")}
                               </div>
+
                               <p className="mt-1.5 text-xs text-[#665A52]">
                                 {review.description}
                               </p>

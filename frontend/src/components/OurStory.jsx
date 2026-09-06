@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { useMemo } from "react";
 import { NavLink } from "react-router-dom";
 import { HiArrowRight } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 import SectionEdge from "./SectionEdge";
 
 const storyLines = [
-  "At Wude Coffee House, coffee is a reason to slow down and come together.",
-  "Inspired by Ethiopia's coffee culture, Wude brings good coffee, good food, and good company into one welcoming place.",
+  "storyLines.0",
+  "storyLines.1",
 ];
 
 const CoffeeParticles = () => {
@@ -142,6 +143,8 @@ const itemVariants = {
 };
 
 const OurStory = () => {
+  const { t } = useTranslation();
+
   return (
     <section aria-labelledby="our-story-heading" className="relative overflow-hidden bg-coffee-surface px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-40">
       <CoffeeParticles />
@@ -173,7 +176,7 @@ const OurStory = () => {
           <figure className="relative overflow-hidden rounded-coffee-lg">
             <motion.img
               src="/Story/coffee-house.webp"
-              alt="Warm interior of Wude Coffee House"
+              alt={t("ourStory.imageAlt")}
               loading="lazy"
               decoding="async"
               className="aspect-[4/5] w-full object-cover"
@@ -218,7 +221,7 @@ const OurStory = () => {
             </span>
 
             <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.25em] text-warm-gold">
-              Coffee House
+              {t("ourStory.brandSubtitle")}
             </span>
           </motion.div>
 
@@ -259,7 +262,7 @@ const OurStory = () => {
             <span aria-hidden="true" className="h-px w-8 bg-copper" />
 
             <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-coffee-muted sm:text-xs">
-              Our Story
+              {t("ourStory.eyebrow")}
             </span>
           </motion.div>
 
@@ -268,10 +271,10 @@ const OurStory = () => {
             variants={itemVariants}
             className="font-display text-4xl leading-[1.05] tracking-tight text-coffee-dark sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            Built around
+            {t("ourStory.title")}
             <br />
             <span className="italic text-copper">
-              good moments.
+              {t("ourStory.titleSecondLine")}
             </span>
           </motion.h2>
 
@@ -282,7 +285,7 @@ const OurStory = () => {
                 variants={itemVariants}
                 className="mx-auto max-w-xl text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8 lg:mx-0"
               >
-                {line}
+                {t(`ourStory.${line}`)}
               </motion.p>
             ))}
           </div>
@@ -293,18 +296,18 @@ const OurStory = () => {
             variants={itemVariants}
             className="mx-auto max-w-xl font-display text-xl italic leading-relaxed text-coffee-dark sm:text-2xl lg:mx-0"
           >
-            "Come for the coffee.
+            {t("ourStory.quoteFirstLine")}
             <br />
-            Stay for the connection."
+            {t("ourStory.quoteSecondLine")}
           </motion.blockquote>
 
           <motion.div variants={itemVariants} className="mt-9 flex justify-center lg:justify-start">
             <NavLink
               to="/story"
-              aria-label="Learn more about the story behind Wude Coffee House"
+              aria-label={t("ourStory.storyAriaLabel")}
               className="group inline-flex items-center gap-3 rounded-coffee-md bg-coffee px-6 py-3.5 text-sm font-semibold text-coffee-white shadow-coffee-soft transition-all duration-300 hover:bg-coffee-dark hover:shadow-coffee-medium focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
             >
-              <span>Our Story</span>
+              <span>{t("ourStory.storyButton")}</span>
 
               <HiArrowRight aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1" />
             </NavLink>
@@ -312,11 +315,7 @@ const OurStory = () => {
         </motion.article>
       </div>
 
-      <SectionEdge
-        variant="torn"
-        color="fill-coffee-bg"
-        position="bottom"
-      />
+      <SectionEdge variant="torn" color="fill-coffee-bg" position="bottom" />
     </section>
   );
 };

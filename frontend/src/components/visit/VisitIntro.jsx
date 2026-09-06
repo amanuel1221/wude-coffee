@@ -1,27 +1,53 @@
 import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { HiArrowDown } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const defaultDetails = [
-  { value: "Coffee", label: "Ethiopian roots" },
-  { value: "People", label: "Shared moments" },
+  { key: "coffee" },
+  { key: "people" },
 ];
 
 const VisitIntro = ({
   imageSrc = "/Visit/1.webp",
-  imageAlt = "A welcoming table at Wude Coffee",
-  badgeTitle = "Stay awhile.",
-  badgeSubtitle = "You are welcome here",
-  eyebrow = "Come As You Are",
-  title = "There's always",
-  italicTitle = "room for you.",
-  paragraphs = [
-    "Wude is a place to slow down. A place where a morning coffee can become an afternoon conversation and an ordinary day can become something worth remembering.",
-    "Come alone, bring a friend, meet someone new, or simply find a quiet corner for yourself. However you arrive, make yourself comfortable.",
-  ],
+  imageAlt,
+  badgeTitle,
+  badgeSubtitle,
+  eyebrow,
+  title,
+  italicTitle,
+  paragraphs,
   details = defaultDetails,
-  scrollCueText = "Find us",
+  scrollCueText,
 }) => {
+  const { t } = useTranslation();
+
+  const translatedImageAlt =
+    imageAlt || t("visitIntro.imageAlt");
+
+  const translatedBadgeTitle =
+    badgeTitle || t("visitIntro.badgeTitle");
+
+  const translatedBadgeSubtitle =
+    badgeSubtitle || t("visitIntro.badgeSubtitle");
+
+  const translatedEyebrow =
+    eyebrow || t("visitIntro.eyebrow");
+
+  const translatedTitle =
+    title || t("visitIntro.title");
+
+  const translatedItalicTitle =
+    italicTitle || t("visitIntro.italicTitle");
+
+  const translatedParagraphs =
+    paragraphs || t("visitIntro.paragraphs", {
+      returnObjects: true,
+    });
+
+  const translatedScrollCue =
+    scrollCueText || t("visitIntro.scrollCue");
+
   return (
     <section
       aria-labelledby="visit-intro-heading"
@@ -33,41 +59,52 @@ const VisitIntro = ({
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="relative mx-auto w-full max-w-xl md:mx-0"
           >
             <div className="relative aspect-[4/5] overflow-hidden rounded-coffee-xl sm:aspect-[5/6]">
               <motion.img
                 src={imageSrc}
-                alt={imageAlt}
+                alt={translatedImageAlt}
                 initial={{ scale: 1.08 }}
                 whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.3, ease: "easeOut" }}
+                transition={{
+                  duration: 1.3,
+                  ease: "easeOut",
+                }}
                 className="h-full w-full object-cover"
               />
+
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent"
               />
             </div>
 
-            {(badgeTitle || badgeSubtitle) && (
+            {(translatedBadgeTitle || translatedBadgeSubtitle) && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: 0.4 }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.4,
+                }}
                 className="absolute -bottom-5 right-4 rounded-coffee-lg bg-coffee-white px-5 py-4 shadow-coffee-medium sm:right-8"
               >
-                {badgeTitle && (
+                {translatedBadgeTitle && (
                   <p className="font-display text-lg italic text-coffee-dark">
-                    {badgeTitle}
+                    {translatedBadgeTitle}
                   </p>
                 )}
-                {badgeSubtitle && (
+
+                {translatedBadgeSubtitle && (
                   <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-coffee-muted">
-                    {badgeSubtitle}
+                    {translatedBadgeSubtitle}
                   </p>
                 )}
               </motion.div>
@@ -78,13 +115,20 @@ const VisitIntro = ({
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="md:pl-2 lg:pl-6"
           >
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-copper" />
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-copper"
+              />
+
               <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-                {eyebrow}
+                {translatedEyebrow}
               </span>
             </div>
 
@@ -92,13 +136,15 @@ const VisitIntro = ({
               id="visit-intro-heading"
               className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-coffee-dark sm:text-5xl lg:text-6xl xl:text-7xl"
             >
-              {title}
+              {translatedTitle}
               <br />
-              <span className="italic text-copper">{italicTitle}</span>
+              <span className="italic text-copper">
+                {translatedItalicTitle}
+              </span>
             </h2>
 
             <div className="mt-7 max-w-lg space-y-5 text-sm leading-7 text-coffee-muted sm:text-base sm:leading-8">
-              {paragraphs.map((paragraph, index) => (
+              {translatedParagraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
@@ -113,17 +159,22 @@ const VisitIntro = ({
                 {details.map((detail, idx) => (
                   <div key={idx}>
                     <span className="block font-display text-2xl text-coffee-dark">
-                      {detail.value}
+                      {t(
+                        `visitIntro.details.${detail.key}.value`
+                      )}
                     </span>
+
                     <span className="mt-1 block text-[10px] uppercase tracking-[0.15em] text-coffee-muted">
-                      {detail.label}
+                      {t(
+                        `visitIntro.details.${detail.key}.label`
+                      )}
                     </span>
                   </div>
                 ))}
               </div>
             )}
 
-            {scrollCueText && (
+            {translatedScrollCue && (
               <motion.div
                 animate={{ y: [0, 5, 0] }}
                 transition={{
@@ -133,9 +184,13 @@ const VisitIntro = ({
                 }}
                 className="mt-10 hidden items-center gap-2 text-coffee-muted md:flex"
               >
-                <HiArrowDown aria-hidden="true" className="text-sm" />
+                <HiArrowDown
+                  aria-hidden="true"
+                  className="text-sm"
+                />
+
                 <span className="text-[9px] font-semibold uppercase tracking-[0.25em]">
-                  {scrollCueText}
+                  {translatedScrollCue}
                 </span>
               </motion.div>
             )}
@@ -157,8 +212,7 @@ VisitIntro.propTypes = {
   paragraphs: PropTypes.arrayOf(PropTypes.string),
   details: PropTypes.arrayOf(
     PropTypes.shape({
-      value: PropTypes.string.isRequired,
-      label: PropTypes.string.isRequired,
+      key: PropTypes.string.isRequired,
     })
   ),
   scrollCueText: PropTypes.string,

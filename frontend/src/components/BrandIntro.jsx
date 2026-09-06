@@ -1,19 +1,20 @@
 import { motion } from "framer-motion";
 import { HiArrowDown } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 import SectionEdge from "./SectionEdge";
 
 const PHILOSOPHY_PILLARS = [
   {
     step: "01",
-    title: "Origin",
+    key: "origin",
   },
   {
     step: "02",
-    title: "Craft",
+    key: "craft",
   },
   {
     step: "03",
-    title: "Connection",
+    key: "connection",
   },
 ];
 
@@ -72,11 +73,10 @@ const lineReveal = {
 };
 
 const BrandIntro = () => {
+  const { t } = useTranslation();
+
   return (
-    <section
-      aria-labelledby="brand-philosophy-heading"
-      className="relative overflow-hidden bg-coffee-bg px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36"
-    >
+    <section aria-labelledby="brand-philosophy-heading" className="relative overflow-hidden bg-coffee-bg px-5 py-24 sm:px-6 sm:py-28 md:px-8 md:py-32 lg:px-10 lg:py-36">
       <motion.div
         aria-hidden="true"
         initial="hidden"
@@ -103,7 +103,7 @@ const BrandIntro = () => {
             <span aria-hidden="true" className="h-px w-8 bg-copper/70" />
 
             <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-coffee-muted sm:text-[11px]">
-              The Wude Way
+              {t("brandIntro.eyebrow")}
             </span>
 
             <span aria-hidden="true" className="h-px w-8 bg-copper/70" />
@@ -114,10 +114,10 @@ const BrandIntro = () => {
             variants={revealUp}
             className="mx-auto max-w-4xl font-display text-[2.8rem] font-medium leading-[1] tracking-[-0.03em] text-coffee-dark sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            More than coffee.
+            {t("brandIntro.title")}
             <br className="sm:hidden" />
             <span className="sm:ml-3">
-              A place to slow down.
+              {t("brandIntro.titleSecondLine")}
             </span>
           </motion.h2>
 
@@ -125,7 +125,7 @@ const BrandIntro = () => {
             variants={revealSlow}
             className="mx-auto mt-7 max-w-xl text-sm leading-6 text-coffee-muted sm:text-base sm:leading-7"
           >
-            Ethiopian coffee, good food, and time worth sharing.
+            {t("brandIntro.description")}
           </motion.p>
         </motion.header>
 
@@ -137,18 +137,18 @@ const BrandIntro = () => {
             amount: 0.35,
           }}
           variants={containerVariants}
-          aria-label="Core pillars of Wude Coffee"
+          aria-label={t("brandIntro.pillarsLabel")}
           className="mt-14 flex flex-col items-center justify-center gap-7 sm:flex-row sm:gap-0"
         >
           {PHILOSOPHY_PILLARS.map((pillar, index) => (
-            <div key={pillar.title} className="flex flex-col items-center sm:flex-row">
+            <div key={pillar.key} className="flex flex-col items-center sm:flex-row">
               <motion.li variants={revealUp} className="min-w-[120px] text-center">
                 <motion.span variants={revealSlow} className="block font-display text-2xl font-medium text-coffee-dark">
                   {pillar.step}
                 </motion.span>
 
                 <motion.span variants={revealSlow} className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] text-coffee-muted">
-                  {pillar.title}
+                  {t(`brandIntro.pillars.${pillar.key}`)}
                 </motion.span>
               </motion.li>
 
@@ -181,7 +181,7 @@ const BrandIntro = () => {
 
         <motion.a
           href="#signature-coffee"
-          aria-label="Discover Wude signature coffee"
+          aria-label={t("brandIntro.discoverAriaLabel")}
           initial={{
             opacity: 0,
             y: 25,
@@ -202,18 +202,14 @@ const BrandIntro = () => {
           className="mt-14 inline-flex flex-col items-center gap-2 text-coffee-muted transition-colors duration-300 hover:text-copper focus:outline-none focus:ring-2 focus:ring-copper focus:ring-offset-2"
         >
           <span className="text-[9px] font-semibold uppercase tracking-[0.3em]">
-            Discover Wude
+            {t("brandIntro.discover")}
           </span>
 
           <HiArrowDown aria-hidden="true" className="animate-bounce text-sm text-copper" />
         </motion.a>
       </div>
 
-      <SectionEdge
-        variant="torn"
-        color="bg-coffee-surface"
-        position="bottom"
-      />
+      <SectionEdge variant="torn" color="bg-coffee-surface" position="bottom" />
     </section>
   );
 };

@@ -2,44 +2,39 @@ import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const defaultHighlights = [
   {
     id: 1,
     image: "/Menu/highlights/1.webp",
-    category: "Wude Favorite",
-    title: "Coffee worth slowing down for.",
-    description:
-      "Discover carefully prepared Ethiopian coffee, made to be enjoyed slowly and shared.",
+    translationKey: "coffee",
   },
   {
     id: 2,
     image: "/Menu/highlights/2.webp",
-    category: "From the Kitchen",
-    title: "Start your morning well.",
-    description:
-      "Fresh breakfast plates made with simple ingredients and comforting flavors.",
+    translationKey: "breakfast",
   },
   {
     id: 3,
     image: "/Menu/highlights/3.webp",
-    category: "House Special",
-    title: "Something a little different.",
-    description:
-      "Explore Wude favorites and signature creations made for memorable moments.",
+    translationKey: "special",
   },
   {
     id: 4,
     image: "/Menu/highlights/4.webp",
-    category: "Made Fresh",
-    title: "Fresh moments, every day.",
-    description:
-      "From refreshing drinks to carefully prepared favorites, there is always something to discover.",
+    translationKey: "fresh",
   },
 ];
 
-const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 7000 }) => {
+const MenuHighlights = ({
+  highlights = defaultHighlights,
+  autoPlayInterval = 7000,
+}) => {
+  const { t } = useTranslation();
   const [activeSlide, setActiveSlide] = useState(0);
+
+  const isDefaultHighlights = highlights === defaultHighlights;
 
   useEffect(() => {
     if (!highlights || highlights.length === 0) return;
@@ -51,9 +46,35 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
     return () => clearInterval(interval);
   }, [highlights, autoPlayInterval]);
 
+  useEffect(() => {
+    if (activeSlide >= highlights.length) {
+      setActiveSlide(0);
+    }
+  }, [activeSlide, highlights.length]);
+
   if (!highlights || highlights.length === 0) return null;
 
   const slide = highlights[activeSlide];
+
+  const getSlideContent = (item) => {
+    if (isDefaultHighlights && item.translationKey) {
+      const baseKey = `menuHighlights.highlights.${item.translationKey}`;
+
+      return {
+        category: t(`${baseKey}.category`),
+        title: t(`${baseKey}.title`),
+        description: t(`${baseKey}.description`),
+      };
+    }
+
+    return {
+      category: item.category,
+      title: item.title,
+      description: item.description,
+    };
+  };
+
+  const slideContent = getSlideContent(slide);
 
   return (
     <section
@@ -64,20 +85,20 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
         <header className="mb-10 flex flex-col gap-3 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-              Worth Discovering
+              {t("menuHighlights.eyebrow")}
             </span>
 
             <h2
               id="menu-highlights-heading"
               className="mt-3 max-w-xl font-display text-4xl leading-tight text-coffee-dark sm:text-5xl lg:text-6xl"
             >
-              A taste of
-              <span className="italic text-copper"> Wude.</span>
+              {t("menuHighlights.titleFirst")}
+              <span className="italic text-copper"> {t("menuHighlights.titleHighlight")}</span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm leading-6 text-coffee-muted md:pb-1">
-            A few things we think you should try first.
+            {t("menuHighlights.description")}
           </p>
         </header>
 
@@ -96,7 +117,7 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
             >
               <img
                 src={slide.image}
-                alt={slide.title}
+                alt={slideContent.title}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover"
@@ -105,10 +126,12 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
           </AnimatePresence>
 
           <div aria-hidden="true" className="absolute inset-0 bg-black/15" />
+
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent"
           />
+
           <div
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/60 to-transparent"
@@ -126,24 +149,26 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
               >
                 <div className="mb-4 flex items-center gap-3">
                   <span aria-hidden="true" className="h-px w-8 bg-warm-gold" />
+
                   <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/75">
-                    {slide.category}
+                    {slideContent.category}
                   </span>
                 </div>
 
                 <h3 className="max-w-xl font-display text-4xl leading-[1] text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                  {slide.title}
+                  {slideContent.title}
                 </h3>
 
                 <p className="mt-5 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
-                  {slide.description}
+                  {slideContent.description}
                 </p>
 
                 <a
                   href="/menu"
                   className="group mt-7 inline-flex items-center gap-2 border-b border-white/40 pb-2 text-xs font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:border-warm-gold hover:text-warm-gold focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark"
                 >
-                  <span>Explore the menu</span>
+                  <span>{t("menuHighlights.exploreMenu")}</span>
+
                   <HiArrowRight
                     aria-hidden="true"
                     className="transition-transform duration-300 group-hover:translate-x-1"
@@ -161,7 +186,9 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
                 <span className="font-display text-sm text-white">
                   0{activeSlide + 1}
                 </span>
+
                 <span aria-hidden="true" className="h-px w-8 bg-white/30" />
+
                 <span className="text-[10px] text-white/50">
                   0{highlights.length}
                 </span>
@@ -169,26 +196,32 @@ const MenuHighlights = ({ highlights = defaultHighlights, autoPlayInterval = 700
 
               <div
                 role="tablist"
-                aria-label="Highlight slides"
+                aria-label={t("menuHighlights.highlightSlides")}
                 className="flex items-center gap-2"
               >
                 {highlights.map((item, index) => {
                   const isActive = activeSlide === index;
+                  const itemContent = getSlideContent(item);
+
                   return (
                     <button
                       key={item.id}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      aria-label={`Go to highlight ${index + 1}: ${item.category}`}
+                      aria-label={t("menuHighlights.goToHighlight", {
+                        number: index + 1,
+                        category: itemContent.category,
+                      })}
                       onClick={() => setActiveSlide(index)}
                       className="group py-2 focus:outline-none focus:ring-2 focus:ring-warm-gold"
                     >
                       <span
-                        className={`block h-px transition-all duration-500 ${isActive
+                        className={`block h-px transition-all duration-500 ${
+                          isActive
                             ? "w-12 bg-warm-gold"
                             : "w-5 bg-white/40 group-hover:bg-white/70"
-                          }`}
+                        }`}
                       />
                     </button>
                   );
@@ -207,9 +240,10 @@ MenuHighlights.propTypes = {
     PropTypes.shape({
       id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
       image: PropTypes.string.isRequired,
-      category: PropTypes.string.isRequired,
-      title: PropTypes.string.isRequired,
-      description: PropTypes.string.isRequired,
+      translationKey: PropTypes.string,
+      category: PropTypes.string,
+      title: PropTypes.string,
+      description: PropTypes.string,
     })
   ),
   autoPlayInterval: PropTypes.number,

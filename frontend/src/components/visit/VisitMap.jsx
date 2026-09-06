@@ -1,20 +1,44 @@
 import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { HiMapPin, HiArrowTopRightOnSquare } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const VisitMap = ({
-  eyebrow = "Find Wude",
-  title = "Come find",
-  italicTitle = "us.",
-  description = "Your next cup is closer than you think. Use the map to find your way to Wude.",
   mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31961.973830684638!2d37.39790464144438!3d11.605819079898799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1644cdfd5a659d5d%3A0x196df953191a89e4!2sWude%20Coffee!5e1!3m2!1sen!2sde!4v1787774820051!5m2!1sen!2sde",
-  cardTag = "Wude Coffee",
-  cardTitle = "Your place for coffee.",
   streetAddress = "Your Street Name",
   cityCountry = "Bahir Dar, Ethiopia",
   directionsUrl = "https://www.google.com/maps",
-  locationBadgeText = "Bahir Dar · Ethiopia",
+  eyebrow,
+  title,
+  italicTitle,
+  description,
+  cardTag,
+  cardTitle,
+  locationBadgeText,
 }) => {
+  const { t } = useTranslation();
+
+  const translatedEyebrow =
+    eyebrow || t("visitMap.eyebrow");
+
+  const translatedTitle =
+    title || t("visitMap.title");
+
+  const translatedItalicTitle =
+    italicTitle || t("visitMap.italicTitle");
+
+  const translatedDescription =
+    description || t("visitMap.description");
+
+  const translatedCardTag =
+    cardTag || t("visitMap.cardTag");
+
+  const translatedCardTitle =
+    cardTitle || t("visitMap.cardTitle");
+
+  const translatedLocationBadgeText =
+    locationBadgeText || t("visitMap.locationBadgeText");
+
   return (
     <section
       id="location"
@@ -31,9 +55,13 @@ const VisitMap = ({
         >
           <div>
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 bg-copper" />
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-copper"
+              />
+
               <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-copper">
-                {eyebrow}
+                {translatedEyebrow}
               </span>
             </div>
 
@@ -41,13 +69,16 @@ const VisitMap = ({
               id="visit-map-heading"
               className="mt-5 font-display text-4xl leading-[1.05] tracking-tight text-coffee-dark sm:text-5xl md:text-6xl"
             >
-              {title}
-              <span className="italic text-copper"> {italicTitle}</span>
+              {translatedTitle}
+              <span className="italic text-copper">
+                {" "}
+                {translatedItalicTitle}
+              </span>
             </h2>
           </div>
 
           <p className="max-w-sm text-sm leading-7 text-coffee-muted md:text-right">
-            {description}
+            {translatedDescription}
           </p>
         </motion.div>
 
@@ -55,7 +86,10 @@ const VisitMap = ({
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          transition={{
+            duration: 0.9,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="flex flex-col overflow-hidden rounded-coffee-xl bg-coffee-surface shadow-coffee-soft md:relative md:min-h-[560px] lg:min-h-[620px]"
         >
           <motion.div
@@ -74,11 +108,11 @@ const VisitMap = ({
 
             <div className="mt-5">
               <span className="text-[9px] font-semibold uppercase tracking-[0.25em] text-copper">
-                {cardTag}
+                {translatedCardTag}
               </span>
 
               <h3 className="mt-2 font-display text-2xl text-coffee-dark">
-                {cardTitle}
+                {translatedCardTitle}
               </h3>
 
               <p className="mt-3 text-sm leading-6 text-coffee-muted">
@@ -94,7 +128,8 @@ const VisitMap = ({
                   rel="noopener noreferrer"
                   className="group mt-5 inline-flex items-center gap-2 rounded-coffee-md bg-ethiopian-green px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:bg-coffee-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
-                  <span>Get Directions</span>
+                  <span>{t("visitMap.getDirections")}</span>
+
                   <HiArrowTopRightOnSquare
                     aria-hidden="true"
                     className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -105,7 +140,9 @@ const VisitMap = ({
           </motion.div>
 
           <iframe
-            title={`${cardTag} location map`}
+            title={t("visitMap.locationMapTitle", {
+              name: translatedCardTag,
+            })}
             src={mapEmbedUrl}
             className="order-2 h-[420px] w-full border-0 grayscale-[0.15] md:absolute md:inset-0 md:h-full"
             loading="lazy"
@@ -113,7 +150,7 @@ const VisitMap = ({
           />
         </motion.div>
 
-        {locationBadgeText && (
+        {translatedLocationBadgeText && (
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -121,8 +158,12 @@ const VisitMap = ({
             transition={{ duration: 0.7 }}
             className="mt-6 flex items-center justify-center gap-2 text-center text-[10px] uppercase tracking-[0.18em] text-coffee-muted"
           >
-            <HiMapPin aria-hidden="true" className="text-copper" />
-            <span>{locationBadgeText}</span>
+            <HiMapPin
+              aria-hidden="true"
+              className="text-copper"
+            />
+
+            <span>{translatedLocationBadgeText}</span>
           </motion.div>
         )}
       </div>

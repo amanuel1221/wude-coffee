@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { motion } from "framer-motion";
 import { HiArrowDown, HiArrowRight } from "react-icons/hi2";
+import { useTranslation } from "react-i18next";
 
 const wordVariants = {
   hidden: {
@@ -22,12 +23,13 @@ const wordVariants = {
 };
 
 const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
+  const { t } = useTranslation();
+
   return (
     <section
       aria-labelledby="menu-hero-heading"
       className="relative min-h-[68vh] overflow-hidden bg-coffee-dark pt-20 sm:min-h-[70vh] md:min-h-[72vh] md:pt-24 lg:min-h-[76vh]"
     >
-      {/* Background Image */}
       <motion.div
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -45,17 +47,14 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
       >
         <img
           src="/faah.webp"
-          alt="Coffee and food presentation at Wude Coffee House"
+          alt={t("menuHero.imageAlt")}
           loading="eager"
           decoding="async"
           className="h-full w-full object-cover"
         />
       </motion.div>
 
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-black/35"
-      />
+      <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
 
       <div
         aria-hidden="true"
@@ -86,25 +85,19 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
           }}
           className="max-w-5xl font-display text-[3.4rem] font-medium leading-[0.88] tracking-[-0.045em] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.35)] sm:text-6xl md:text-7xl lg:text-[6.5rem]"
         >
-          <motion.span
-            variants={wordVariants}
-            className="inline-block"
-          >
-            Our
+          <motion.span variants={wordVariants} className="inline-block">
+            {t("menuHero.titleFirst")}
           </motion.span>{" "}
 
           <motion.span
             variants={wordVariants}
             className="inline-block font-medium italic text-[#B58A45]"
           >
-            Yummy
+            {t("menuHero.titleHighlight")}
           </motion.span>{" "}
 
-          <motion.span
-            variants={wordVariants}
-            className="inline-block"
-          >
-            Menu
+          <motion.span variants={wordVariants} className="inline-block">
+            {t("menuHero.titleLast")}
           </motion.span>
 
           <motion.span
@@ -121,7 +114,6 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
           </motion.span>
         </motion.h1>
 
-        {/* Description */}
         <motion.p
           initial={{
             opacity: 0,
@@ -140,8 +132,7 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
           }}
           className="mt-6 max-w-lg text-sm leading-7 text-white/75 sm:text-base sm:leading-8 lg:max-w-xl"
         >
-          From carefully prepared Ethiopian coffee to comforting breakfast
-          and house favorites, discover something made for your moment.
+          {t("menuHero.description")}
         </motion.p>
 
         <motion.div
@@ -164,10 +155,10 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
         >
           <a
             href={primaryCtaPath}
-            aria-label="Explore the drinks menu section"
+            aria-label={t("menuHero.exploreMenuAriaLabel")}
             className="group inline-flex items-center gap-3 rounded-coffee-md bg-warm-gold px-6 py-3.5 text-sm font-semibold text-white shadow-coffee-soft transition-all duration-300 hover:-translate-y-1 hover:bg-coffee hover:shadow-coffee-medium focus:outline-none focus:ring-2 focus:ring-warm-gold focus:ring-offset-2 focus:ring-offset-coffee-dark sm:px-7 sm:py-4"
           >
-            <span>Explore Menu</span>
+            <span>{t("menuHero.exploreMenu")}</span>
 
             <HiArrowRight
               aria-hidden="true"
@@ -193,7 +184,7 @@ const MenuHero = ({ primaryCtaPath = "#drinks" }) => {
           className="absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-white/50 lg:left-auto lg:right-10 lg:translate-x-0"
         >
           <span className="text-[9px] uppercase tracking-[0.3em]">
-            Explore Menu
+            {t("menuHero.exploreMenu")}
           </span>
 
           <motion.div
