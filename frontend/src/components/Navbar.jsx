@@ -6,7 +6,7 @@ import { HiBars3, HiXMark, HiArrowRight } from "react-icons/hi2";
 
 const defaultNavLinks = [
   { key: "home", path: "/" },
-  { key: "menu", path: "/menu" },
+  { key: "menu", path: "/products" },
   { key: "ourStory", path: "/story" },
   { key: "experience", path: "/experience" },
   { key: "visit", path: "/visit" },

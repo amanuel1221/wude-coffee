@@ -9,7 +9,7 @@ const defaultFooterLinks = [
     key: "explore",
     links: [
       { key: "home", path: "/" },
-      { key: "menu", path: "/menu" },
+      { key: "menu", path: "/products" },
       { key: "ourStory", path: "/story" },
       { key: "experience", path: "/experience" },
     ],

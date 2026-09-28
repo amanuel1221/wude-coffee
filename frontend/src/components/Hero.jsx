@@ -7,15 +7,15 @@ import { useTranslation } from "react-i18next";
 const heroSlides = [
   {
     desktopImage: "/6.webp",
-    mobileImage: "/9.webp",
+    mobileImage: "/prod3.webp",
     translationKey: "ethiopianCoffee",
-    primaryLink: "/menu",
+    primaryLink: "/products",
   },
   {
     desktopImage: "/Hero/image2.webp",
     mobileImage: "/Hero/image2.webp",
     translationKey: "craftedDaily",
-    primaryLink: "/menu",
+    primaryLink: "/products",
   },
   {
     desktopImage: "/Hero/image3.webp",
