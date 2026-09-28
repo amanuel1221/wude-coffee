@@ -10,7 +10,12 @@ const analyticsRoutes =require("./routes/analyticsRoutes");
 const reviewRoutes=require("./routes/reviewRoutes");
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: [
+      process.env.CLIENT_URL,
+      "https://wude-coffee.vercel.app",
+      "https://wudecoffee.com",
+      "https://www.wudecoffee.com",
+    ],
     credentials: true,
   })
 );
