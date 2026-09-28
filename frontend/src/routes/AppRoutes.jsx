@@ -15,6 +15,7 @@ import AdminMenu from "../pages/admin/AdminMenu";
 import AdminAnalytics from "../pages/admin/AdminAnalytics";
 import AdminLogin from "../pages/admin/AdminLogin";
 import Reviews from "../components/admin/Reviews";
+import Products from "../pages/Products";
 
 const AppRoutes = () => {
   return (
@@ -29,6 +30,7 @@ const AppRoutes = () => {
           <Route path="/experience" element={<Experience />} />
           <Route path="/visit" element={<Visit />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/products" element={<Products/>}/>
         </Route>
 
         <Route path="/admin/login" element={<AdminLogin />} />
