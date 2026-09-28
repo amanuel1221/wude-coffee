@@ -1,18 +1,18 @@
 {
   "navbar": {
     "home": "Home",
-    "menu": "Menu",
+    "menu": "Products",
     "ourStory": "Our Story",
     "experience": "Experience",
     "visit": "Visit",
     "contact": "Contact",
-    "exploreMenu": "Explore Menu",
+    "exploreMenu": "Explore Products",
     "mobileCtaSubtext": "Come slow down. Stay awhile.",
     "logoAlt": "Wude Coffee House",
     "mainNavigation": "Main navigation",
     "mobileNavigation": "Mobile navigation",
-    "closeMenu": "Close navigation menu",
-    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation Products",
+    "openMenu": "Open navigation Products",
     "language": "Language"
   },
   "hero": {
@@ -22,14 +22,14 @@
         "eyebrow": "Ethiopian Coffee",
         "title": "Rooted in tradition.",
         "description": "Ethiopian coffee. Made slowly. Shared freely.",
-        "primaryCta": "Explore Menu"
+        "primaryCta": "Explore products"
       },
       "craftedDaily": {
         "alt": "Freshly brewed espresso and handcrafted coffee drinks at Wude Coffee House",
         "eyebrow": "Crafted Daily",
         "title": "Made for slow moments.",
         "description": "Good coffee. Good food. Good company.",
-        "primaryCta": "Explore Menu"
+        "primaryCta": "Explore Products"
       },
       "wudeExperience": {
         "alt": "Guests enjoying the warm atmosphere at Wude Coffee House",
@@ -110,7 +110,7 @@
     "explore": {
       "title": "Explore",
       "home": "Home",
-      "menu": "Menu",
+      "menu": "Products",
       "ourStory": "Our Story",
       "experience": "Experience"
     },
@@ -191,9 +191,9 @@
       "alt": "Signature Espresso - Espresso Bar at Wude Coffee"
     }
   },
-  "viewMenu": "View Menu",
-  "viewDrinkAriaLabel": "View {{name}} in the full menu",
-  "exploreFullMenu": "Explore Full Menu"
+  "viewMenu": "View Products",
+  "viewDrinkAriaLabel": "View {{name}} products",
+  "exploreFullMenu": "Explore Products"
 },
 "visitWude": {
   "eyebrow": "Visit Wude",
@@ -1102,5 +1102,75 @@
   "getDirections": "Get Directions",
   "locationMapTitle": "{{name}} location map",
   "locationBadgeText": "Bahir Dar · Ethiopia"
-}
+},
+
+  "products": {
+    "seo": {
+      "title": "Wude Coffee | Ethiopian Roasted Coffee",
+      "description": "Discover Wude Coffee's carefully roasted and cleanly packed Ethiopian coffee, available in 250g and 500g packs.",
+      "keywords": "Wude Coffee, Ethiopian coffee, roasted coffee, washed coffee, Bahir Dar coffee, Ethiopian roasted coffee",
+      "ogTitle": "Wude Coffee | Carefully Roasted Ethiopian Coffee",
+      "ogDescription": "Carefully roasted and cleanly packed Ethiopian coffee from Wude Coffee.",
+      "twitterTitle": "Wude Coffee | Ethiopian Roasted Coffee",
+      "twitterDescription": "Carefully roasted and cleanly packed Ethiopian coffee from Wude Coffee."
+    },
+
+    "hero": {
+      "eyebrow": "Wude Coffee · From roast to home",
+      "title": "Coffee worth",
+      "italicTitle": "taking home.",
+      "description": "Washed Ethiopian coffee, carefully roasted and cleanly packed. A simple expression of the coffee we love at Wude.",
+      "imageAlt": "Fresh Wude Coffee being poured into a cup",
+      "imageEyebrow": "Carefully roasted",
+      "imageText": "Made to slow down for."
+    },
+
+    "intro": {
+      "eyebrow": "Our coffee",
+      "title": "Simple.",
+      "italicTitle": "Carefully made.",
+      "description": "Our washed coffee is roasted with care and packed cleanly so that every bag carries the character of the coffee from Wude to your home."
+    },
+
+    "list": {
+      "heading": "Wude Coffee products"
+    },
+
+    "productLabel": "Wude Coffee",
+    "sizeLabel": "Size",
+    "priceLabel": "Price",
+
+    "items": {
+      "fiveHundred": {
+        "name": "Roasted Coffee",
+        "size": "500g",
+        "price": "1,200 ETB",
+        "description": "Washed Ethiopian coffee, carefully roasted and cleanly packed to preserve its rich character and aroma.",
+        "imageAlt": "Wude Coffee roasted coffee 500g package"
+      },
+
+      "twoFifty": {
+        "name": "Roasted Coffee",
+        "size": "250g",
+        "price": "600 ETB",
+        "description": "The same carefully roasted washed coffee in a smaller pack, perfect for enjoying at home or sharing.",
+        "imageAlt": "Wude Coffee roasted coffee 250g package"
+      }
+    },
+
+    "statement": {
+      "eyebrow": "From Wude",
+      "title": "From the first pour",
+      "italicTitle": "to the last sip.",
+      "description": "Carefully roasted. Cleanly packed. Ready for the moments that matter."
+    },
+
+    "cta": {
+      "eyebrow": "Take Wude home",
+      "title": "Good coffee deserves",
+      "italicTitle": "good moments.",
+      "description": "Come experience Wude Coffee in person, enjoy a cup, and take your favorite roast home with you.",
+      "button": "Visit Wude Coffee"
+    }
+  }
 }
