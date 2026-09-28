@@ -19,7 +19,7 @@ const Menu = () => {
   return (
     <>
       <SEO
-        title="Menu"
+        title="Wude Coffee Menu in Bahir Dar"
         description="Explore the Wude Coffee menu in Bahir Dar, featuring Ethiopian coffee, handcrafted drinks, breakfast, specials, and house favorites made for every moment."
         keywords="Wude Coffee menu, coffee menu Bahir Dar, Ethiopian coffee, breakfast Bahir Dar, cafe menu Ethiopia, Wude Coffee drinks, coffee shop menu Ethiopia"
         url="/menu"
