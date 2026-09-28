@@ -4,7 +4,7 @@ import { HiMapPin, HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { useTranslation } from "react-i18next";
 
 const VisitMap = ({
-  mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31961.973830684638!2d37.39790464144438!3d11.605819079898799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1644cdfd5a659d5d%3A0x196df953191a89e4!2sWude%20Coffee!5e1!3m2!1sen!2sde!4v1787774820051!5m2!1sen!2sde",
+  mapEmbedUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4890.539172054481!2d37.38143137590475!3d11.597653543507827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1644cf004a36d601%3A0x2c5232cbe669cda1!2sWude%20Coffee!5e1!3m2!1sen!2sde!4v1790595696609!5m2!1sen!2sde",
   streetAddress = "Your Street Name",
   cityCountry = "Bahir Dar, Ethiopia",
   directionsUrl = "https://www.google.com/maps",
