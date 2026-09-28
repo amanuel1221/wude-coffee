@@ -55,8 +55,8 @@ const Footer = ({
   location,
   hours,
   emailAddress = "wudecoffee@gmail.com",
-  phoneNumber = "+251 00 000 0000",
-  phoneHref = "tel:+251000000000",
+  phoneNumber = "+251 91 119 20891",
+  phoneHref = "tel:+2519111920891",
   navigationGroups = defaultFooterLinks,
   socials = defaultSocialLinks,
 }) => {

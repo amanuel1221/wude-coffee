@@ -18,8 +18,8 @@ const DEFAULT_CONTACT_DETAILS = [
   {
     key: "phone",
     icon: <HiPhone aria-hidden="true" />,
-    value: "+251 00 000 0000",
-    href: "tel:+251000000000",
+    value: "+251 91 119 20891",
+    href: "tel:+2519111920891",
   },
   {
     key: "email",
