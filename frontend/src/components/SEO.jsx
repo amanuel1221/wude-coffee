@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
 
 const SITE_NAME = "Wude Coffee";
-const SITE_URL = "https://wude-coffee.vercel.app";
+const SITE_URL = "https://wudecoffee.com";
 const DEFAULT_IMAGE = `${SITE_URL}/wude-og.jpg`;
 
 const SEO = ({
@@ -33,6 +33,75 @@ const SEO = ({
     language === "am"
       ? "ዉዴ ኮፊ — የኢትዮጵያ ቡና እና ጥሩ ጊዜዎች"
       : "Wude Coffee — Ethiopian coffee and good moments";
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "@id": `${SITE_URL}/contact`,
+
+    name: "Wude Coffee",
+
+    url: SITE_URL,
+
+    image: `${SITE_URL}/wude-og.jpg`,
+
+    description:
+      "Wude Coffee is a coffee house in Bahir Dar, Ethiopia, serving Ethiopian coffee, handcrafted drinks, breakfast, and house favorites.",
+
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bahir Dar",
+      addressRegion: "Amhara",
+      addressCountry: "ET",
+    },
+
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 11.59786879354895,
+      longitude: 37.38323720933467,
+    },
+
+    hasMap:
+      "https://www.google.com/maps/search/?api=1&query=11.59786879354895,37.38323720933467",
+
+    areaServed: {
+      "@type": "City",
+      name: "Bahir Dar",
+    },
+
+    servesCuisine: [
+      "Coffee",
+      "Ethiopian",
+      "Breakfast",
+    ],
+
+    menu: `${SITE_URL}/menu`,
+
+    priceRange: "$$",
+
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "07:00",
+        closes: "21:00",
+      },
+    ],
+
+    sameAs: [
+      "https://www.instagram.com/wudecoffee27",
+      "https://www.facebook.com/Bahirdarcoffee",
+      "https://www.tiktok.com/@wudecoffee21",
+    ],
+  };
 
   return (
     <Helmet>
@@ -64,10 +133,12 @@ const SEO = ({
       <meta property="og:url" content={canonicalUrl} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content={locale} />
+
       <meta
         property="og:locale:alternate"
         content={language === "am" ? "en_ET" : "am_ET"}
       />
+
       <meta property="og:image" content={imageUrl} />
       <meta property="og:image:secure_url" content={imageUrl} />
       <meta property="og:image:type" content="image/jpeg" />
@@ -80,6 +151,10 @@ const SEO = ({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
       <meta name="twitter:image:alt" content={imageAlt} />
+
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData)}
+      </script>
     </Helmet>
   );
 };
