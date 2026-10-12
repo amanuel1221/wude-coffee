@@ -1,29 +1,10 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { HiArrowRight } from "react-icons/hi2";
 import { useTranslation } from "react-i18next";
-
-const products = [
-    {
-        id: 1,
-        nameKey: "products.items.fiveHundred.name",
-        sizeKey: "products.items.fiveHundred.size",
-        priceKey: "products.items.fiveHundred.price",
-        descriptionKey: "products.items.fiveHundred.description",
-        image: "/prod1.webp",
-        altKey: "products.items.fiveHundred.imageAlt",
-    },
-    {
-        id: 2,
-        nameKey: "products.items.twoFifty.name",
-        sizeKey: "products.items.twoFifty.size",
-        priceKey: "products.items.twoFifty.price",
-        descriptionKey: "products.items.twoFifty.description",
-        image: "/prod2.webp",
-        altKey: "products.items.twoFifty.imageAlt",
-    },
-];
+import { getProducts } from "../lib/api";
 
 const fadeUp = {
     hidden: {
@@ -59,6 +40,43 @@ const imageReveal = {
 
 const Products = () => {
     const { t } = useTranslation();
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        let mounted = true;
+
+        (async () => {
+            try {
+                setLoading(true);
+                const data = await getProducts();
+
+                if (!mounted) return;
+
+                // If the API returns a list with a `category` field, filter to only "product" category.
+                // Otherwise assume the API already returned product items.
+                const filtered = Array.isArray(data)
+                    ? data.filter((p) => {
+                          if (p == null) return false;
+                          // Accept when category explicitly equals 'product' or when no category present (fallback)
+                          return p.category ? p.category === "product" : true;
+                      })
+                    : [];
+
+                setProducts(filtered);
+            } catch (err) {
+                console.error("Failed to load products:", err);
+                setError(err?.message || String(err));
+            } finally {
+                if (mounted) setLoading(false);
+            }
+        })();
+
+        return () => {
+            mounted = false;
+        };
+    }, []);
 
     return (
         <>
@@ -330,121 +348,135 @@ const Products = () => {
 
                     <div className="relative mx-auto max-w-7xl">
                         <div className="grid grid-cols-1 gap-y-28 md:grid-cols-12 md:gap-x-16 md:gap-y-0">
-                            {products.map((product, index) => (
-                                <motion.article
-                                    key={product.id}
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{
-                                        once: true,
-                                        amount: 0.15,
-                                    }}
-                                    variants={fadeUp}
-                                    className={
-                                        index === 0
-                                            ? "group md:col-span-5 md:col-start-1 md:mt-10"
-                                            : "group md:col-span-4 md:col-start-8 md:mt-36"
-                                    }
-                                >
+                            {loading ? (
+                                <div className="col-span-1 md:col-span-12 text-center">
+                                    <p className="text-base text-coffee-muted">{t("products.loading", "Loading products...")}</p>
+                                </div>
+                            ) : error ? (
+                                <div className="col-span-1 md:col-span-12 text-center">
+                                    <p className="text-base text-red-400">{t("products.error", { message: error })}</p>
+                                </div>
+                            ) : products.length === 0 ? (
+                                <div className="col-span-1 md:col-span-12 text-center">
+                                    <p className="text-base text-coffee-muted">{t("products.empty", "No products found.")}</p>
+                                </div>
+                            ) : (
+                                products.map((product, index) => (
+                                    <motion.article
+                                        key={product.id ?? index}
+                                        initial="hidden"
+                                        whileInView="visible"
+                                        viewport={{
+                                            once: true,
+                                            amount: 0.15,
+                                        }}
+                                        variants={fadeUp}
+                                        className={
+                                            index === 0
+                                                ? "group md:col-span-5 md:col-start-1 md:mt-10"
+                                                : "group md:col-span-4 md:col-start-8 md:mt-36"
+                                        }
+                                    >
 
-                                    <div className="relative">
-                                        <motion.div
-                                            animate={{
-                                                scale: [1, 1.08, 1],
-                                                opacity: [0.3, 0.5, 0.3],
-                                            }}
-                                            transition={{
-                                                duration: 5,
-                                                repeat: Infinity,
-                                                ease: "easeInOut",
-                                                delay: index * 0.7,
-                                            }}
-                                            aria-hidden="true"
-                                            className="absolute inset-8 rounded-full bg-warm-gold/30 blur-3xl"
-                                        />
-
-                                        <motion.div
-                                            variants={imageReveal}
-                                            className="relative mx-auto aspect-[4/5] max-w-[520px]"
-                                        >
-                                            <motion.img
-                                                src={product.image}
-                                                alt={t(product.altKey)}
-                                                loading="lazy"
-                                                whileHover={{
-                                                    scale: 1.035,
-                                                    y: -6,
+                                        <div className="relative">
+                                            <motion.div
+                                                animate={{
+                                                    scale: [1, 1.08, 1],
+                                                    opacity: [0.3, 0.5, 0.3],
                                                 }}
                                                 transition={{
-                                                    duration: 0.6,
-                                                    ease: [0.22, 1, 0.36, 1],
+                                                    duration: 5,
+                                                    repeat: Infinity,
+                                                    ease: "easeInOut",
+                                                    delay: index * 0.7,
                                                 }}
-                                                className="relative z-10 h-full w-full object-contain drop-shadow-[0_25px_35px_rgba(36,26,21,0.18)]"
+                                                aria-hidden="true"
+                                                className="absolute inset-8 rounded-full bg-warm-gold/30 blur-3xl"
                                             />
-                                        </motion.div>
 
-                                        <motion.div
-                                            initial={{
-                                                opacity: 0,
-                                                scale: 0.7,
-                                            }}
-                                            whileInView={{
-                                                opacity: 1,
-                                                scale: 1,
-                                            }}
-                                            viewport={{
-                                                once: true,
-                                            }}
-                                            transition={{
-                                                delay: 0.4,
-                                                duration: 0.6,
-                                            }}
-                                            className="absolute left-0 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-coffee-dark/10 bg-coffee-white/80 text-xs font-semibold text-coffee-dark backdrop-blur-md"
-                                        >
-                                            0{product.id}
-                                        </motion.div>
-                                    </div>
+                                            <motion.div
+                                                variants={imageReveal}
+                                                className="relative mx-auto aspect-[4/5] max-w-[520px]"
+                                            >
+                                                <motion.img
+                                                    src={product.image ?? product.imageUrl ?? "/prod1.webp"}
+                                                    alt={product.altKey ? t(product.altKey) : product.alt ?? product.name ?? ""}
+                                                    loading="lazy"
+                                                    whileHover={{
+                                                        scale: 1.035,
+                                                        y: -6,
+                                                    }}
+                                                    transition={{
+                                                        duration: 0.6,
+                                                        ease: [0.22, 1, 0.36, 1],
+                                                    }}
+                                                    className="relative z-10 h-full w-full object-contain drop-shadow-[0_25px_35px_rgba(36,26,21,0.18)]"
+                                                />
+                                            </motion.div>
 
-                                    <div className="relative z-20 mt-8 max-w-lg md:mt-10">
-                                        <div className="flex items-start justify-between gap-6">
-                                            <div>
-                                                <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.25em] text-coffee-muted">
-                                                    {t("products.productLabel")}
-                                                </p>
-
-                                                <h3 className="font-display text-3xl leading-tight text-coffee-dark md:text-4xl">
-                                                    {t(product.nameKey)}
-                                                </h3>
-                                            </div>
-
-                                            <div className="shrink-0 text-right">
-                                                <p className="text-[10px] uppercase tracking-[0.2em] text-coffee-muted">
-                                                    {t("products.sizeLabel")}
-                                                </p>
-
-                                                <p className="mt-1 text-lg font-semibold text-coffee-dark">
-                                                    {t(product.sizeKey)}
-                                                </p>
-                                            </div>
+                                            <motion.div
+                                                initial={{
+                                                    opacity: 0,
+                                                    scale: 0.7,
+                                                }}
+                                                whileInView={{
+                                                    opacity: 1,
+                                                    scale: 1,
+                                                }}
+                                                viewport={{
+                                                    once: true,
+                                                }}
+                                                transition={{
+                                                    delay: 0.4,
+                                                    duration: 0.6,
+                                                }}
+                                                className="absolute left-0 top-2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-coffee-dark/10 bg-coffee-white/80 text-xs font-semibold"
+                                            >
+                                                0{product.id ?? index + 1}
+                                            </motion.div>
                                         </div>
 
-                                        <p className="mt-5 max-w-md text-sm leading-7 text-coffee-muted md:text-base">
-                                            {t(product.descriptionKey)}
-                                        </p>
+                                        <div className="relative z-20 mt-8 max-w-lg md:mt-10">
+                                            <div className="flex items-start justify-between gap-6">
+                                                <div>
+                                                    <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.25em] text-coffee-muted">
+                                                        {t("products.productLabel")}
+                                                    </p>
 
-                                        {/* PRICE */}
-                                        <div className="mt-7 flex items-center justify-between border-t border-coffee-dark/10 pt-5">
-                                            <span className="text-[10px] uppercase tracking-[0.25em] text-coffee-muted">
-                                                {t("products.priceLabel")}
-                                            </span>
+                                                    <h3 className="font-display text-3xl leading-tight text-coffee-dark md:text-4xl">
+                                                        {product.nameKey ? t(product.nameKey) : product.name}
+                                                    </h3>
+                                                </div>
 
-                                            <span className="font-display text-2xl text-copper md:text-3xl">
-                                                {t(product.priceKey)}
-                                            </span>
+                                                <div className="shrink-0 text-right">
+                                                    <p className="text-[10px] uppercase tracking-[0.2em] text-coffee-muted">
+                                                        {t("products.sizeLabel")}
+                                                    </p>
+
+                                                    <p className="mt-1 text-lg font-semibold text-coffee-dark">
+                                                        {product.sizeKey ? t(product.sizeKey) : product.size}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <p className="mt-5 max-w-md text-sm leading-7 text-coffee-muted md:text-base">
+                                                {product.descriptionKey ? t(product.descriptionKey) : product.description}
+                                            </p>
+
+                                            {/* PRICE */}
+                                            <div className="mt-7 flex items-center justify-between border-t border-coffee-dark/10 pt-5">
+                                                <span className="text-[10px] uppercase tracking-[0.25em] text-coffee-muted">
+                                                    {t("products.priceLabel")}
+                                                </span>
+
+                                                <span className="font-display text-2xl text-copper md:text-3xl">
+                                                    {product.priceKey ? t(product.priceKey) : product.price}
+                                                </span>
+                                            </div>
                                         </div>
-                                    </div>
-                                </motion.article>
-                            ))}
+                                    </motion.article>
+                                ))
+                            )}
                         </div>
                     </div>
                 </section>
@@ -525,7 +557,7 @@ const Products = () => {
 
                             <Link
                                 to="/visit"
-                                className="group inline-flex items-center gap-3 border-b border-coffee-white pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] transition-opacity duration-300 hover:opacity-70 sm:text-xs md:text-sm"
+                                className="group inline-flex items-center gap-3 border-b border-coffee-white pb-2 text-[10px] font-semibold uppercase tracking-[0.2em] transition-opacity duration-300 hover:opacity-90"
                             >
                                 <span>{t("products.cta.button")}</span>
 
