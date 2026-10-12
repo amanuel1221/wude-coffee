@@ -51,8 +51,8 @@ const MobileBottomNav = () => {
       activeIcon: HiHome,
     },
     {
-      to: "/products",
-      label: "Menu",
+      to: "/menu",
+      label: "menu",
       icon: HiOutlineShoppingBag,
       activeIcon: HiOutlineShoppingBag,
     },
